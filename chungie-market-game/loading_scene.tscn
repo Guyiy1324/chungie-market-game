@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dabouo28ghts"]
+
+[ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_xxyq0"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
+
+[node name="Loading Scene" type="Control" unique_id=1295100034]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3wrsp")
+
+[node name="Background" type="TextureRect" parent="." unique_id=385874130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_eyvuq")
+
+[node name="loading" type="Label" parent="." unique_id=1155587600]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = 170.0
+offset_right = 89.5
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Loading..."
+
+[node name="done" type="Label" parent="." unique_id=1131064795]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = 170.0
+offset_right = 48.5
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Done!"
+
+[node name="PressToContinue" type="Label" parent="." unique_id=1148474422]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.99997
+offset_top = 195.00006
+offset_right = 314.0
+offset_bottom = 239.00006
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Press any button to continue"
+
+[node name="Presented" type="Label" parent="." unique_id=917574084]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.99997
+offset_top = -237.0
+offset_right = 251.0
+offset_bottom = -193.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Presented by:"
+horizontal_alignment = 1
+
+[node name="GameStudio" type="TextureRect" parent="." unique_id=438792821]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.49997
+offset_top = -271.75
+offset_right = 249.5
+offset_bottom = 207.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+texture = ExtResource("2_xxyq0")
+
+[node name="Label" type="Label" parent="GameStudio" unique_id=748675334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.5
+offset_top = 245.0
+offset_right = 208.5
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Placeholder Game Studios"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1681697714]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.49997
+offset_top = 216.0
+offset_right = 377.5
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+theme_override_font_sizes/font_size = 53
+step = 1.0
