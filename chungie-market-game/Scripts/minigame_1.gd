@@ -2,11 +2,10 @@
 extends Node2D
 
 @onready var block_template: StaticBody2D = $BlockTemplate
-
 var active_blocks: Array[StaticBody2D] = []
 
 @export var scroll_speed: float = 100.0
-@export var block_width: float = 128.0
+@export var block_width: float = 63.0
 @export var spawn_x: float = 1200.0
 @export var despawn_x: float = -500.0
 
@@ -20,7 +19,7 @@ func _ready() -> void:
 	block_template.visible = false
 
 	# Spawn starting blocks
-	for i in range(10):
+	for i in range(20):
 		_spawn_block(spawn_x - (i * block_width))
 
 
@@ -55,7 +54,7 @@ func _spawn_block(x_pos: float) -> void:
 		return
 
 	block.visible = true
-	block.position = Vector2(x_pos, randf_range(300.0, 500.0))
+	block.position = Vector2(x_pos, 425)
 
 	add_child(block)
 	active_blocks.append(block)
