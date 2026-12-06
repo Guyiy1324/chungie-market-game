@@ -3,8 +3,20 @@
 [ext_resource type="StyleBox" uid="uid://4lngtq1ry1jm" path="res://Assets/new_style_box_flat.tres" id="1_0vcl5"]
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_lcet5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcet5"]
+bg_color = Color(0.6523105, 0.25592273, 0.65694755, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biuy5"]
+bg_color = Color(0.29411766, 0.08235294, 0.29411766, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prtri"]
+bg_color = Color(0.39521152, 0.12575051, 0.40064898, 1)
+
 [resource]
 default_font = ExtResource("2_lcet5")
 default_font_size = 60
+Button/styles/hover = SubResource("StyleBoxFlat_lcet5")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_biuy5")
+Button/styles/normal = SubResource("StyleBoxFlat_prtri")
 Label/colors/font_color = Color(1, 1, 1, 1)
 PanelContainer/styles/panel = ExtResource("1_0vcl5")
