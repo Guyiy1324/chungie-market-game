@@ -1,8 +1,8 @@
 extends Control
 
 
-@export var outro_distance: float = 500.0
-@export var outro_time: float = 0.7
+@export var outro_distance: float = 1080.0
+@export var outro_time: float = 1.0
 
 
 @onready var loading_text: Label = $loading
@@ -55,7 +55,7 @@ func start_opening() -> void:
 		"scale",
 		normal_logo_scale,
 		0.55
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	await logo_tween.finished
 	loading_text.visible = true
 	progress_bar.visible = true
@@ -110,14 +110,14 @@ func pulse_continue_label() -> void:
 		press_to_continue,
 		"modulate:a",
 		0.3,
-		1.0
+		0.5
 	)
 
 	pulse_tween.tween_property(
 		press_to_continue,
 		"modulate:a",
 		1.0,
-		1.0
+		0.5
 	)
 
 

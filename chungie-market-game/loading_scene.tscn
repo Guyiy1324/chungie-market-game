@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dabouo28ghts"]
 
 [ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
+[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_o0xhw"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_xxyq0"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
 
 [node name="Loading Scene" type="Control" unique_id=1295100034]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3wrsp")
+
+[node name="Main Menu" type="PanelContainer" parent="." unique_id=194406708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 760.0
+offset_right = 643.0
+offset_bottom = 1120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_o0xhw")
 
 [node name="Background" type="TextureRect" parent="." unique_id=385874130]
 layout_mode = 1
