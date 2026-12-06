@@ -16,7 +16,7 @@ var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
 var current_height = 1
-
+var pit = 0
 func _ready() -> void:
 	randomize()
 
@@ -66,8 +66,15 @@ func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 		y_pos -= 64
 
 func get_height(height: int, tier: int) -> int:
+	if pit != 0:
+		pit -= 1
+		return 0
 	if tier == 1:
-		height += randi_range(randi_range(-2, 0), randi_range(0, 2))
+		if randi_range(0, 20) == 0:
+			pit = randi_range(0, 2)
+			return 0
+		else:
+			height += randi_range(randi_range(-2, 0), randi_range(0, 2))
 	
 	if height > 12:
 		height = 12
