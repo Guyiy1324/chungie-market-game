@@ -2,6 +2,10 @@
 
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://icon.svg" id="3_1ehe0"]
+[ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="3_ce3w2"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
 layout_mode = 3
@@ -12,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_48xlc")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1989494830]
+[node name="Main Menu" type="PanelContainer" parent="." unique_id=1989494830]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,55 +24,188 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1062260011]
+[node name="HBoxContainer" type="HBoxContainer" parent="Main Menu" unique_id=1062260011]
 layout_mode = 2
 
-[node name="LeftSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1965161144]
+[node name="LeftSpacer" type="MarginContainer" parent="Main Menu/HBoxContainer" unique_id=1965161144]
 layout_mode = 2
 theme_override_constants/margin_right = 100
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=579098302]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main Menu/HBoxContainer" unique_id=579098302]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_constants/separation = 30
 
-[node name="TopSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=722339444]
+[node name="TopSpacer" type="MarginContainer" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=722339444]
 layout_mode = 2
 theme_override_constants/margin_bottom = 80
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1212190573]
+[node name="TextureRect" type="TextureRect" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1212190573]
 layout_mode = 2
 texture = ExtResource("2_1ehe0")
 
-[node name="Play" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1160525426]
+[node name="Play" type="Button" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1160525426]
 custom_minimum_size = Vector2(300, 100)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Play"
 
-[node name="Settings" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1578456671]
+[node name="Settings" type="Button" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1578456671]
 custom_minimum_size = Vector2(300, 100)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Settings"
 
-[node name="Credits" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1356857617]
+[node name="Credits" type="Button" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1356857617]
 custom_minimum_size = Vector2(300, 100)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Credits"
 
-[node name="VersionSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=406163868]
+[node name="VersionSpacer" type="MarginContainer" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=406163868]
 layout_mode = 2
 theme_override_constants/margin_bottom = 100
 
-[node name="Version" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1771661756]
+[node name="Version" type="Label" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1771661756]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Version: g4.8-rc4 v0.5"
 horizontal_alignment = 1
+
+[node name="Loading Scene" type="Control" parent="." unique_id=106990525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_ce3w2")
+
+[node name="Background" type="TextureRect" parent="Loading Scene" unique_id=2019111545]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_eyvuq")
+
+[node name="loading" type="Label" parent="Loading Scene" unique_id=34220747]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = 170.0
+offset_right = 84.5
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Loading..."
+
+[node name="done" type="Label" parent="Loading Scene" unique_id=624863037]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = 170.0
+offset_right = 48.5
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Done!"
+
+[node name="PressToContinue" type="Label" parent="Loading Scene" unique_id=332228012]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.99997
+offset_top = 195.00006
+offset_right = 314.0
+offset_bottom = 239.00006
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Press any button to continue"
+
+[node name="Presented" type="Label" parent="Loading Scene" unique_id=923748577]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.99997
+offset_top = -237.0
+offset_right = 251.0
+offset_bottom = -193.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+text = "Presented by:"
+horizontal_alignment = 1
+
+[node name="GameStudio" type="TextureRect" parent="Loading Scene" unique_id=1125210662]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.49997
+offset_top = -271.75
+offset_right = 249.5
+offset_bottom = 207.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+texture = ExtResource("3_1ehe0")
+
+[node name="Label" type="Label" parent="Loading Scene/GameStudio" unique_id=239780227]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.5
+offset_top = 245.0
+offset_right = 208.5
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Placeholder Game Studios"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Loading Scene" unique_id=386687364]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.49997
+offset_top = 216.0
+offset_right = 377.5
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+theme_override_font_sizes/font_size = 53
+step = 1.0
