@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://cux6m2nkba3gv"]
+
+[ext_resource type="StyleBox" uid="uid://4lngtq1ry1jm" path="res://Assets/new_style_box_flat.tres" id="1_0vcl5"]
+[ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_lcet5"]
+
+[resource]
+default_font = ExtResource("2_lcet5")
+default_font_size = 60
+Label/colors/font_color = Color(1, 1, 1, 1)
+PanelContainer/styles/panel = ExtResource("1_0vcl5")

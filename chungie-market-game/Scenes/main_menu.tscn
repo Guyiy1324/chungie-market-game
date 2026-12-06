@@ -1,3 +1,74 @@
 [gd_scene format=3 uid="uid://dvls74lnu28n3"]
 
-[node name="Node2D" type="Node2D" unique_id=985500497]
+[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/GameTheme.tres" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
+
+[node name="main_menu" type="Control" unique_id=2135310102]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_48xlc")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1989494830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1062260011]
+layout_mode = 2
+
+[node name="LeftSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1965161144]
+layout_mode = 2
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=579098302]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="TopSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=722339444]
+layout_mode = 2
+theme_override_constants/margin_bottom = 80
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1212190573]
+layout_mode = 2
+texture = ExtResource("2_1ehe0")
+
+[node name="Play" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1160525426]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play"
+
+[node name="Settings" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1578456671]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
+[node name="Credits" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1356857617]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Credits"
+
+[node name="VersionSpacer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=406163868]
+layout_mode = 2
+theme_override_constants/margin_bottom = 100
+
+[node name="Version" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1771661756]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Version: g4.8-rc4 v0.5"
+horizontal_alignment = 1
