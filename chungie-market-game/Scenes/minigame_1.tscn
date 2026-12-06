@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c12i8yts2s4im"]
 
 [ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://Scripts/minigame_1.gd" id="1_2n61g"]
-[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://icon.svg" id="2_gi7k6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
 size = Vector2(126, 115)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_enoba"]
+load_path = "res://.godot/imported/toptile_1.png-f191dcc2f86a5db096ae07cc43f6130a.ctex"
 
 [node name="Node2D" type="Node2D" unique_id=1164161818]
 script = ExtResource("1_2n61g")
@@ -16,4 +18,4 @@ position = Vector2(1, -1.5)
 shape = SubResource("RectangleShape2D_2n61g")
 
 [node name="Sprite2D" type="Sprite2D" parent="BlockTemplate" unique_id=308294571]
-texture = ExtResource("2_gi7k6")
+texture = SubResource("CompressedTexture2D_enoba")
