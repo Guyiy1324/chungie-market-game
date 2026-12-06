@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
-[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://icon.svg" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="3_ce3w2"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
@@ -78,6 +78,7 @@ text = "Version: g4.8-rc4 v0.5"
 horizontal_alignment = 1
 
 [node name="Loading Scene" type="Control" parent="." unique_id=106990525]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -102,9 +103,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -46.5
+offset_left = -41.5
 offset_top = 170.0
-offset_right = 84.5
+offset_right = 89.5
 offset_bottom = 214.0
 grow_horizontal = 2
 grow_vertical = 2
