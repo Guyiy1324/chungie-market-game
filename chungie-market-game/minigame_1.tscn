@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://hfv82f3nsey3"]
+
+[ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://minigame_1.gd" id="1_2n61g"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://icon.svg" id="2_gi7k6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
+size = Vector2(126, 115)
+
+[node name="Node2D" type="Node2D" unique_id=1164161818]
+script = ExtResource("1_2n61g")
+
+[node name="BlockTemplate" type="StaticBody2D" parent="." unique_id=1910174072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockTemplate" unique_id=385681595]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_2n61g")
+
+[node name="Sprite2D" type="Sprite2D" parent="BlockTemplate" unique_id=308294571]
+texture = ExtResource("2_gi7k6")
