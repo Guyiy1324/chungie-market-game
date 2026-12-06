@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvls74lnu28n3"]
 
-[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/GameTheme.tres" id="1_48xlc"]
+[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
