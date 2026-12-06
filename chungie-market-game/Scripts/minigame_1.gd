@@ -10,9 +10,12 @@ var active_blocks: Array[StaticBody2D] = []
 @export var despawn_x: float = -500.0
 
 var distance_since_last_spawn: float = 0.0
+const design_tier = 1
 const tile_tier = "3"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
+
+var current_height = 1
 
 func _ready() -> void:
 	randomize()
@@ -21,6 +24,7 @@ func _ready() -> void:
 
 	for i in range(35):
 		_spawn_block(spawn_x - (i * block_width), 1030, 1)
+
 
 func _process(delta: float) -> void:
 
@@ -41,16 +45,8 @@ func _process(delta: float) -> void:
 
 	while distance_since_last_spawn >= block_width:
 		distance_since_last_spawn -= block_width
-		var random_num = randi_range(1, 4)
-		if random_num == 1:
-			_spawn_block(spawn_x, 1030, 1)
-		elif random_num == 2:
-			_spawn_block(spawn_x, 1030, 2)
-		elif random_num == 3:
-			_spawn_block(spawn_x, 1030, 3)
-		elif random_num == 4:
-			_spawn_block(spawn_x, 1030, 4)
-
+		current_height = get_height(current_height, design_tier)
+		_spawn_block(spawn_x, 1030, current_height)
 
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 	for i in range(num):
@@ -68,3 +64,13 @@ func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 		add_child(block)
 		active_blocks.append(block)
 		y_pos -= 64
+
+func get_height(height: int, tier: int) -> int:
+	if tier == 1:
+		height += randi_range(randi_range(-2, 0), randi_range(0, 2))
+	
+	if height > 12:
+		height = 12
+	if height < 1:
+		height = 1
+	return height
