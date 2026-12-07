@@ -1,4 +1,4 @@
-class_name devStats
+class_name DevStats
 extends Resource
 
 enum Role {LEAD_DEV, CONCEPT, ARTIST, COMPOSER}
