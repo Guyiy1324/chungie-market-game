@@ -8,13 +8,17 @@ extends Control
 @onready var presented_text: Label = $Presented
 @onready var game_studio: Control = $logo
 @onready var progress_bar: ProgressBar = $ProgressBar
+@onready var logo_move : Area2D = $"Move the logo here"
+
 
 var loading_finished: bool = false
 var outro_started: bool = false
 var normal_logo_scale: Vector2
+var logo_final_position: Vector2
 
 func _ready() -> void:
 	normal_logo_scale = game_studio.scale
+	logo_final_position = logo_move.position
 	visible = true
 	var correct_scale: float = min(normal_logo_scale.x, normal_logo_scale.y)
 	normal_logo_scale = Vector2(correct_scale, correct_scale)
@@ -31,8 +35,25 @@ func _ready() -> void:
 func start_opening() -> void:
 	presented_text.visible = true
 	var logo_tween: Tween = create_tween()
+	
 	logo_tween.tween_property(game_studio, "scale", normal_logo_scale, 0.55).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	await logo_tween.finished
+	await get_tree().create_timer(1.5).timeout
+	
+	var fade_tween: Tween = create_tween()
+	
+	fade_tween.set_parallel(true)
+	fade_tween.tween_property($Presented,"modulate:a", 0, 0.5)
+	fade_tween.tween_property($logo/PanelContainer/GameStudio/Label, "modulate:a", 0, 0.5)
+	
+	pivot_offset = size / 2.0
+	var logo_move_tween: Tween = create_tween()
+
+	logo_move_tween.set_parallel(true)
+	logo_move_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	logo_move_tween.tween_property(game_studio, "position", Vector2(logo_final_position), 1.0)
+	logo_move_tween.tween_property(game_studio, "scale", Vector2(0.35, 0.35), 1.0)
+	await logo_move_tween.finished
+
 	loading_text.visible = true
 	progress_bar.visible = true
 	await load_progress()
@@ -107,3 +128,7 @@ func play_outro() -> void:
 	await outro_tween.finished
 	visible = false
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+
+func _on_timer_timeout() -> void:
+	pass

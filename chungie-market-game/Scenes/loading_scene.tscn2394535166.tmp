@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://dabouo28ghts"]
+
+[ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
+[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_o0xhw"]
+[ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="3_tlbop"]
+[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="4_tlbop"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlbop"]
+size = Vector2(150, 150)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dvpe"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 10
+
+[node name="Loading Scene" type="Control" unique_id=1295100034]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3wrsp")
+outro_distance = null
+outro_time = null
+
+[node name="Main Menu" type="PanelContainer" parent="." unique_id=194406708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1080.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("2_o0xhw")
+
+[node name="Background" type="TextureRect" parent="." unique_id=385874130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_eyvuq")
+
+[node name="loading" type="Label" parent="." unique_id=1155587600]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = 288.0
+offset_right = 69.0
+offset_bottom = 332.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 48
+text = "Loading..."
+
+[node name="done" type="Label" parent="." unique_id=1131064795]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = 290.0
+offset_right = 35.5
+offset_bottom = 334.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 48
+text = "Done!"
+
+[node name="PressToContinue" type="Label" parent="." unique_id=1148474422]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 306.5
+offset_right = 248.0
+offset_bottom = 353.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 64
+text = "Press any button to continue"
+horizontal_alignment = 1
+
+[node name="Presented" type="Label" parent="." unique_id=917574084]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -392.5
+offset_right = 194.0
+offset_bottom = -345.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 64
+text = "Presented by:"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1681697714]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -426.0
+offset_top = 333.0
+offset_right = 791.4783
+offset_bottom = 410.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6747554, 0.6747554)
+mouse_filter = 1
+theme_override_font_sizes/font_size = 53
+step = 1.0
+
+[node name="Move the logo here" type="Area2D" parent="." unique_id=97084212]
+position = Vector2(1653, 179)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Move the logo here" unique_id=1724771649]
+shape = SubResource("RectangleShape2D_tlbop")
+
+[node name="logo" type="Control" parent="." unique_id=580813540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="logo" unique_id=783596530]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.5
+offset_top = -328.5
+offset_right = 256.5
+offset_bottom = 184.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dvpe")
+
+[node name="GameStudio" type="TextureRect" parent="logo/PanelContainer" unique_id=438792821]
+layout_mode = 2
+texture = ExtResource("4_tlbop")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="logo/PanelContainer/GameStudio" unique_id=748675334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.5
+offset_top = 248.0
+offset_right = 256.5
+offset_bottom = 312.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 86
+text = "Chungie Market Inc."
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=919311910]
+wait_time = 2.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
