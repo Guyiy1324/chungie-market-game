@@ -148,4 +148,6 @@ texture = ExtResource("5_n45e2")
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="PlayGame/new" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="PlayGame/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="PlayGame/return" to="." method="_on_return_pressed"]

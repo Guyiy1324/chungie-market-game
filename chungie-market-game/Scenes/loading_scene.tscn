@@ -183,5 +183,5 @@ size_flags_vertical = 8
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("3_tlbop")
 theme_override_font_sizes/font_size = 86
-text = "Chungie Market"
+text = "Chungie Market Inc."
 horizontal_alignment = 1
