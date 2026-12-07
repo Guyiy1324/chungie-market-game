@@ -20,6 +20,7 @@ var pit = 0
 var y_val = 1030
 var hilly = 0
 var hill_timer = 0
+var double_pit = true
 func _ready() -> void:
 	randomize()
 
@@ -48,8 +49,17 @@ func _process(delta: float) -> void:
 
 	while distance_since_last_spawn >= block_width:
 		distance_since_last_spawn -= block_width
-		current_height = get_height(current_height, design_tier)
-		_spawn_block(spawn_x, y_val, current_height)
+		if pit != 0:
+			pit -= 1
+			if pit == 0 and double_pit:
+				current_height = get_height(current_height, design_tier)
+				_spawn_block(spawn_x, y_val, current_height)
+				current_height = get_height(current_height, design_tier)
+				pit = randi_range(0, 3)
+		else:
+			_spawn_block(spawn_x, y_val, current_height)
+			current_height = get_height(current_height, design_tier)
+
 
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 	for i in range(num):
@@ -69,21 +79,16 @@ func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 		y_pos -= 64
 
 func get_height(height: int, tier: int) -> int:
-	if pit != 0:
-		pit -= 1
-		return 0
 	if tier == 1:
-		if randi_range(0, 20) == 0:
+		if randi_range(0, 15) == 0:
 			pit = randi_range(0, 2)
-			return 0
-		else:
-			height += randi_range(randi_range(-2, 0), randi_range(0, 2))
+		height += randi_range(randi_range(-2, 0), randi_range(0, 2))
 	elif tier == 2:
-		if randi_range(0, 20) == 0:
-			pit = randi_range(0, 2)
-			return 0
-		else:
-			height = get_height_tier_2(height)
+		if randi_range(0, 10) == 0:
+			pit = randi_range(0, 3)
+			if randi_range(0, 2) == 0:
+				double_pit = true
+		height = get_height_tier_2(height)
 		
 
 	if height > 12:
@@ -96,11 +101,9 @@ func get_height_tier_2(height: int) -> int:
 	if hill_timer == 0:
 		hilly = randi_range(-1, 1)
 		hill_timer = randi_range(3, 10)
-		
-	if height < 6:
-		height = randi_range(-1 + hilly, 2 + hilly)
+	if height < 8:
+		height += randi_range(-1 + hilly, 2 + hilly)
 	else:
-		height = randi_range(-3 + hilly, 1 + hilly)
-	
+		height += randi_range(-2 + hilly, 1 + hilly)
 	hill_timer -= 1
 	return height
