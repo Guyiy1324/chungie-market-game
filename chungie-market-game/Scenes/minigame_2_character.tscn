@@ -1,3 +1,27 @@
 [gd_scene format=3 uid="uid://b3t8i8ppl7ahu"]
 
-[node name="minigame_2_character" type="Node2D" unique_id=27099114]
+[ext_resource type="Script" uid="uid://b0mkgdvy2mi8a" path="res://Scripts/minigame_2_character.gd" id="1_1xojd"]
+[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="1_6b4dd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xojd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6b4dd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1mi8"]
+size = Vector2(512, 512)
+
+[node name="minigame_2_character" type="CharacterBody2D" unique_id=1403257885]
+script = ExtResource("1_1xojd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=626510722]
+sprite_frames = SubResource("SpriteFrames_1xojd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814278503]
+shape = SubResource("RectangleShape2D_x1mi8")
