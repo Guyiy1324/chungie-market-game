@@ -70,7 +70,7 @@ var state = IDLE
 #	emit_signal("Hi")
 #	state = WANDER
 
-#region | Experimental code for idle movement
+#region | Experimental code for idle movement (Code written by idi0cy)
 
 var targetPosition = global_position
 var moving = false
