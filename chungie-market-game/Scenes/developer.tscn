@@ -20,7 +20,7 @@ scale = Vector2(0.34375, 0.5625)
 texture = ExtResource("2_d4v1q")
 
 [node name="Timer" type="Timer" parent="." unique_id=2082592022]
-process_callback = 0
+wait_time = 50.0
 autostart = true
 
 [connection signal="timeout" from="Timer" to="CharacterBody2D" method="_on_timer_timeout"]
