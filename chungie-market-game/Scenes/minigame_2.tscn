@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cbmosyv8p03k3"]
+
+[ext_resource type="Script" uid="uid://d3rkl8q2sbpqp" path="res://Scenes/minigame_2.gd" id="1_l4g8r"]
+[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="1_psbsm"]
+[ext_resource type="PackedScene" uid="uid://b3t8i8ppl7ahu" path="res://Scenes/minigame_2_character.tscn" id="3_dfb65"]
+
+[node name="minigame_2" type="Node" unique_id=1477169313]
+script = ExtResource("1_l4g8r")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=523198268]
+position = Vector2(960, 540)
+scale = Vector2(29.999994, 16.874998)
+texture = ExtResource("1_psbsm")
+
+[node name="minigame_2_character" parent="." unique_id=1403257885 instance=ExtResource("3_dfb65")]
+position = Vector2(960, 540)
+scale = Vector2(29.999994, 16.874998)
