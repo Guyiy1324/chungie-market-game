@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c1i2hl1km7l5b"]
 
+[ext_resource type="Script" uid="uid://bgjynkm1wa5wk" path="res://Scenes/settings.gd" id="1_i44u3"]
+[ext_resource type="AudioStream" uid="uid://j141k1m6khty" path="res://Assets/Audio/Goodyyes.mp3" id="2_lhmql"]
+
 [node name="settings" type="Control" unique_id=1330092381]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +10,56 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_i44u3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1895864832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=843841532]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=113695569]
+layout_mode = 2
+text = "Volume"
+
+[node name="volumn" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=522990842]
+layout_mode = 2
+min_value = -15.0
+max_value = 15.0
+step = 0.1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=479675394]
+layout_mode = 2
+text = "Mute"
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=820528917]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1225467478]
+layout_mode = 2
+text = "Resolution"
+
+[node name="resolutions" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=821159484]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "1920x1080"
+popup/item_0/id = 0
+popup/item_1/text = "1600x900"
+popup/item_1/id = 1
+popup/item_2/text = "1280x720"
+popup/item_2/id = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028810468]
+stream = ExtResource("2_lhmql")
+autoplay = true
+parameters/looping = true
+
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/volumn" to="." method="_on_volumn_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/resolutions" to="." method="_on_resolutions_item_selected"]
