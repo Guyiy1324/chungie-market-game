@@ -8,3 +8,5 @@ var last_name: String = ""
 var health: int = 100
 var skill_level: int = 1
 var alive: bool = true
+#(leo) the damage variable you asked for Idk what you wanted
+var damage: float
