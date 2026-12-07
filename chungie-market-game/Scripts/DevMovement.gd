@@ -5,10 +5,12 @@ enum {
 	WANDER
 }
 
+signal Hi
+
 @onready var start_position = global_position
 @onready var target_position = global_position
 
-const ACCELERATION = 300
+const ACCELERATION = 10
 const MAX_SPEED = 50
 const TOLERANCE = 4.0
 
@@ -16,13 +18,13 @@ var speed = 300.0
 var target = position
 var state = IDLE
 
-#func _input(event):
+func _input(event):
 	# Use is_action_pressed to only accept single taps as input instead of mouse drags.
-	#if event.is_action_pressed("ui_click"):
-	#	target = get_global_mouse_position()
+	if event.is_action_pressed("ui_click") and IDLE:
+		target = get_global_mouse_position()
 
 func update_target_position():
-	var target_vector = Vector2(randf_range(-32, 32), randf_range(-32, 32))
+	var target_vector = Vector2(randf_range(-64, 64), randf_range(-64, 64))
 	print(target_vector)
 	target_position = start_position + target_vector
 
@@ -33,13 +35,15 @@ func is_at_target_position():
 func _physics_process(delta):
 	match state:
 		IDLE:
-			state = WANDER
-			# Maybe wait for X seconds with a timer before moving on
-			
+			_on_timer_timeout()
 			update_target_position()
 	
 		WANDER:
-			accelerate_to_point(target_position, ACCELERATION * delta)
+			$Sprite2D.position = $"..".position.lerp(get_global_mouse_position(), delta)
+
+			#$Area2D.position = get_global_mouse_position()
+			$"..".position = $"..".position.lerp(target_position, delta * ACCELERATION)
+			#accelerate_to_point(target_position, ACCELERATION * delta)
 			
 			if is_at_target_position():
 				state = IDLE
@@ -62,4 +66,6 @@ func accelerate(acceleration_vector):
 
 
 func _on_timer_timeout() -> void:
+	print("timer done type shyt")
+	emit_signal("Hi")
 	state = WANDER
