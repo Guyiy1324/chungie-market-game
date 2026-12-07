@@ -6,23 +6,26 @@ var active_blocks: Array[StaticBody2D] = []
 
 @export var scroll_speed: float = 100.0
 @export var block_width: float = 62.0
-@export var spawn_x: float = 2050.0
+@export var spawn_x: float = 2500.0
 @export var despawn_x: float = -500.0
 
 var distance_since_last_spawn: float = 0.0
-const design_tier = 1
+const design_tier = 2
 const tile_tier = "3"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
 var current_height = 1
 var pit = 0
+var y_val = 1030
+var hilly = 0
+var hill_timer = 0
 func _ready() -> void:
 	randomize()
 
 	block_template.visible = false
 
-	for i in range(35):
+	for i in range(45):
 		_spawn_block(spawn_x - (i * block_width), 1030, 1)
 
 
@@ -46,7 +49,7 @@ func _process(delta: float) -> void:
 	while distance_since_last_spawn >= block_width:
 		distance_since_last_spawn -= block_width
 		current_height = get_height(current_height, design_tier)
-		_spawn_block(spawn_x, 1030, current_height)
+		_spawn_block(spawn_x, y_val, current_height)
 
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 	for i in range(num):
@@ -75,9 +78,29 @@ func get_height(height: int, tier: int) -> int:
 			return 0
 		else:
 			height += randi_range(randi_range(-2, 0), randi_range(0, 2))
-	
+	elif tier == 2:
+		if randi_range(0, 20) == 0:
+			pit = randi_range(0, 2)
+			return 0
+		else:
+			height = get_height_tier_2(height)
+		
+
 	if height > 12:
 		height = 12
 	if height < 1:
 		height = 1
+	return height
+	
+func get_height_tier_2(height: int) -> int:
+	if hill_timer == 0:
+		hilly = randi_range(-1, 1)
+		hill_timer = randi_range(3, 10)
+		
+	if height < 6:
+		height = randi_range(-1 + hilly, 2 + hilly)
+	else:
+		height = randi_range(-3 + hilly, 1 + hilly)
+	
+	hill_timer -= 1
 	return height
