@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
 [ext_resource type="Script" uid="uid://c6y5amj1x6dab" path="res://Scenes/main_menu.gd" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="4_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="5_n45e2"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
 layout_mode = 3
@@ -79,14 +80,71 @@ size_flags_vertical = 8
 text = "Version: g4.8-rc4 v0.19 twig2"
 horizontal_alignment = 1
 
-[node name="PlayGameMenu" type="TextureRect" parent="Main Menu" unique_id=750856662]
-visible = false
+[node name="PlayGame" type="Control" parent="." unique_id=792577859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayGameMenu" type="TextureRect" parent="PlayGame" unique_id=750856662]
+modulate = Color(1, 1, 1, 0.7058824)
 custom_minimum_size = Vector2(1500, 1000)
-layout_mode = 2
+layout_mode = 0
+offset_left = 210.0
+offset_top = 40.0
+offset_right = 1710.0
+offset_bottom = 1040.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("4_ce3w2")
 
+[node name="new" type="Button" parent="PlayGame" unique_id=381473799]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 707.0
+offset_right = 791.0
+offset_bottom = 801.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 128
+text = "New Game"
+
+[node name="continue" type="Button" parent="PlayGame" unique_id=673947333]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 707.0
+offset_right = 1568.0
+offset_bottom = 801.0
+theme_override_font_sizes/font_size = 128
+text = "Continue Game"
+
+[node name="return" type="Button" parent="PlayGame" unique_id=1097395100]
+layout_mode = 0
+offset_left = 1290.0
+offset_top = 936.0
+offset_right = 1677.0
+offset_bottom = 1003.0
+theme_override_font_sizes/font_size = 64
+text = "Return to Main Menu"
+
+[node name="TextureRect" type="TextureRect" parent="PlayGame" unique_id=2013194984]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 174.0
+offset_right = 843.0
+offset_bottom = 638.0
+texture = ExtResource("5_n45e2")
+
+[node name="TextureRect2" type="TextureRect" parent="PlayGame" unique_id=1294839077]
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 174.0
+offset_right = 1519.0
+offset_bottom = 638.0
+texture = ExtResource("5_n45e2")
+
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="PlayGame/return" to="." method="_on_return_pressed"]

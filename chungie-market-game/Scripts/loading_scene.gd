@@ -38,10 +38,10 @@ func start_opening() -> void:
 	await load_progress()
 	loading_finished = true
 	loading_text.visible = false
-	progress_bar.visible = false
 	done_text.visible = true
 	await get_tree().create_timer(0.5).timeout
 	done_text.visible = false
+	progress_bar.visible = false
 	press_to_continue.visible = true
 	fade_in_continue_label()
 	pulse_continue_label()
