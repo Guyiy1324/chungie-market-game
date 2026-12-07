@@ -15,6 +15,7 @@ const tile_tier = "3"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
+var speed_up = 0
 var current_height = 1
 var pit = 0
 var y_val = 1030
@@ -60,6 +61,10 @@ func _process(delta: float) -> void:
 		else:
 			_spawn_block(spawn_x, y_val, current_height)
 			current_height = get_height(current_height, design_tier)
+	speed_up += 1
+	if speed_up == 15:
+		speed += 1
+		speed_up = 0
 
 
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
