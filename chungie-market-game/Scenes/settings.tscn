@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c1i2hl1km7l5b"]
 
 [ext_resource type="Script" uid="uid://bgjynkm1wa5wk" path="res://Scenes/settings.gd" id="1_i44u3"]
+[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="2_aaqfp"]
 [ext_resource type="AudioStream" uid="uid://j141k1m6khty" path="res://Assets/Audio/Goodyyes.mp3" id="2_lhmql"]
+[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="3_j2dne"]
 
 [node name="settings" type="Control" unique_id=1330092381]
 layout_mode = 3
@@ -12,40 +14,130 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i44u3")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1895864832]
+[node name="Background" type="TextureRect" parent="." unique_id=187991820]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_aaqfp")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=843841532]
-layout_mode = 2
+[node name="Front" type="TextureRect" parent="." unique_id=2142288813]
+layout_mode = 0
+offset_left = 610.0
+offset_top = 201.0
+offset_right = 1339.0
+offset_bottom = 878.0
+texture = ExtResource("3_j2dne")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=113695569]
-layout_mode = 2
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028810468]
+stream = ExtResource("2_lhmql")
+autoplay = true
+parameters/looping = true
+
+[node name="SettingsMenu" type="Control" parent="." unique_id=892897816]
+anchors_preset = 0
+offset_left = -88.0
+offset_top = 64.0
+offset_right = -48.0
+offset_bottom = 104.0
+
+[node name="Label2" type="Label" parent="SettingsMenu" unique_id=113695569]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 262.5
+offset_right = 1146.5
+offset_bottom = 329.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 text = "Volume"
 
-[node name="volumn" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=522990842]
-layout_mode = 2
+[node name="volumn" type="HSlider" parent="SettingsMenu" unique_id=522990842]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 336.0
+offset_right = 1047.75
+offset_bottom = 352.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
 min_value = -15.0
 max_value = 15.0
 step = 0.1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=479675394]
-layout_mode = 2
+[node name="Label" type="Label" parent="SettingsMenu" unique_id=479675394]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 390.5
+offset_right = 1146.5
+offset_bottom = 457.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 text = "Mute"
 
-[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=820528917]
-layout_mode = 2
+[node name="CheckBox" type="CheckBox" parent="SettingsMenu" unique_id=820528917]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 457.0
+offset_right = 1146.5
+offset_bottom = 481.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1225467478]
-layout_mode = 2
+[node name="Label3" type="Label" parent="SettingsMenu" unique_id=1225467478]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 510.5
+offset_right = 1146.5
+offset_bottom = 577.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 text = "Resolution"
 
-[node name="resolutions" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=821159484]
-layout_mode = 2
+[node name="resolutions" type="OptionButton" parent="SettingsMenu" unique_id=821159484]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 582.5
+offset_right = 1146.5
+offset_bottom = 613.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
 selected = 0
 item_count = 3
 popup/item_0/text = "1920x1080"
@@ -55,11 +147,64 @@ popup/item_1/id = 1
 popup/item_2/text = "1280x720"
 popup/item_2/id = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028810468]
-stream = ExtResource("2_lhmql")
-autoplay = true
-parameters/looping = true
+[node name="Label4" type="Label" parent="SettingsMenu" unique_id=8568941]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 630.5
+offset_right = 1146.5
+offset_bottom = 697.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Fullscreen"
 
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/volumn" to="." method="_on_volumn_value_changed"]
-[connection signal="toggled" from="MarginContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
-[connection signal="item_selected" from="MarginContainer/VBoxContainer/resolutions" to="." method="_on_resolutions_item_selected"]
+[node name="CheckBox2" type="CheckBox" parent="SettingsMenu" unique_id=1110062920]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 733.5
+offset_top = 696.0
+offset_right = 1146.5
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="Label" type="Label" parent="." unique_id=1895111665]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -316.0
+offset_right = 124.0
+offset_bottom = -228.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+
+[node name="Button" type="Button" parent="." unique_id=1753191468]
+layout_mode = 0
+offset_left = 1560.0
+offset_top = 1008.0
+offset_right = 1898.0
+offset_bottom = 1061.0
+theme_override_font_sizes/font_size = 32
+text = "Return to Main Menu"
+
+[connection signal="value_changed" from="SettingsMenu/volumn" to="." method="_on_volumn_value_changed"]
+[connection signal="toggled" from="SettingsMenu/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="item_selected" from="SettingsMenu/resolutions" to="." method="_on_resolutions_item_selected"]
+[connection signal="toggled" from="SettingsMenu/CheckBox2" to="." method="_on_check_box_2_toggled"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
