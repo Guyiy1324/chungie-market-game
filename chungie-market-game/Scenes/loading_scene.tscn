@@ -113,26 +113,6 @@ theme_override_font_sizes/font_size = 64
 text = "Presented by:"
 horizontal_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=783596530]
-clip_children = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.5
-offset_top = -313.5
-offset_right = 256.5
-offset_bottom = 199.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0dvpe")
-
-[node name="GameStudio" type="TextureRect" parent="PanelContainer" unique_id=438792821]
-layout_mode = 2
-texture = ExtResource("4_tlbop")
-
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1681697714]
 clip_contents = true
 layout_mode = 1
@@ -151,13 +131,56 @@ scale = Vector2(0.6747554, 0.6747554)
 theme_override_font_sizes/font_size = 53
 step = 1.0
 
-[node name="Label" type="Label" parent="." unique_id=748675334]
-layout_mode = 0
-offset_left = 801.0
-offset_top = 733.0
-offset_right = 1118.0
-offset_bottom = 797.0
+[node name="logo" type="Control" parent="." unique_id=580813540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="logo" unique_id=783596530]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.5
+offset_top = -328.5
+offset_right = 256.5
+offset_bottom = 184.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dvpe")
+
+[node name="GameStudio" type="TextureRect" parent="logo/PanelContainer" unique_id=438792821]
+layout_mode = 2
+texture = ExtResource("4_tlbop")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="logo" unique_id=748675334]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.5
+offset_top = 176.0
+offset_right = 256.5
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 8
+offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("3_tlbop")
 theme_override_font_sizes/font_size = 86
 text = "Chungie Market"
