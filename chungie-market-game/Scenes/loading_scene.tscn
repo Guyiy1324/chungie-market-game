@@ -180,6 +180,7 @@ texture = ExtResource("4_tlbop")
 stretch_mode = 2
 
 [node name="Label" type="Label" parent="logo/PanelContainer/GameStudio" unique_id=748675334]
+top_level = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -194,6 +195,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_tlbop")
 theme_override_font_sizes/font_size = 86
 text = "Chungie Market Inc."
