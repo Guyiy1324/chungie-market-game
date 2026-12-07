@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_o0xhw"]
-[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_xxyq0"]
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="3_tlbop"]
+[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="4_tlbop"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dvpe"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 10
 
 [node name="Loading Scene" type="Control" unique_id=1295100034]
 layout_mode = 3
@@ -106,38 +113,25 @@ theme_override_font_sizes/font_size = 64
 text = "Presented by:"
 horizontal_alignment = 1
 
-[node name="GameStudio" type="TextureRect" parent="." unique_id=438792821]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=783596530]
+clip_children = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -249.5
-offset_top = -325.75
-offset_right = 249.5
-offset_bottom = 153.75
+offset_left = -256.5
+offset_top = -313.5
+offset_right = 256.5
+offset_bottom = 199.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_xxyq0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dvpe")
 
-[node name="Label" type="Label" parent="GameStudio" unique_id=748675334]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.606
-offset_left = -208.5
-offset_top = 241.79926
-offset_right = 208.5
-offset_bottom = 234.97226
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_tlbop")
-theme_override_font_sizes/font_size = 86
-text = "Placeholder Game Studios"
-horizontal_alignment = 1
+[node name="GameStudio" type="TextureRect" parent="PanelContainer" unique_id=438792821]
+layout_mode = 2
+texture = ExtResource("4_tlbop")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1681697714]
 clip_contents = true
@@ -156,3 +150,15 @@ grow_vertical = 2
 scale = Vector2(0.6747554, 0.6747554)
 theme_override_font_sizes/font_size = 53
 step = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=748675334]
+layout_mode = 0
+offset_left = 801.0
+offset_top = 733.0
+offset_right = 1118.0
+offset_bottom = 797.0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 86
+text = "Chungie Market"
+horizontal_alignment = 1
