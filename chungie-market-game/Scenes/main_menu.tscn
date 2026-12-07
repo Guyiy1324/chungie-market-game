@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
+[ext_resource type="Script" uid="uid://c6y5amj1x6dab" path="res://Scenes/main_menu.gd" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="4_ce3w2"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
 layout_mode = 3
@@ -11,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_48xlc")
+script = ExtResource("2_ce3w2")
 
 [node name="Main Menu" type="PanelContainer" parent="." unique_id=1989494830]
 layout_mode = 1
@@ -75,3 +78,15 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Version: g4.8-rc4 v0.19 twig2"
 horizontal_alignment = 1
+
+[node name="PlayGameMenu" type="TextureRect" parent="Main Menu" unique_id=750856662]
+visible = false
+custom_minimum_size = Vector2(1500, 1000)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_ce3w2")
+
+[connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
