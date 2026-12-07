@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vfkyyqddho02"
-path="res://.godot/imported/toptile_1.png-f191dcc2f86a5db096ae07cc43f6130a.ctex"
+uid="uid://0mxakgi1f7aq"
+path="res://.godot/imported/toptile_6.png-7760c5ec0e32dab92f24f551796a7781.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_1/toptile_1.png"
-dest_files=["res://.godot/imported/toptile_1.png-f191dcc2f86a5db096ae07cc43f6130a.ctex"]
+source_file="res://Assets/minigame_1/toptile_6.png"
+dest_files=["res://.godot/imported/toptile_6.png-7760c5ec0e32dab92f24f551796a7781.ctex"]
 
 [params]
 
