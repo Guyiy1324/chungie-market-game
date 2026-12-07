@@ -27,10 +27,10 @@ texture = ExtResource("2_11mgy")
 script = ExtResource("3_o6yob")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=225190887]
-position = Vector2(1095, 946.5)
+position = Vector2(-32, 34.5)
 shape = SubResource("RectangleShape2D_5txvl")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1698911257]
-position = Vector2(1095, 944)
+position = Vector2(-32, 32)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_gi7k6")
