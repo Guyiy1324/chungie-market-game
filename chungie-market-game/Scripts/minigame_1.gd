@@ -4,7 +4,7 @@ extends Node2D
 @onready var block_template: StaticBody2D = $BlockTemplate
 var active_blocks: Array[StaticBody2D] = []
 
-@export var scroll_speed: float = 100.0
+@export var speed: float = 100.0
 @export var block_width: float = 62.0
 @export var spawn_x: float = 2500.0
 @export var despawn_x: float = -500.0
@@ -39,23 +39,24 @@ func _process(delta: float) -> void:
 			active_blocks.remove_at(i)
 			continue
 
-		block.position.x -= scroll_speed * delta
+		block.position.x -= speed * delta
 
 		if block.position.x < despawn_x:
 			block.queue_free()
 			active_blocks.remove_at(i)
 
-	distance_since_last_spawn += scroll_speed * delta
+	distance_since_last_spawn += speed * delta
 
 	while distance_since_last_spawn >= block_width:
 		distance_since_last_spawn -= block_width
 		if pit != 0:
 			pit -= 1
 			if pit == 0 and double_pit:
-				current_height = get_height(current_height, design_tier)
 				_spawn_block(spawn_x, y_val, current_height)
 				current_height = get_height(current_height, design_tier)
-				pit = randi_range(0, 3)
+				pit = randi_range(2, 4)
+				if randi_range(0, 5) > 0:
+					double_pit = false
 		else:
 			_spawn_block(spawn_x, y_val, current_height)
 			current_height = get_height(current_height, design_tier)
@@ -81,11 +82,11 @@ func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 func get_height(height: int, tier: int) -> int:
 	if tier == 1:
 		if randi_range(0, 15) == 0:
-			pit = randi_range(0, 2)
+			pit = randi_range(2, 3)
 		height += randi_range(randi_range(-2, 0), randi_range(0, 2))
 	elif tier == 2:
 		if randi_range(0, 10) == 0:
-			pit = randi_range(0, 3)
+			pit = randi_range(2, 4)
 			if randi_range(0, 2) == 0:
 				double_pit = true
 		height = get_height_tier_2(height)
