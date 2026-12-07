@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o2er44n3yee1"]
 
-[ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scenes/button.gd" id="1_gryuy"]
+[ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scripts/credits.gd" id="1_gryuy"]
 [ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="1_r18jl"]
 
 [node name="Control" type="Control" unique_id=1759376608]
