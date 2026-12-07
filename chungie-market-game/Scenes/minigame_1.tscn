@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://c12i8yts2s4im"]
 
 [ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://Scripts/minigame_1.gd" id="1_2n61g"]
+[ext_resource type="Texture2D" uid="uid://bgijgn6j4nc7x" path="res://Assets/minigame_1/toptile_3.png" id="2_11mgy"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://icon.svg" id="2_gi7k6"]
+[ext_resource type="Script" uid="uid://dff5wc0pfw3gp" path="res://Scenes/minigame_1_character.gd" id="3_o6yob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
-size = Vector2(126, 115)
+size = Vector2(62.5, 63)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_enoba"]
-load_path = "res://.godot/imported/toptile_1.png-f191dcc2f86a5db096ae07cc43f6130a.ctex"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5txvl"]
+size = Vector2(58, 59)
 
 [node name="Node2D" type="Node2D" unique_id=1164161818]
 script = ExtResource("1_2n61g")
@@ -14,8 +17,20 @@ script = ExtResource("1_2n61g")
 [node name="BlockTemplate" type="StaticBody2D" parent="." unique_id=1910174072]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlockTemplate" unique_id=385681595]
-position = Vector2(1, -1.5)
+position = Vector2(-0.25, -0.5)
 shape = SubResource("RectangleShape2D_2n61g")
 
 [node name="Sprite2D" type="Sprite2D" parent="BlockTemplate" unique_id=308294571]
-texture = SubResource("CompressedTexture2D_enoba")
+texture = ExtResource("2_11mgy")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=39219460]
+script = ExtResource("3_o6yob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=225190887]
+position = Vector2(-32, 34.5)
+shape = SubResource("RectangleShape2D_5txvl")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1698911257]
+position = Vector2(-32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gi7k6")

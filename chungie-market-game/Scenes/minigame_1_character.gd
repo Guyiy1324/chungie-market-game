@@ -1,0 +1,40 @@
+extends CharacterBody2D
+
+var SPEED = 300.0
+const ACCELERATION = 1500.0
+const FRICTION = 2000.0
+const JUMP_VELOCITY = -620.0
+func _ready() -> void:
+	position.x = 1100
+	position.y = 950
+func _physics_process(delta: float) -> void:
+	# Gravity
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Jump
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Movement
+	var direction := Input.get_axis("Left", "Right")
+
+	if direction != 0:
+		velocity.x = move_toward(
+			velocity.x,
+			(direction * SPEED) - get_parent().speed,
+			ACCELERATION * delta
+		)
+	else:
+		velocity.x = move_toward(
+			velocity.x,
+			0 - get_parent().speed,
+			FRICTION * delta
+		)
+	
+	move_and_slide()
+	
+	if position.x < 0 or position.y > 1080:
+		get_tree().reload_current_scene()
+	if position.x > 1920:
+		position.x = 1920
