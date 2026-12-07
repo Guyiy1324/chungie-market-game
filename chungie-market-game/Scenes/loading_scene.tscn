@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_o0xhw"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_xxyq0"]
+[ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="3_tlbop"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
 
@@ -44,13 +45,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -41.5
-offset_top = 170.0
-offset_right = 89.5
-offset_bottom = 214.0
+offset_left = -62.0
+offset_top = 288.0
+offset_right = 69.0
+offset_bottom = 332.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.6747554, 0.6747554)
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 48
 text = "Loading..."
 
 [node name="done" type="Label" parent="." unique_id=1131064795]
@@ -60,13 +62,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -22.5
-offset_top = 170.0
-offset_right = 48.5
-offset_bottom = 214.0
+offset_left = -35.5
+offset_top = -22.0
+offset_right = 35.5
+offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.6747554, 0.6747554)
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 48
 text = "Done!"
 
 [node name="PressToContinue" type="Label" parent="." unique_id=1148474422]
@@ -76,14 +79,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -159.99997
-offset_top = 195.00006
-offset_right = 314.0
-offset_bottom = 239.00006
+offset_left = -256.0
+offset_top = 306.5
+offset_right = 248.0
+offset_bottom = 353.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.6747554, 0.6747554)
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 64
 text = "Press any button to continue"
+horizontal_alignment = 1
 
 [node name="Presented" type="Label" parent="." unique_id=917574084]
 layout_mode = 1
@@ -92,13 +97,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -128.99997
-offset_top = -237.0
-offset_right = 251.0
-offset_bottom = -193.0
+offset_left = -186.0
+offset_top = -368.0
+offset_right = 194.0
+offset_bottom = -324.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.6747554, 0.6747554)
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 48
 text = "Presented by:"
 horizontal_alignment = 1
 
@@ -115,22 +121,23 @@ offset_right = 249.5
 offset_bottom = 207.75
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.6747554, 0.6747554)
 texture = ExtResource("2_xxyq0")
 
 [node name="Label" type="Label" parent="GameStudio" unique_id=748675334]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.606
 offset_left = -208.5
-offset_top = 245.0
+offset_top = 241.79926
 offset_right = 208.5
-offset_bottom = 289.0
+offset_bottom = 234.97226
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tlbop")
+theme_override_font_sizes/font_size = 64
 text = "Placeholder Game Studios"
 horizontal_alignment = 1
 
@@ -142,10 +149,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -189.49997
-offset_top = 216.0
-offset_right = 377.5
-offset_bottom = 260.0
+offset_left = -426.0
+offset_top = 333.0
+offset_right = 791.4783
+offset_bottom = 410.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6747554, 0.6747554)
