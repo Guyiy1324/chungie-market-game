@@ -18,54 +18,86 @@ var speed = 300.0
 var target = position
 var state = IDLE
 
-func _input(event):
-	# Use is_action_pressed to only accept single taps as input instead of mouse drags.
-	if event.is_action_pressed("ui_click") and IDLE:
-		target = get_global_mouse_position()
+#func _input(event):
+#	# Use is_action_pressed to only accept single taps as input instead of mouse drags.
+#	if event.is_action_pressed("ui_click") and IDLE:
+#		target = get_global_mouse_position()
+#
+#func update_target_position():
+#	var target_vector = Vector2(randf_range(-64, 64), randf_range(-64, 64))
+#	print(target_vector)
+#	target_position = start_position + target_vector
+#
+#func is_at_target_position(): 
+#	# Stop moving when at target +/- tolerance
+#	return (target_position - global_position).length() < TOLERANCE
+#
+#func _physics_process(delta):
+#	match state:
+#		IDLE:
+#			_on_timer_timeout()
+#			update_target_position()
+#	
+#		WANDER:
+#			$Sprite2D.position = $"..".position.lerp(get_global_mouse_position(), delta)
+#
+#			#$Area2D.position = get_global_mouse_position()
+#			$"..".position = $"..".position.lerp(target_position, delta * ACCELERATION)
+#			#accelerate_to_point(target_position, ACCELERATION * delta)
+#			
+#			if is_at_target_position():
+#				state = IDLE
+#
+##	velocity = move_and_slide()
+#
+#func accelerate_to_point(point, acceleration_scalar):
+#	var direction = (point - global_position).normalized()
+#	var acceleration_vector = direction * acceleration_scalar
+#	accelerate(acceleration_vector)
+#
+#func accelerate(acceleration_vector):
+#	velocity += acceleration_vector
+#	velocity = velocity.limit_length(MAX_SPEED)
+#	
+#	velocity = position.direction_to(target) * speed
+#	# look_at(target)
+#	if position.distance_to(target) > 10:
+#		move_and_slide()
+#
+#
+#func _on_timer_timeout() -> void:
+#	print("timer done type shyt")
+#	emit_signal("Hi")
+#	state = WANDER
 
-func update_target_position():
-	var target_vector = Vector2(randf_range(-64, 64), randf_range(-64, 64))
-	print(target_vector)
-	target_position = start_position + target_vector
+#region | Experimental code for idle movement
 
-func is_at_target_position(): 
-	# Stop moving when at target +/- tolerance
-	return (target_position - global_position).length() < TOLERANCE
+var targetPosition = global_position
+var moving = false
+var dragging = false
 
-func _physics_process(delta):
-	match state:
-		IDLE:
-			_on_timer_timeout()
-			update_target_position()
+func _process(_delta):
+	if moving && !dragging:
+		global_position = global_position.lerp(targetPosition, 0.01)
+	if inRange() && !dragging:
+		startIdling()
 	
-		WANDER:
-			$Sprite2D.position = $"..".position.lerp(get_global_mouse_position(), delta)
-
-			#$Area2D.position = get_global_mouse_position()
-			$"..".position = $"..".position.lerp(target_position, delta * ACCELERATION)
-			#accelerate_to_point(target_position, ACCELERATION * delta)
-			
-			if is_at_target_position():
-				state = IDLE
-
-#	velocity = move_and_slide()
-
-func accelerate_to_point(point, acceleration_scalar):
-	var direction = (point - global_position).normalized()
-	var acceleration_vector = direction * acceleration_scalar
-	accelerate(acceleration_vector)
-
-func accelerate(acceleration_vector):
-	velocity += acceleration_vector
-	velocity = velocity.limit_length(MAX_SPEED)
+	if dragging:
+		global_position = get_global_mouse_position()
 	
-	velocity = position.direction_to(target) * speed
-	# look_at(target)
-	if position.distance_to(target) > 10:
-		move_and_slide()
+	velocity = Vector2(0,0)
+	move_and_slide()
 
+func inRange():
+	if targetPosition.distance_to(global_position) < 15:
+		return true
+	else:
+		return false
 
-func _on_timer_timeout() -> void:
-	print("timer done type shyt")
-	emit_signal("Hi")
-	state = WANDER
+func startIdling():
+	moving = false
+	targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
+	await get_tree().create_timer(5 * randf()).timeout
+	moving = true
+
+#endregion
