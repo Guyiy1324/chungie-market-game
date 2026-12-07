@@ -1,16 +1,18 @@
 extends CharacterBody2D
 
-var SPEED = 300.0
+
+var SPEED = 400.0
+var gravity = 1980.0
 const ACCELERATION = 1500.0
 const FRICTION = 2000.0
-const JUMP_VELOCITY = -620.0
+const JUMP_VELOCITY = -750.0
 func _ready() -> void:
 	position.x = 1100
 	position.y = 950
 func _physics_process(delta: float) -> void:
 	# Gravity
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity.y += gravity * delta
 
 	# Jump
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():

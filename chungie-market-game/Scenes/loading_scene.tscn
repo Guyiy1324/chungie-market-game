@@ -32,6 +32,7 @@ offset_top = 1080.0
 offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme = ExtResource("2_o0xhw")
 
 [node name="Background" type="TextureRect" parent="." unique_id=385874130]
@@ -128,6 +129,7 @@ offset_bottom = 410.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6747554, 0.6747554)
+mouse_filter = 1
 theme_override_font_sizes/font_size = 53
 step = 1.0
 
@@ -144,6 +146,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="logo" unique_id=783596530]
 clip_children = 1
@@ -159,6 +162,7 @@ offset_right = 256.5
 offset_bottom = 184.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_0dvpe")
 
 [node name="GameStudio" type="TextureRect" parent="logo/PanelContainer" unique_id=438792821]

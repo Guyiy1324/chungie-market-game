@@ -77,13 +77,21 @@ func pulse_continue_label() -> void:
 		1.0,
 		0.5
 	)
+func clicked() -> void:
+	print("Clicked!")
+	if not loading_finished:
+		return
+	if outro_started:
+		return
+	outro_started = true
+	await play_outro()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not loading_finished:
 		return
 	if outro_started:
 		return
-	if event is InputEventKey:
+	if event is InputEventKey or event.is_action_pressed("ui_click"):
 		if event.pressed and not event.echo:
 			outro_started = true
 			await play_outro()

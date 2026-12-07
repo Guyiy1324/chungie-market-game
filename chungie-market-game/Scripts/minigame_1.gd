@@ -11,7 +11,7 @@ var active_blocks: Array[StaticBody2D] = []
 
 var distance_since_last_spawn: float = 0.0
 const design_tier = 2
-const tile_tier = "3"
+const tile_tier = "6"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 			_spawn_block(spawn_x, y_val, current_height)
 			current_height = get_height(current_height, design_tier)
 	speed_up += 1
-	if speed_up == 15:
+	if speed_up == 20:
 		speed += 1
 		speed_up = 0
 
