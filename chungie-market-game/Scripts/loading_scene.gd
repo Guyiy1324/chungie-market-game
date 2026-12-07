@@ -6,7 +6,7 @@ extends Control
 @onready var done_text: Label = $done
 @onready var press_to_continue: Label = $PressToContinue
 @onready var presented_text: Label = $Presented
-@onready var game_studio: Control = $PanelContainer/GameStudio
+@onready var game_studio: Control = $logo
 @onready var progress_bar: ProgressBar = $ProgressBar
 
 var loading_finished: bool = false
@@ -38,10 +38,10 @@ func start_opening() -> void:
 	await load_progress()
 	loading_finished = true
 	loading_text.visible = false
-	progress_bar.visible = false
 	done_text.visible = true
 	await get_tree().create_timer(0.5).timeout
 	done_text.visible = false
+	progress_bar.visible = false
 	press_to_continue.visible = true
 	fade_in_continue_label()
 	pulse_continue_label()
