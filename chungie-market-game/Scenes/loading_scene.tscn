@@ -137,7 +137,7 @@ theme_override_font_sizes/font_size = 53
 step = 1.0
 
 [node name="Move the logo here" type="Area2D" parent="." unique_id=97084212]
-position = Vector2(1653, 179)
+position = Vector2(382, 902)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Move the logo here" unique_id=1724771649]
 shape = SubResource("RectangleShape2D_tlbop")
