@@ -77,7 +77,7 @@ theme_override_constants/margin_bottom = 100
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-text = "Version: g4.8-rc4 v0.19 twig2"
+text = "Version: g4.8-rc2 v0.49 twig3"
 horizontal_alignment = 1
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
