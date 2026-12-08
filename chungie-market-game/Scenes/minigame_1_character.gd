@@ -5,7 +5,7 @@ var SPEED = 400.0
 var gravity = 1980.0
 const ACCELERATION = 1500.0
 const FRICTION = 2000.0
-const JUMP_VELOCITY = -750.0
+const JUMP_VELOCITY = -860.0
 func _ready() -> void:
 	position.x = 1100
 	position.y = 950
