@@ -1,19 +1,28 @@
 extends CharacterBody2D
 
-const GRAVITY : int = 1000
-const MAX_VEL : int = 600
-const FLAP_SPEED : int = -500
-var flying : bool = false
-var falling : bool = false
-const START_POS = Vector2(100, 400)
+const GRAVITY: float = 1000.0
+const MAX_VEL: float = 600.0
+const FLAP_SPEED: float = -500.0
 
-func _ready():
+const START_POS := Vector2(100.0, 400.0)
+
+const MAX_UP_ROTATION: float = -25.0
+const MAX_DOWN_ROTATION: float = 35.0
+const ROTATION_SPEED: float = 3.0
+
+var flying: bool = false
+var falling: bool = false
+
+
+func _ready() -> void:
 	reset()
 
 func reset():
 	falling = false
 	flying = false
 	position = START_POS
+	velocity = Vector2.ZERO
+	rotation = 0.0
 	set_rotation(0)
 
 func _physics_process(delta):
