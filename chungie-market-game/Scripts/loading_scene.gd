@@ -49,9 +49,10 @@ func start_opening() -> void:
 	var logo_move_tween: Tween = create_tween()
 
 	logo_move_tween.set_parallel(true)
-	logo_move_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	logo_move_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	logo_move_tween.tween_property(game_studio, "position", Vector2(logo_final_position), 1.0)
 	logo_move_tween.tween_property(game_studio, "scale", Vector2(0.35, 0.35), 1.0)
+	logo_move_tween.tween_property(game_studio, "modulate:a", 0.5, 1.0)
 	await logo_move_tween.finished
 
 	loading_text.visible = true
@@ -125,6 +126,7 @@ func play_outro() -> void:
 			var new_position: Vector2 = child.position
 			new_position.y -= outro_distance
 			outro_tween.tween_property(child, "position", new_position, outro_time)
+			outro_tween.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT_IN)
 	await outro_tween.finished
 	visible = false
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
