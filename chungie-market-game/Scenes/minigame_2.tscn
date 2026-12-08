@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://cbmosyv8p03k3"]
 
-[ext_resource type="Script" uid="uid://d3rkl8q2sbpqp" path="res://Scripts/minigame_2.gd" id="1_l4g8r"]
+[ext_resource type="Script" uid="uid://d3rkl8q2sbpqp" path="res://Scenes/minigame_2.gd" id="1_l4g8r"]
 [ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="1_psbsm"]
 [ext_resource type="PackedScene" uid="uid://b3t8i8ppl7ahu" path="res://Scenes/minigame_2_character.tscn" id="3_dfb65"]
-[ext_resource type="PackedScene" uid="uid://dqfmh0noevyc6" path="res://Scenes/minigame_2_ground.tscn" id="4_dfb65"]
-[ext_resource type="PackedScene" uid="uid://d43rsltcj3y8" path="res://Scenes/minigame_2_pipes.tscn" id="5_rfxq2"]
 
 [node name="minigame_2" type="Node" unique_id=1477169313]
 script = ExtResource("1_l4g8r")
-pipe_scene = ExtResource("5_rfxq2")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=523198268]
 position = Vector2(960, 540)
@@ -16,16 +13,5 @@ scale = Vector2(29.999994, 16.874998)
 texture = ExtResource("1_psbsm")
 
 [node name="minigame_2_character" parent="." unique_id=1403257885 instance=ExtResource("3_dfb65")]
-position = Vector2(224, 580)
-scale = Vector2(0.2, 0.2)
-
-[node name="minigame_2_ground" parent="." unique_id=558479816 instance=ExtResource("4_dfb65")]
-position = Vector2(0, 16)
-
-[node name="minigame_2_pipes" parent="." unique_id=1090311893 instance=ExtResource("5_rfxq2")]
-position = Vector2(2240, 534)
-
-[node name="Timer" type="Timer" parent="." unique_id=2117077881]
-wait_time = 3.0
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+position = Vector2(960, 540)
+scale = Vector2(29.999994, 16.874998)

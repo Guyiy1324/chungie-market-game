@@ -21,9 +21,7 @@ size = Vector2(512, 512)
 script = ExtResource("1_1xojd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=626510722]
-position = Vector2(459.5, -1.5)
 sprite_frames = SubResource("SpriteFrames_1xojd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814278503]
-position = Vector2(459.5, -1.5)
 shape = SubResource("RectangleShape2D_x1mi8")
