@@ -51,7 +51,7 @@ He is PLACEHOLDER skilled
 He is PLACEHOLDER healthy"
 
 [node name="EventLoopTimer" type="Timer" parent="." unique_id=2113135289]
-wait_time = 10.0
+wait_time = 30.0
 autostart = true
 
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
