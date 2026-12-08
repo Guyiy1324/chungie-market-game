@@ -83,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if outro_started:
 		return
-	if event is InputEventKey:
+	if event is InputEventKey or InputEventMouseButton:
 		if event.pressed and not event.echo:
 			outro_started = true
 			await play_outro()
@@ -99,3 +99,12 @@ func play_outro() -> void:
 	await outro_tween.finished
 	visible = false
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+
+func _on_button_pressed() -> void:
+	if not loading_finished:
+		return
+	if outro_started:
+		return
+	outro_started = true
+	await play_outro()
