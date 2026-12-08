@@ -10,8 +10,8 @@ var active_blocks: Array[StaticBody2D] = []
 @export var despawn_x: float = -500.0
 
 var distance_since_last_spawn: float = 0.0
-const design_tier = 2
-const tile_tier = "6"
+const design_tier = 1
+const tile_tier = "3"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
