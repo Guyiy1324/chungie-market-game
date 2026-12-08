@@ -2,10 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dip2pgcy48413" path="res://Scripts/loading_scene.gd" id="1_3wrsp"]
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_o0xhw"]
+[ext_resource type="Texture2D" uid="uid://bg8ncd2jiavbv" path="res://Assets/loading/loading_screen.png" id="3_ob6bu"]
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="3_tlbop"]
 [ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="4_tlbop"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_eyvuq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlbop"]
 size = Vector2(150, 150)
@@ -45,7 +44,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_eyvuq")
+texture = ExtResource("3_ob6bu")
+expand_mode = 2
 
 [node name="loading" type="Label" parent="." unique_id=1155587600]
 layout_mode = 1
@@ -55,9 +55,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -62.0
-offset_top = 288.0
+offset_top = -265.0
 offset_right = 69.0
-offset_bottom = 332.0
+offset_bottom = -221.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_tlbop")
@@ -72,9 +72,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -35.5
-offset_top = 290.0
+offset_top = -265.0
 offset_right = 35.5
-offset_bottom = 334.0
+offset_bottom = -221.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_tlbop")
@@ -89,9 +89,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -256.0
-offset_top = 306.5
+offset_top = -240.0
 offset_right = 248.0
-offset_bottom = 353.5
+offset_bottom = -193.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_tlbop")
@@ -126,9 +126,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -426.0
-offset_top = 333.0
+offset_top = -217.0
 offset_right = 791.4783
-offset_bottom = 410.0
+offset_bottom = -140.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6747554, 0.6747554)
@@ -137,7 +137,7 @@ theme_override_font_sizes/font_size = 53
 step = 1.0
 
 [node name="Move the logo here" type="Area2D" parent="." unique_id=97084212]
-position = Vector2(382, 902)
+position = Vector2(92, 116)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Move the logo here" unique_id=1724771649]
 shape = SubResource("RectangleShape2D_tlbop")
