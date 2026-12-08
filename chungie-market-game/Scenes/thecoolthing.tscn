@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://0h3xbtq18e6w"]
+
+[ext_resource type="Script" uid="uid://c0llpgdoawn6a" path="res://main.gd" id="1_hbsxb"]
+
+[node name="Node2D" type="Control" unique_id=1474976101]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hbsxb")
+
+[node name="Button2" type="Button" parent="." unique_id=663121097]
+visible = false
+layout_mode = 0
+offset_left = 575.0
+offset_top = 715.00006
+offset_right = 611.0
+offset_bottom = 746.00006
+scale = Vector2(7.975772, 4.925821)
+text = "YES"
+
+[node name="Button3" type="Button" parent="." unique_id=1467912035]
+visible = false
+layout_mode = 0
+offset_left = 998.0
+offset_top = 697.0
+offset_right = 1078.0
+offset_bottom = 728.0
+scale = Vector2(5.186117, 6.585075)
+text = "FUH NAH"
+
+[node name="Label" type="Label" parent="." unique_id=429555240]
+visible = false
+layout_mode = 0
+offset_left = 801.0
+offset_top = 295.0
+offset_right = 1092.0
+offset_bottom = 318.0
+scale = Vector2(5.878483, 2.7646804)
+text = "Would you like to 
+hire this developer?"
+
+[node name="Label2" type="Label" parent="." unique_id=884852613]
+visible = false
+layout_mode = 0
+offset_left = 737.0
+offset_top = 251.0
+offset_right = 974.0
+offset_bottom = 326.0
+scale = Vector2(1.7823033, 2.517732)
+text = "You have hired PLACEHOLDER!
+He is PLACEHOLDER skilled
+He is PLACEHOLDER healthy"
+
+[node name="EventLoopTimer" type="Timer" parent="." unique_id=2113135289]
+wait_time = 10.0
+autostart = true
+
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="timeout" from="EventLoopTimer" to="." method="_on_event_loop_timer_timeout"]
