@@ -83,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if outro_started:
 		return
-	if event is InputEventKey or InputEventMouseButton:
+	if event is InputEventKey:
 		if event.pressed and not event.echo:
 			outro_started = true
 			await play_outro()
