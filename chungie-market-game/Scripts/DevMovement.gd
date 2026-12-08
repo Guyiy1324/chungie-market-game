@@ -5,7 +5,7 @@ enum {
 	WANDER
 }
 
-signal Hi
+#signal Hi
 
 @onready var start_position = global_position
 @onready var target_position = global_position
@@ -70,11 +70,17 @@ var state = IDLE
 #	emit_signal("Hi")
 #	state = WANDER
 
-#region | Experimental code for idle movement (Code written by idi0cy)
+#region | Experimental code for idle movement (Code written by idi0cy) [no ai used :p]
 
 var targetPosition = global_position
 var moving = false
 var dragging = false
+
+var devType = "null"
+
+func initiate(location):
+	global_position = location
+	targetPosition = location
 
 func _process(_delta):
 	if moving && !dragging:
@@ -97,6 +103,8 @@ func inRange():
 func startIdling():
 	moving = false
 	targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
+	print(targetPosition)
+	
 	await get_tree().create_timer(5 * randf()).timeout
 	moving = true
 

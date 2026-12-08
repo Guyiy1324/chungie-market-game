@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ca64h0jbjxxgk"]
+
+[ext_resource type="Script" uid="uid://drumtokndlmdn" path="res://Scripts/basement.gd" id="1_xbfwj"]
+
+[node name="Basement" type="Node2D" unique_id=1952227458]
+script = ExtResource("1_xbfwj")
+
+[node name="devZone" type="Node" parent="." unique_id=1022020032]
