@@ -1,6 +1,6 @@
 extends Control
 
-var text_show: String = "ts shi is a an popup"
+var text_show: String = "A NEW DEVELOPER HAS APPEARED!!!"
 var show_time: float = 5.0
 
 func _ready() -> void:

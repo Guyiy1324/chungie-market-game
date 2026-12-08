@@ -31,6 +31,9 @@ text = "
 "
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 100
+maximum_font_size = 120
 
 [node name="Timer" type="Timer" parent="." unique_id=1929211557]
 wait_time = 5.0
