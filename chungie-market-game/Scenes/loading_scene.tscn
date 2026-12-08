@@ -133,7 +133,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6747554, 0.6747554)
 mouse_filter = 1
-theme_override_font_sizes/font_size = 53
+theme = ExtResource("2_o0xhw")
 step = 1.0
 
 [node name="Move the logo here" type="Area2D" parent="." unique_id=97084212]
