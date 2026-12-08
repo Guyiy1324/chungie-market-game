@@ -113,7 +113,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if outro_started:
 		return
-	if event is InputEventKey or event.is_action_pressed("ui_click"):
+	if event is InputEventKey:
 		if event.pressed and not event.echo:
 			outro_started = true
 			await play_outro()
@@ -134,3 +134,12 @@ func play_outro() -> void:
 
 func _on_timer_timeout() -> void:
 	pass
+
+
+func _on_button_pressed() -> void:
+	if not loading_finished:
+		return
+	if outro_started:
+		return
+	outro_started = true
+	await play_outro()
