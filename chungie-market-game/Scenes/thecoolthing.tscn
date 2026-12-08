@@ -7,15 +7,6 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_hbsxb")
 
-[node name="Button" type="Button" parent="." unique_id=415615569]
-layout_mode = 0
-offset_left = 825.0
-offset_top = 526.0
-offset_right = 1083.0
-offset_bottom = 662.0
-text = "yo yo yo
-"
-
 [node name="Button2" type="Button" parent="." unique_id=663121097]
 visible = false
 layout_mode = 0
@@ -59,6 +50,10 @@ text = "You have hired PLACEHOLDER!
 He is PLACEHOLDER skilled
 He is PLACEHOLDER healthy"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="EventLoopTimer" type="Timer" parent="." unique_id=2113135289]
+wait_time = 10.0
+autostart = true
+
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="timeout" from="EventLoopTimer" to="." method="_on_event_loop_timer_timeout"]

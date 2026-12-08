@@ -14,13 +14,7 @@ extends Control
 
 
 func _on_button_pressed() -> void:
-	var new_pop_up = pop_up_scene.instantiate()
-	new_pop_up.show_time = display_time
-	add_child(new_pop_up)
-	my_button.hide() 
-	our_button.show() 
-	everyone_button.show()
-	my_label.show() 
+	pass
 	
 	
 	
@@ -32,8 +26,21 @@ func _on_button_2_pressed() -> void:
 	our_label.show()
 	our_button.hide()
 	everyone_button.hide()
+	await get_tree().create_timer(5).timeout
 	
 
 
 func _on_button_3_pressed() -> void:
 	pass # Replace with function body.
+
+
+func _on_event_loop_timer_timeout() -> void:
+	var new_pop_up = pop_up_scene.instantiate()
+	new_pop_up.show_time = display_time
+	add_child(new_pop_up)
+	
+	our_button.show() 
+	everyone_button.show()
+	my_label.show() 
+	
+	
