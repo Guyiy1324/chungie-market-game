@@ -1,3 +1,33 @@
 [gd_scene format=3 uid="uid://d43rsltcj3y8"]
 
-[node name="minigame_2_pipes" type="Node2D" unique_id=2001146557]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="1_c1i03"]
+[ext_resource type="Script" uid="uid://dn5h2at0us0lt" path="res://Scripts/minigame_2_pipes.gd" id="1_yhaun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1i03"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yhaun"]
+
+[node name="minigame_2_pipes" type="Area2D" unique_id=88203639]
+script = ExtResource("1_yhaun")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1483999225]
+position = Vector2(0, -1050)
+scale = Vector2(1.4786825, 13.347605)
+texture = ExtResource("1_c1i03")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=24987456]
+position = Vector2(0, 1050)
+scale = Vector2(1.4786825, 13.347605)
+texture = ExtResource("1_c1i03")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=298513796]
+position = Vector2(0, 1050)
+scale = Vector2(-9.81477, 85.8165)
+shape = SubResource("RectangleShape2D_c1i03")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1433434849]
+position = Vector2(0, -1050)
+scale = Vector2(-9.81477, 85.8165)
+shape = SubResource("RectangleShape2D_yhaun")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
