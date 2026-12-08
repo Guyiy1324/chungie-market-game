@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://0h3xbtq18e6w"]
+
+[ext_resource type="Script" uid="uid://c0llpgdoawn6a" path="res://main.gd" id="1_hbsxb"]
+
+[node name="Node2D" type="Control" unique_id=1474976101]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hbsxb")
+
+[node name="Button" type="Button" parent="." unique_id=415615569]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 526.0
+offset_right = 1083.0
+offset_bottom = 662.0
+text = "yo yo yo
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
