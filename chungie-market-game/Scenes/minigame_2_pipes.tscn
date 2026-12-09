@@ -7,15 +7,18 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yhaun"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xm2hh"]
+size = Vector2(20, 376)
+
 [node name="minigame_2_pipes" type="Area2D" unique_id=88203639]
 script = ExtResource("1_yhaun")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1483999225]
+[node name="TopPipe" type="Sprite2D" parent="." unique_id=1483999225]
 position = Vector2(0, -1050)
 scale = Vector2(1.4786825, 13.347605)
 texture = ExtResource("1_c1i03")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=24987456]
+[node name="BottomPipe" type="Sprite2D" parent="." unique_id=24987456]
 position = Vector2(0, 1050)
 scale = Vector2(1.4786825, 13.347605)
 texture = ExtResource("1_c1i03")
@@ -30,4 +33,12 @@ position = Vector2(0, -1050)
 scale = Vector2(-9.81477, 85.8165)
 shape = SubResource("RectangleShape2D_yhaun")
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1718778818]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1025342809]
+position = Vector2(120, 2)
+shape = SubResource("RectangleShape2D_xm2hh")
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
