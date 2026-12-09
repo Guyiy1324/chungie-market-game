@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://0iu3hyeg08pu" path="res://Scenes/minigame_2_ground.tscn" id="4_dfb65"]
 [ext_resource type="PackedScene" uid="uid://d43rsltcj3y8" path="res://Scenes/minigame_2_pipes.tscn" id="5_rfxq2"]
 [ext_resource type="PackedScene" uid="uid://ihv1mtnilhlk" path="res://Scenes/minigame_2_gameover.tscn" id="6_mmgun"]
+[ext_resource type="AudioStream" uid="uid://bepclr501tlv1" path="res://Assets/minigame_2/TECHONOFINALL.mp3" id="7_h684j"]
 
 [node name="minigame_2" type="Node" unique_id=1477169313]
 script = ExtResource("1_l4g8r")
@@ -42,6 +43,11 @@ theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
 
 [node name="minigame_2_gameover" parent="." unique_id=1082519844 instance=ExtResource("6_mmgun")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=826850565]
+stream = ExtResource("7_h684j")
+autoplay = true
+parameters/looping = true
 
 [connection signal="body_entered" from="minigame_2_ground" to="." method="_on_minigame_2_ground_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

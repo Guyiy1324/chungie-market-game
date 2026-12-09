@@ -1,9 +1,35 @@
 [gd_scene format=3 uid="uid://ihv1mtnilhlk"]
 
 [ext_resource type="Script" uid="uid://cmboqrjswmkfo" path="res://Scripts/minigame_2_gameover.gd" id="1_7h17h"]
+[ext_resource type="StyleBox" uid="uid://4lngtq1ry1jm" path="res://Assets/Themes/new_style_box_flat.tres" id="2_ay5rj"]
+[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_ri6q2"]
+[ext_resource type="Texture2D" uid="uid://djam2xa16p43r" path="res://Assets/minigame_2/IMG_5331.jpg" id="3_ay5rj"]
 
 [node name="minigame_2_gameover" type="CanvasLayer" unique_id=1082519844]
 script = ExtResource("1_7h17h")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1499934873]
+clip_children = 1
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -184.0
+offset_right = 281.55566
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_ay5rj")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=804443446]
+modulate = Color(1, 1, 1, 0.7411765)
+clip_contents = true
+layout_mode = 2
+theme = ExtResource("2_ri6q2")
+texture = ExtResource("3_ay5rj")
 
 [node name="Restart" type="Button" parent="." unique_id=511953481]
 anchors_preset = 8
@@ -36,6 +62,12 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Return to 
 Main Menu"
+
+[node name="Control" type="Control" parent="." unique_id=1171994774]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
