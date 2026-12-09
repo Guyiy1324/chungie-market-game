@@ -2,42 +2,79 @@
 
 [ext_resource type="Script" uid="uid://mgkr8oecdd1l" path="res://Scripts/poop.gd" id="1_lpi03"]
 
-[node name="Node2D" type="Control" unique_id=192704640]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ik4x3"]
+bg_color = Color(0.37756267, 0.6, 0.19811966, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1ji8"]
+bg_color = Color(0.28983325, 0.46249998, 0.15416662, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b6h8m"]
+bg_color = Color(0.3764706, 0.6, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_urltt"]
+bg_color = Color(0.6, 0.23982652, 0.20036538, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7o6ld"]
+bg_color = Color(0.41250002, 0.16446081, 0.1375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tmwqo"]
+bg_color = Color(0.6, 0.23921569, 0.2, 1)
+
+[node name="queuePopup" type="Control" unique_id=192704640]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_lpi03")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=32801411]
 process_mode = 3
-custom_minimum_size = Vector2(2000, 1200)
+custom_minimum_size = Vector2(256, 64)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -58.0
-offset_top = -63.0
-offset_right = 1942.0
-offset_bottom = 1137.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.49019608)
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=322039133]
+custom_maximum_size = Vector2(256, -1)
 layout_mode = 0
-offset_left = 741.0
-offset_top = 636.0
-offset_right = 1220.0
-offset_bottom = 727.0
-text = "
-"
+offset_right = 256.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 17
+text = "An art Developer is Queued"
 horizontal_alignment = 1
-vertical_alignment = 1
-resize_font_to_fit = true
-minimum_font_size = 100
-maximum_font_size = 120
+autowrap_mode = 3
+
+[node name="accept" type="Button" parent="ColorRect" unique_id=561533453]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 28.0
+offset_right = 85.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ik4x3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w1ji8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b6h8m")
+text = "Accept"
+
+[node name="deny" type="Button" parent="ColorRect" unique_id=454065934]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 28.0
+offset_right = 232.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_urltt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7o6ld")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tmwqo")
+text = "Deny"
 
 [node name="Timer" type="Timer" parent="." unique_id=1929211557]
 process_mode = 3
 wait_time = 5.0
 
+[connection signal="pressed" from="ColorRect/accept" to="." method="_on_accept_pressed"]
+[connection signal="pressed" from="ColorRect/deny" to="." method="_on_deny_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -40,3 +40,5 @@ func _physics_process(delta: float) -> void:
 		get_tree().reload_current_scene()
 	if position.x > 1920:
 		position.x = 1920
+	if position.y < 0:
+		position.y = 0

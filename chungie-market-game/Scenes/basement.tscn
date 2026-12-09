@@ -12,6 +12,7 @@ script = ExtResource("1_xbfwj")
 [node name="devZone" type="Node" parent="." unique_id=1022020032]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=68518519]
+layer = 5
 
 [node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
 offset_left = 600.0
@@ -32,9 +33,19 @@ theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 128
 text = "DISEASE"
 
-[node name="devsQueued" type="Label" parent="HUD" unique_id=94394395]
-offset_left = 68.0
-offset_top = 1003.0
-offset_right = 190.0
-offset_bottom = 1026.0
-text = "Devs applying: X"
+[node name="moraleLevel" type="ProgressBar" parent="HUD" unique_id=704854731]
+offset_left = 722.0
+offset_top = 28.0
+offset_right = 1234.0
+offset_bottom = 60.0
+value = 50.0
+metadata/_edit_use_anchors_ = true
+
+[node name="moraleLabel" type="Label" parent="HUD" unique_id=675926977]
+offset_left = 944.0
+offset_top = 65.0
+offset_right = 1010.0
+offset_bottom = 88.0
+text = "MORALE"
+
+[node name="popupZone" type="Node" parent="." unique_id=1686117542]

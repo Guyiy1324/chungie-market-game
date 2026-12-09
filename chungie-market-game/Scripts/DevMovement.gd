@@ -5,16 +5,16 @@ enum {
 	WANDER
 }
 
-@onready var start_position = global_position
-@onready var target_position = global_position
-
-const ACCELERATION = 10
-const MAX_SPEED = 50
-const TOLERANCE = 4.0
-
-var speed = 300.0
-var target = position
-var state = IDLE
+#@onready var start_position = global_position
+#@onready var target_position = global_position
+#
+#const ACCELERATION = 10
+#const MAX_SPEED = 50
+#const TOLERANCE = 4.0
+#
+#var speed = 300.0
+#var target = position
+#var state = IDLE
 
 #func _input(event):
 #	# Use is_action_pressed to only accept single taps as input instead of mouse drags.
@@ -70,20 +70,23 @@ var state = IDLE
 
 #region | Experimental code for idle movement (Code written by idi0cy) [no ai used :p]
 
-var targetPosition = global_position
+var targetPosition
 var moving = false
 var dragging = false
+var initiated = false
 
 var devType = "null"
 
 func initiate(location):
 	global_position = location
 	targetPosition = location
+	initiated = true
+	startIdling()
 
 func _process(_delta):
-	if moving && !dragging:
+	if moving && !dragging && initiated:
 		global_position = global_position.lerp(targetPosition, 0.01)
-	if inRange() && !dragging:
+	if inRange() && !dragging && initiated:
 		startIdling()
 	
 	if dragging:
@@ -99,10 +102,11 @@ func inRange():
 		return false
 
 func startIdling():
-	moving = false
-	targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
-	
-	await get_tree().create_timer(5 * randf()).timeout
-	moving = true
+	if initiated:
+		moving = false
+		targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
+		
+		await get_tree().create_timer(5 * randf()).timeout
+		moving = true
 
 #endregion

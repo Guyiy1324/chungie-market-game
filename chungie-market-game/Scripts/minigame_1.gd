@@ -1,6 +1,41 @@
 
 extends Node2D
 
+var tier_3_structures = [
+	# Flat ground
+	[0, 0, 0, 0],
+	
+	# Flat ground2
+	[0, 0,],
+	
+	# Flat ground3
+	[0, 0, 0],
+	
+	#AI for now
+	# Gradual hill
+	[1, 2, 3, 3, 4, 4, 4, 5, 5, 5],
+
+	# Small hill
+	[1, 2, 3, 3, 2, 1],
+
+	# Sharp hill
+	[1, 2, 4, 5, 4, 2, 1],
+
+	# Valley
+	[4, 3, 2, 1, 2, 3, 4],
+
+	# Stepped plateau
+	[1, 2, 3, 4, 4, 4, 4, 3, 2],
+
+	# Uneven terrain
+	[2, 3, 1, 4, 2, 3, 5, 2],
+
+	# Large flat section
+	[2, 3, 4, 4, 4, 4, 4, 4, 3, 2],
+
+	# Multiple peaks
+	[1, 2, 3, 2, 1, 2, 3, 4, 3, 2]
+]
 @onready var block_template: StaticBody2D = $BlockTemplate
 var active_blocks: Array[StaticBody2D] = []
 
@@ -10,7 +45,7 @@ var active_blocks: Array[StaticBody2D] = []
 @export var despawn_x: float = -500.0
 
 var distance_since_last_spawn: float = 0.0
-const design_tier = 1
+const design_tier = 3
 const tile_tier = "3"
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
@@ -22,6 +57,9 @@ var y_val = 1030
 var hilly = 0
 var hill_timer = 0
 var double_pit = true
+var current_structure: Array = []
+var structure_index = 0
+var structure_base_height = 1
 func _ready() -> void:
 	randomize()
 
@@ -66,7 +104,6 @@ func _process(delta: float) -> void:
 		speed += 1
 		speed_up = 0
 
-
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 	for i in range(num):
 		var block := block_template.duplicate() as StaticBody2D
@@ -95,6 +132,8 @@ func get_height(height: int, tier: int) -> int:
 			if randi_range(0, 2) == 0:
 				double_pit = true
 		height = get_height_tier_2(height)
+	elif tier == 3:
+		height = get_height_tier_3(height)
 		
 
 	if height > 12:
@@ -113,3 +152,20 @@ func get_height_tier_2(height: int) -> int:
 		height += randi_range(-2 + hilly, 1 + hilly)
 	hill_timer -= 1
 	return height
+	
+func get_height_tier_3(height: int) -> int:
+
+	if structure_index >= current_structure.size():
+
+		current_structure = tier_3_structures.pick_random()
+		structure_index = 0
+
+		structure_base_height = height
+
+	var new_height = structure_base_height + current_structure[structure_index]
+
+	structure_index += 1
+
+	new_height = clampi(new_height, 1, 12)
+
+	return new_height

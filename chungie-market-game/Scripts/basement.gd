@@ -1,15 +1,16 @@
 extends Node2D
 
-## Code humbly developed by idi0cy without AI. Please let me have my drawing tablet. I beg.
+## Code in this script so far humbly developed by idi0cy without AI. 
+## Please let me have my prizes. I beg.
 
 #region | initial variable declarations
 
 @onready var devZone = get_node('devZone')
-@onready var popUpScene = load("res://Scenes/entry_popup.tscn")
 @onready var diseaseProgress = get_node('HUD/diseaseProgress')
-@onready var devsQueuedLabel = get_node('HUD/devsQueued')
+@onready var popupZone = get_node('popupZone')
 
 @onready var developer = preload('res://Scenes/developer.tscn')
+@onready var queuePopup = preload('res://Scenes/entry_popup.tscn')
 
 const possibleDevs = [
 	'art',
@@ -18,7 +19,7 @@ const possibleDevs = [
 	'game'
 ]
 
-var queuedDevs := 5
+var queuedDevs := 0
 
 var devCount := 0
 var artDevCount := 0
@@ -28,31 +29,57 @@ var gameDevCount := 0
 
 var diseaseLevel = 0
 var display_time: float = 5.0
-const baseDevSpawnThreshold = 0.9
 
-var motivationLevel = 0
+var productivityLevel = 50
+var productivityMultiplier = 1
+
+var moraleLevel = 100
 
 const baseDevSpawnThreshold = 0.98
-const baseDiseaseIncrementThreshold = 0.95
-
+const baseDiseaseIncrementThreshold = 0.97
 
 #endregion
 
 func _ready() -> void:
-	devSpawnRhythm()
+	devSpawnRhythm(true)
 	diseaseRhythm()
+	moraleRhythm(true)
+	print(queuePopup)
 
-func devSpawnRhythm():
+func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
-	newDevChance *= (0.0008 * pow((devCount + queuedDevs), 2)) + 1
-	
-	print(newDevChance)
+	newDevChance *= (0.0003 * pow((devCount + queuedDevs), 2)) + 1
 	
 	if newDevChance > baseDevSpawnThreshold:
 		queuedDevs += 1
+		##code for instantiating a popup
+		var newPopup = queuePopup.instantiate()
+		popupZone.add_child(newPopup)
+		newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * (queuedDevs - 1))))
+		newPopup.decided.connect(decisionMade)
+	
+	if first:
+		for i in 5:
+			queuedDevs += 1
+			var newPopup = queuePopup.instantiate()
+			popupZone.add_child(newPopup)
+			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs - 1)))
+			newPopup.decided.connect(decisionMade)
 	
 	await get_tree().create_timer(1).timeout
-	devSpawnRhythm()
+	devSpawnRhythm(false)
+
+func decisionMade(accepted, type):
+	if accepted:
+		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
+		newDev.get_children()[0].initiate(Vector2(500,500))
+		newDev.get_children()[0].devType = type
+	else:
+		moraleLevel -= 1
+	
+	queuedDevs -= 1
 
 func diseaseRhythm():
 	var diseaseChance = randf()
@@ -63,10 +90,35 @@ func diseaseRhythm():
 	await get_tree().create_timer(1).timeout
 	diseaseRhythm()
 
+func moraleRhythm(first):
+	if first:
+		await get_tree().create_timer(240).timeout
+	
+	moraleLevel -= 1
+	
+	await get_tree().create_timer(2).timeout
+	moraleRhythm(false)
+
+func releaseRhythm():
+	await get_tree().create_timer(randi_range(200, 260)).timeout
+	
+	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0)) * moraleLevel * 0.01
+	
+	if generatedArtLevel > 10:
+		generatedArtLevel = 10
+	if generatedCodeLevel > 10:
+		generatedCodeLevel = 10
+	if generatedDesignLevel > 10:
+		generatedDesignLevel = 10
+	if generatedMusicLevel > 10:
+		generatedMusicLevel = 10
+	
+	releaseRhythm()
 
 func _process(_delta: float) -> void:
-	devsQueuedLabel.text = "Devs Applying: " + str(queuedDevs)
-	
 	devCount = 0
 	artDevCount = 0
 	codeDevCount = 0
@@ -94,6 +146,17 @@ func _process(_delta: float) -> void:
 		devCount += 1
 	
 	handleDisgust()
+	
+	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier
+	
+	if moraleLevel > 100:
+		moraleLevel = 100
+	$HUD/moraleLevel.value = moraleLevel
+	
 
 func handleDisgust():
 	diseaseProgress.value = diseaseLevel
+
+# call on video game
+func increaseMorale():
+	pass

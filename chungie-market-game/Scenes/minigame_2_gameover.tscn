@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://ihv1mtnilhlk"]
+
+[ext_resource type="Script" uid="uid://cmboqrjswmkfo" path="res://Scripts/minigame_2_gameover.gd" id="1_7h17h"]
+[ext_resource type="Texture2D" uid="uid://bokuk6mjqcojo" path="res://Assets/minigame_2/gameover.jpg" id="4_ay5rj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxhw"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8hyt"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="Theme" id="Theme_uvcks"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_s8hyt")
+
+[node name="minigame_2_gameover" type="CanvasLayer" unique_id=1082519844]
+script = ExtResource("1_7h17h")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1499934873]
+clip_children = 1
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -184.0
+offset_right = 281.55566
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jvxhw")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=804443446]
+modulate = Color(1, 1, 1, 0.7411765)
+clip_contents = true
+layout_mode = 2
+theme = SubResource("Theme_uvcks")
+texture = ExtResource("4_ay5rj")
+
+[node name="Restart" type="Button" parent="." unique_id=511953481]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -71.5
+offset_right = 80.0
+offset_bottom = -8.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Restart"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1831906410]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 8.5
+offset_right = 80.0
+offset_bottom = 71.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Return to 
+Main Menu"
+
+[node name="Control" type="Control" parent="." unique_id=1171994774]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
