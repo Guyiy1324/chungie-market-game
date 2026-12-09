@@ -5,8 +5,6 @@ enum {
 	WANDER
 }
 
-#signal Hi
-
 @onready var start_position = global_position
 @onready var target_position = global_position
 
@@ -103,7 +101,6 @@ func inRange():
 func startIdling():
 	moving = false
 	targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
-	print(targetPosition)
 	
 	await get_tree().create_timer(5 * randf()).timeout
 	moving = true
