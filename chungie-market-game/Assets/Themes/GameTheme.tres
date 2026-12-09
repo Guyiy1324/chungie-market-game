@@ -20,3 +20,4 @@ Button/styles/hover_pressed = SubResource("StyleBoxFlat_biuy5")
 Button/styles/normal = SubResource("StyleBoxFlat_prtri")
 Label/colors/font_color = Color(1, 1, 1, 1)
 PanelContainer/styles/panel = ExtResource("1_0vcl5")
+ProgressBar/font_sizes/font_size = 80

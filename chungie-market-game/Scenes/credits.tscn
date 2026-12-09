@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="1_ccovl"]
 [ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scripts/credits.gd" id="1_gryuy"]
-[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="1_r18jl"]
+[ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="1_r18jl"]
 
 [node name="Control" type="Control" unique_id=1759376608]
 layout_mode = 3
@@ -38,22 +38,7 @@ theme_override_font_sizes/font_size = 36
 text = "Back to Main Menu"
 script = ExtResource("1_gryuy")
 
-[node name="Body" type="TextureRect" parent="." unique_id=1032075584]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -292.5
-offset_top = -204.5
-offset_right = 292.5
-offset_bottom = 450.5
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_r18jl")
-
-[node name="Top" type="TextureRect" parent="." unique_id=1716124864]
+[node name="CreditTitle" type="TextureRect" parent="." unique_id=1716124864]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -68,32 +53,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_r18jl")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1324517023]
-layout_mode = 0
-offset_left = 668.0
-offset_top = 336.0
-offset_right = 1253.0
-offset_bottom = 991.0
-
-[node name="Body2" type="Label" parent="ScrollContainer" unique_id=1495064111]
-custom_minimum_size = Vector2(555, 0)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(25, 20)
-theme_override_font_sizes/font_size = 36
-text = "Team lead: Torres
-Assistant Team Lead: Johnny, Jerry
-Creative Directorate and Storyboarding: Torres, Johnny, Jerry
-Art design Director: Either YY or me idk
-Sound design Director: Jerry
-Programming Director: Torres
-Art design: Daniel, Darryn, YY, Huy, Jason, Jinyao
-Sound design: Hanson, Jerry, Lex, Henry, Siu
-Programming: Torres, Josh, Wentao, Hez, Johnny (partial)
- "
-autowrap_mode = 2
-
-[node name="Top2" type="Label" parent="." unique_id=1945444703]
+[node name="CreditsWords" type="Label" parent="CreditTitle" unique_id=1945444703]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -101,12 +61,57 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -219.0
-offset_top = -455.5
+offset_top = -87.5
 offset_right = 219.0
-offset_bottom = -280.5
+offset_bottom = 87.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 128
 text = "Credits"
+
+[node name="CreditBackground" type="TextureRect" parent="." unique_id=1032075584]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 336.0
+offset_right = 1492.0
+offset_bottom = 991.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_r18jl")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1324517023]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 336.0
+offset_right = 1492.0
+offset_bottom = 991.0
+
+[node name="CreditText" type="Label" parent="ScrollContainer" unique_id=1495064111]
+custom_minimum_size = Vector2(555, 0)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 20)
+theme_override_font_sizes/font_size = 36
+text = "Team lead: Torres
+Assistant Team Lead: Johnny, Jerry
+Creative Directorate and Storyboarding: Torres, Johnny, 
+Jerry
+Programming Director: Torres
+Programming:  Alex, Hez, Johnny, Josh, Kayden, Leo,
+Wentao, Torres
+Art Design Director: Johnny
+Art Design: Daniel, Darryn, Emma, Huy, Jason, Jinyao,
+Shuang, YY
+Sound Design Director: Jerry
+Sound design: Arjun, Hanson, Henry, Jerry, Lex, Siu
+
+ "
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 3
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
