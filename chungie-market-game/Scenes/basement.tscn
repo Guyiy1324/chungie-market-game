@@ -1,8 +1,40 @@
 [gd_scene format=3 uid="uid://ca64h0jbjxxgk"]
 
 [ext_resource type="Script" uid="uid://drumtokndlmdn" path="res://Scripts/basement.gd" id="1_xbfwj"]
+[ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_gidub"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
+bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)
 
 [node name="Basement" type="Node2D" unique_id=1952227458]
 script = ExtResource("1_xbfwj")
 
 [node name="devZone" type="Node" parent="." unique_id=1022020032]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=68518519]
+
+[node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
+offset_left = 600.0
+offset_top = 1000.0
+offset_right = 1368.0
+offset_bottom = 1048.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_xbfwj")
+value = 50.0
+
+[node name="Label" type="Label" parent="HUD" unique_id=1710866982]
+offset_left = 869.0
+offset_top = 906.0
+offset_right = 1093.0
+offset_bottom = 1000.0
+theme_override_colors/font_color = Color(0.09016377, 1, 0.06322944, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_gidub")
+theme_override_font_sizes/font_size = 128
+text = "DISEASE"
+
+[node name="devsQueued" type="Label" parent="HUD" unique_id=94394395]
+offset_left = 68.0
+offset_top = 1003.0
+offset_right = 190.0
+offset_bottom = 1026.0
+text = "Devs applying: X"
