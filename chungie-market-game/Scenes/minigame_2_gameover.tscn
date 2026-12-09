@@ -4,21 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://bokuk6mjqcojo" path="res://Assets/minigame_2/gameover.jpg" id="4_ay5rj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxhw"]
-bg_color = Color(0, 0, 0, 0.3764706)
+bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8hyt"]
-bg_color = Color(0, 0, 0, 0.3764706)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-
-[sub_resource type="Theme" id="Theme_uvcks"]
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_s8hyt")
+[sub_resource type="Theme" id="Theme_o6yob"]
 
 [node name="minigame_2_gameover" type="CanvasLayer" unique_id=1082519844]
 script = ExtResource("1_7h17h")
@@ -40,10 +32,10 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jvxhw")
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=804443446]
-modulate = Color(1, 1, 1, 0.7411765)
+modulate = Color(1, 1, 1, 0.73333335)
 clip_contents = true
 layout_mode = 2
-theme = SubResource("Theme_uvcks")
+theme = SubResource("Theme_o6yob")
 texture = ExtResource("4_ay5rj")
 
 [node name="Restart" type="Button" parent="." unique_id=511953481]
