@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://ihv1mtnilhlk"]
 
 [ext_resource type="Script" uid="uid://cmboqrjswmkfo" path="res://Scripts/minigame_2_gameover.gd" id="1_7h17h"]
-[ext_resource type="StyleBox" uid="uid://4lngtq1ry1jm" path="res://Assets/Themes/new_style_box_flat.tres" id="2_ay5rj"]
-[ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_ri6q2"]
 [ext_resource type="Texture2D" uid="uid://bokuk6mjqcojo" path="res://Assets/minigame_2/gameover.jpg" id="4_ay5rj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxhw"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8hyt"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="Theme" id="Theme_uvcks"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_s8hyt")
 
 [node name="minigame_2_gameover" type="CanvasLayer" unique_id=1082519844]
 script = ExtResource("1_7h17h")
@@ -22,13 +37,13 @@ offset_right = 281.55566
 offset_bottom = 133.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_ay5rj")
+theme_override_styles/panel = SubResource("StyleBoxFlat_jvxhw")
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=804443446]
 modulate = Color(1, 1, 1, 0.7411765)
 clip_contents = true
 layout_mode = 2
-theme = ExtResource("2_ri6q2")
+theme = SubResource("Theme_uvcks")
 texture = ExtResource("4_ay5rj")
 
 [node name="Restart" type="Button" parent="." unique_id=511953481]
