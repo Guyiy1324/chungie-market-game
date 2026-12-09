@@ -1,6 +1,7 @@
 extends Node2D
 
-## Code humbly developed by idi0cy without AI. Please let me have my drawing tablet. I beg.
+## Code in this script so far humbly developed by idi0cy without AI. 
+## Please let me have my prizes. I beg.
 
 #region | initial variable declarations
 
