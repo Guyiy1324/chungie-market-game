@@ -33,6 +33,8 @@ var display_time: float = 5.0
 var productivityLevel = 50
 var productivityMultiplier = 1
 
+var moraleLevel = 100
+
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.97
 
@@ -41,6 +43,7 @@ const baseDiseaseIncrementThreshold = 0.97
 func _ready() -> void:
 	devSpawnRhythm(true)
 	diseaseRhythm()
+	moraleRhythm(true)
 	print(queuePopup)
 
 func devSpawnRhythm(first):
@@ -72,6 +75,8 @@ func decisionMade(accepted, type):
 		newDev.get_children()[0].initiate(Vector2(500,500))
 		newDev.get_children()[0].devType = type
 		devZone.add_child(newDev)
+	else:
+		moraleLevel -= 1
 	
 	queuedDevs -= 1
 
@@ -84,13 +89,22 @@ func diseaseRhythm():
 	await get_tree().create_timer(1).timeout
 	diseaseRhythm()
 
+func moraleRhythm(first):
+	if first:
+		await get_tree().create_timer(240).timeout
+	
+	moraleLevel -= 1
+	
+	await get_tree().create_timer(2).timeout
+	moraleRhythm(false)
+
 func releaseRhythm():
 	await get_tree().create_timer(randi_range(200, 260)).timeout
 	
-	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0))
-	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0))
-	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0))
-	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0))
+	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0)) * moraleLevel * 0.01
 	
 	if generatedArtLevel > 10:
 		generatedArtLevel = 10
@@ -133,6 +147,15 @@ func _process(_delta: float) -> void:
 	handleDisgust()
 	
 	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier
+	
+	if moraleLevel > 100:
+		moraleLevel = 100
+	$HUD/moraleLevel.value = moraleLevel
+	
 
 func handleDisgust():
 	diseaseProgress.value = diseaseLevel
+
+# call on video game
+func increaseMorale():
+	pass
