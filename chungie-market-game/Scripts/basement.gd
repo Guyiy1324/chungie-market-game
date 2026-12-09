@@ -5,7 +5,7 @@ extends Node2D
 #region | initial variable declarations
 
 @onready var devZone = get_node('devZone')
-
+@onready var popUpScene = load("res://Scenes/entry_popup.tscn")
 @onready var developer = preload('res://Scenes/developer.tscn')
 
 const possibleDevs = [
@@ -22,8 +22,9 @@ var sfxDevCount := 0
 var gameDevCount := 0
 
 var diseaseLevel = 0
-
+var display_time: float = 5.0
 const baseDevSpawnThreshold = 0.9
+
 
 #endregion
 
@@ -42,6 +43,7 @@ func devSpawnRhythm():
 	
 	await get_tree().create_timer(1).timeout
 	devSpawnRhythm()
+
 
 
 func _process(_delta: float) -> void:

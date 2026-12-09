@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1qp8giinn0gd"]
 
-[ext_resource type="Script" uid="uid://mgkr8oecdd1l" path="res://poop.gd" id="1_lpi03"]
+[ext_resource type="Script" uid="uid://mgkr8oecdd1l" path="res://Scripts/poop.gd" id="1_lpi03"]
 
 [node name="Node2D" type="Control" unique_id=192704640]
 layout_mode = 3
@@ -8,6 +8,7 @@ anchors_preset = 0
 script = ExtResource("1_lpi03")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=32801411]
+process_mode = 3
 custom_minimum_size = Vector2(2000, 1200)
 layout_mode = 1
 anchors_preset = 15
@@ -36,6 +37,7 @@ minimum_font_size = 100
 maximum_font_size = 120
 
 [node name="Timer" type="Timer" parent="." unique_id=1929211557]
+process_mode = 3
 wait_time = 5.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
