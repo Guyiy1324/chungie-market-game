@@ -7,7 +7,7 @@
 bg_color = Color(0.6523105, 0.25592273, 0.65694755, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biuy5"]
-bg_color = Color(0.29411766, 0.08235294, 0.29411766, 1)
+bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prtri"]
 bg_color = Color(0.39521152, 0.12575051, 0.40064898, 1)

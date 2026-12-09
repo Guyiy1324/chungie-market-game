@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://n1d5k5e2wgbv"]
 
 [ext_resource type="Script" uid="uid://ddc4uwsh0b00y" path="res://Scripts/Player_Movement.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://bh4jdtyxtf5qd" path="res://Assets/Placeholder hand thign.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 
@@ -15,4 +15,5 @@ scale = Vector2(6, 6)
 shape = SubResource("RectangleShape2D_vgqql")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921657307]
-texture = ExtResource("2_6t5aa")
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_cvnsp")
