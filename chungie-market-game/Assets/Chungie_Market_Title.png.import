@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:chungie-market-game/Assets/Chungie_Market_Title.png.import
 uid="uid://ctvjap8hwu8tl"
 path="res://.godot/imported/Chungie_Market_Title.png-bfb8be4331a7b3b48bd156953426e4c9.ctex"
-========
-uid="uid://f3uluf5odlmj"
-path="res://.godot/imported/flappy background.png-6e4b69740984974f229870385c829fea.ctex"
->>>>>>>> 2edd4f01b0c23d628f172bae9924eeb4772b4717:chungie-market-game/Assets/flappy background.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:chungie-market-game/Assets/Chungie_Market_Title.png.import
 source_file="res://Assets/Chungie_Market_Title.png"
 dest_files=["res://.godot/imported/Chungie_Market_Title.png-bfb8be4331a7b3b48bd156953426e4c9.ctex"]
-========
-source_file="res://Assets/flappy background.png"
-dest_files=["res://.godot/imported/flappy background.png-6e4b69740984974f229870385c829fea.ctex"]
->>>>>>>> 2edd4f01b0c23d628f172bae9924eeb4772b4717:chungie-market-game/Assets/flappy background.png.import
 
 [params]
 
