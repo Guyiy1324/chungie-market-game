@@ -60,7 +60,7 @@ func devSpawnRhythm(first):
 			queuedDevs += 1
 			var newPopup = queuePopup.instantiate()
 			popupZone.add_child(newPopup)
-			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs)))
+			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs - 1)))
 			newPopup.decided.connect(decisionMade)
 	
 	await get_tree().create_timer(1).timeout
