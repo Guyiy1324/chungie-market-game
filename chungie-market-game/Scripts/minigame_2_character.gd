@@ -4,7 +4,7 @@ const GRAVITY: float = 1000.0
 const MAX_VEL: float = 600.0
 const FLAP_SPEED: float = -500.0
 
-const START_POS := Vector2(100.0, 400.0)
+const START_POS := Vector2(300.0, 400.0)
 
 const MAX_UP_ROTATION: float = -25.0
 const MAX_DOWN_ROTATION: float = 35.0
@@ -15,7 +15,9 @@ var falling: bool = false
 
 
 func _ready() -> void:
+	add_to_group("player")
 	reset()
+
 
 func reset():
 	falling = false

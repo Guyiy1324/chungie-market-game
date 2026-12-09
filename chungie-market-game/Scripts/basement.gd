@@ -30,10 +30,11 @@ var gameDevCount := 0
 var diseaseLevel = 0
 var display_time: float = 5.0
 
-var motivationLevel = 0
+var productivityLevel = 50
+var productivityMultiplier = 1
 
 const baseDevSpawnThreshold = 0.98
-const baseDiseaseIncrementThreshold = 0.95
+const baseDiseaseIncrementThreshold = 0.97
 
 #endregion
 
@@ -44,7 +45,7 @@ func _ready() -> void:
 
 func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
-	newDevChance *= (0.0008 * pow((devCount + queuedDevs), 2)) + 1
+	newDevChance *= (0.0003 * pow((devCount + queuedDevs), 2)) + 1
 	
 	if newDevChance > baseDevSpawnThreshold:
 		queuedDevs += 1
@@ -59,7 +60,7 @@ func devSpawnRhythm(first):
 			queuedDevs += 1
 			var newPopup = queuePopup.instantiate()
 			popupZone.add_child(newPopup)
-			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs)))
+			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs - 1)))
 			newPopup.decided.connect(decisionMade)
 	
 	await get_tree().create_timer(1).timeout
@@ -83,6 +84,24 @@ func diseaseRhythm():
 	await get_tree().create_timer(1).timeout
 	diseaseRhythm()
 
+func releaseRhythm():
+	await get_tree().create_timer(randi_range(200, 260)).timeout
+	
+	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0))
+	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0))
+	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0))
+	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0))
+	
+	if generatedArtLevel > 10:
+		generatedArtLevel = 10
+	if generatedCodeLevel > 10:
+		generatedCodeLevel = 10
+	if generatedDesignLevel > 10:
+		generatedDesignLevel = 10
+	if generatedMusicLevel > 10:
+		generatedMusicLevel = 10
+	
+	releaseRhythm()
 
 func _process(_delta: float) -> void:
 	devCount = 0
@@ -112,6 +131,8 @@ func _process(_delta: float) -> void:
 		devCount += 1
 	
 	handleDisgust()
+	
+	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier
 
 func handleDisgust():
 	diseaseProgress.value = diseaseLevel
