@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dvls74lnu28n3"]
 
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
-[ext_resource type="Texture2D" uid="uid://c5s6aaq8amc32" path="res://Assets/placeholder title.png" id="2_1ehe0"]
 [ext_resource type="Script" uid="uid://c6y5amj1x6dab" path="res://Scripts/main_menu.gd" id="2_ce3w2"]
-[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="4_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://ctvjap8hwu8tl" path="res://Assets/Chungie_Market_Title.png" id="3_n45e2"]
+[ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="4_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="5_n45e2"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
@@ -39,11 +39,7 @@ theme_override_constants/separation = 30
 
 [node name="TopSpacer" type="MarginContainer" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=722339444]
 layout_mode = 2
-theme_override_constants/margin_bottom = 80
-
-[node name="TextureRect" type="TextureRect" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1212190573]
-layout_mode = 2
-texture = ExtResource("2_1ehe0")
+theme_override_constants/margin_bottom = 350
 
 [node name="Play" type="Button" parent="Main Menu/HBoxContainer/VBoxContainer" unique_id=1160525426]
 custom_minimum_size = Vector2(300, 100)
@@ -79,6 +75,15 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Version: g4.8-rc2 v0.49 twig3"
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1212190573]
+layout_mode = 0
+offset_left = -300.0
+offset_top = -28.0
+offset_right = -44.0
+offset_bottom = 116.0
+scale = Vector2(6, 6)
+texture = ExtResource("3_n45e2")
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
 visible = false
