@@ -16,6 +16,15 @@ grow_vertical = 2
 theme = ExtResource("1_48xlc")
 script = ExtResource("2_ce3w2")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1212190573]
+z_index = 1
+layout_mode = 0
+offset_left = -325.0
+offset_top = -4.0
+offset_right = 1081.2222
+offset_bottom = 787.0
+texture = ExtResource("3_n45e2")
+
 [node name="Main Menu" type="PanelContainer" parent="." unique_id=1989494830]
 layout_mode = 1
 anchors_preset = 15
@@ -75,15 +84,6 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Version: g4.8-rc2 v0.49 twig3"
 horizontal_alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1212190573]
-layout_mode = 0
-offset_left = -300.0
-offset_top = -28.0
-offset_right = -44.0
-offset_bottom = 116.0
-scale = Vector2(6, 6)
-texture = ExtResource("3_n45e2")
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
 visible = false

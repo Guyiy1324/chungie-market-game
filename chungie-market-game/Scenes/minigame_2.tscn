@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3rkl8q2sbpqp" path="res://Scripts/minigame_2.gd" id="1_l4g8r"]
 [ext_resource type="PackedScene" uid="uid://b3t8i8ppl7ahu" path="res://Scenes/minigame_2_character.tscn" id="3_dfb65"]
-[ext_resource type="Texture2D" uid="uid://digheldurhbug" path="res://Assets/minigame_2/flappy background.jpg" id="3_rfxq2"]
+[ext_resource type="Texture2D" uid="uid://hv2ix52uxhli" path="res://Assets/minigame_2/flappy background.jpg" id="3_rfxq2"]
 [ext_resource type="PackedScene" uid="uid://0iu3hyeg08pu" path="res://Scenes/minigame_2_ground.tscn" id="4_dfb65"]
 [ext_resource type="PackedScene" uid="uid://d43rsltcj3y8" path="res://Scenes/minigame_2_pipes.tscn" id="5_rfxq2"]
 [ext_resource type="PackedScene" uid="uid://ihv1mtnilhlk" path="res://Scenes/minigame_2_gameover.tscn" id="6_mmgun"]
