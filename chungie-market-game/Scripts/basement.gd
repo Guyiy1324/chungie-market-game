@@ -28,7 +28,6 @@ var gameDevCount := 0
 
 var diseaseLevel = 0
 var display_time: float = 5.0
-const baseDevSpawnThreshold = 0.9
 
 var motivationLevel = 0
 
