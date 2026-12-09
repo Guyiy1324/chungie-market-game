@@ -72,9 +72,10 @@ func devSpawnRhythm(first):
 func decisionMade(accepted, type):
 	if accepted:
 		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(Vector2(500,500))
 		newDev.get_children()[0].devType = type
-		devZone.add_child(newDev)
 	else:
 		moraleLevel -= 1
 	
