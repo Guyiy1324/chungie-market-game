@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsu0gowmysndo"
-path="res://.godot/imported/flappy background.png-35f577c0165e0b04a1bc5c1e7d4c8db4.ctex"
+uid="uid://do4qj08b532la"
+path="res://.godot/imported/bird_1.png-82206aa1efe8c4b64f362bb6e8e7f9d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_2/flappy background.png"
-dest_files=["res://.godot/imported/flappy background.png-35f577c0165e0b04a1bc5c1e7d4c8db4.ctex"]
+source_file="res://Assets/minigame_2/bird_1.png"
+dest_files=["res://.godot/imported/bird_1.png-82206aa1efe8c4b64f362bb6e8e7f9d7.ctex"]
 
 [params]
 

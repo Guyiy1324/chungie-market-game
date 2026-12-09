@@ -104,7 +104,6 @@ func _process(delta: float) -> void:
 		speed += 1
 		speed_up = 0
 
-
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 	for i in range(num):
 		var block := block_template.duplicate() as StaticBody2D

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0iu3hyeg08pu"]
 
 [ext_resource type="Script" uid="uid://cv2mfvdbob1yy" path="res://Scripts/minigame_2_ground.gd" id="1_ji6cy"]
-[ext_resource type="Texture2D" uid="uid://bpeu17j5k2bi3" path="res://Assets/minigame_2/flappy background.png" id="2_ji6cy"]
+[ext_resource type="Texture2D" uid="uid://bsu0gowmysndo" path="res://Assets/minigame_2/ground_1.png" id="2_ji6cy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bs8m"]
 size = Vector2(3835, 162)

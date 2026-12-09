@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cmboqrjswmkfo" path="res://Scripts/minigame_2_gameover.gd" id="1_7h17h"]
 [ext_resource type="StyleBox" uid="uid://4lngtq1ry1jm" path="res://Assets/Themes/new_style_box_flat.tres" id="2_ay5rj"]
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="2_ri6q2"]
-[ext_resource type="Texture2D" uid="uid://djam2xa16p43r" path="res://Assets/minigame_2/IMG_5331.jpg" id="3_ay5rj"]
+[ext_resource type="Texture2D" uid="uid://bokuk6mjqcojo" path="res://Assets/minigame_2/gameover.jpg" id="4_ay5rj"]
 
 [node name="minigame_2_gameover" type="CanvasLayer" unique_id=1082519844]
 script = ExtResource("1_7h17h")
@@ -29,7 +29,7 @@ modulate = Color(1, 1, 1, 0.7411765)
 clip_contents = true
 layout_mode = 2
 theme = ExtResource("2_ri6q2")
-texture = ExtResource("3_ay5rj")
+texture = ExtResource("4_ay5rj")
 
 [node name="Restart" type="Button" parent="." unique_id=511953481]
 anchors_preset = 8

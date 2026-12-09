@@ -11,10 +11,19 @@ const PIPE_MARGIN: float = GODOT_ICON_HEIGHT * 3.0 + 50.0
 var screen_size: Vector2
 var ground_height: int
 var pipes: Array[Node] = []
+const design_tier = 1
+const tile_tier = "1"
+var background = preload("res://Assets/minigame_2/background_" + tile_tier + ".jpg")
+var ground = preload("res://Assets/minigame_2/ground_" + tile_tier + ".png")
+var pipe = preload("res://Assets/minigame_2/pipe_" + tile_tier + ".svg")
+var bird = preload("res://Assets/minigame_2/bird_" + tile_tier + ".png")
 @onready var character = $minigame_2_character
+@onready var backgroun = $Background
 @export var pipe_scene: PackedScene
 
 func _ready() -> void:
+	var bg = backgroun
+	bg.texture = load("res://Assets/minigame_2/background_" + tile_tier + ".jpg")
 	screen_size = get_window().size
 	ground_height = $minigame_2_ground.get_node("Sprite2D").texture.get_height()
 	new_game()

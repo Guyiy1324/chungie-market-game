@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hv2ix52uxhli"
-path="res://.godot/imported/flappy background.jpg-3a69d52440f28f76a8aca35916392be8.ctex"
+uid="uid://bokuk6mjqcojo"
+path="res://.godot/imported/gameover.jpg-e8df487f7083ec496c43de95029ae28d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_2/flappy background.jpg"
-dest_files=["res://.godot/imported/flappy background.jpg-3a69d52440f28f76a8aca35916392be8.ctex"]
+source_file="res://Assets/minigame_2/gameover.jpg"
+dest_files=["res://.godot/imported/gameover.jpg-e8df487f7083ec496c43de95029ae28d.ctex"]
 
 [params]
 
