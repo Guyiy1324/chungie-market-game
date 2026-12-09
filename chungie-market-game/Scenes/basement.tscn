@@ -32,9 +32,4 @@ theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 128
 text = "DISEASE"
 
-[node name="devsQueued" type="Label" parent="HUD" unique_id=94394395]
-offset_left = 68.0
-offset_top = 1003.0
-offset_right = 190.0
-offset_bottom = 1026.0
-text = "Devs applying: X"
+[node name="popupZone" type="Node" parent="." unique_id=1686117542]

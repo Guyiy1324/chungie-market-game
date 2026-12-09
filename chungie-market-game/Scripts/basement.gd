@@ -5,11 +5,11 @@ extends Node2D
 #region | initial variable declarations
 
 @onready var devZone = get_node('devZone')
-@onready var popUpScene = load("res://Scenes/entry_popup.tscn")
 @onready var diseaseProgress = get_node('HUD/diseaseProgress')
-@onready var devsQueuedLabel = get_node('HUD/devsQueued')
+@onready var popupZone = get_node('popupZone')
 
 @onready var developer = preload('res://Scenes/developer.tscn')
+@onready var queuePopup = preload('res://Scenes/entry_popup.tscn')
 
 const possibleDevs = [
 	'art',
@@ -18,7 +18,7 @@ const possibleDevs = [
 	'game'
 ]
 
-var queuedDevs := 5
+var queuedDevs := 0
 
 var devCount := 0
 var artDevCount := 0
@@ -34,24 +34,44 @@ var motivationLevel = 0
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.95
 
-
 #endregion
 
 func _ready() -> void:
-	devSpawnRhythm()
+	devSpawnRhythm(true)
 	diseaseRhythm()
+	print(queuePopup)
 
-func devSpawnRhythm():
+func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
 	newDevChance *= (0.0008 * pow((devCount + queuedDevs), 2)) + 1
 	
-	print(newDevChance)
-	
 	if newDevChance > baseDevSpawnThreshold:
 		queuedDevs += 1
+		##code for instantiating a popup
+		var newPopup = queuePopup.instantiate()
+		popupZone.add_child(newPopup)
+		newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * (queuedDevs - 1))))
+		newPopup.decided.connect(decisionMade)
+	
+	if first:
+		for i in 5:
+			queuedDevs += 1
+			var newPopup = queuePopup.instantiate()
+			popupZone.add_child(newPopup)
+			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs)))
+			newPopup.decided.connect(decisionMade)
 	
 	await get_tree().create_timer(1).timeout
-	devSpawnRhythm()
+	devSpawnRhythm(false)
+
+func decisionMade(accepted, type):
+	if accepted:
+		var newDev = developer.instantiate()
+		newDev.get_children()[0].initiate(Vector2(500,500))
+		newDev.get_children()[0].devType = type
+		devZone.add_child(newDev)
+	
+	queuedDevs -= 1
 
 func diseaseRhythm():
 	var diseaseChance = randf()
@@ -64,8 +84,6 @@ func diseaseRhythm():
 
 
 func _process(_delta: float) -> void:
-	devsQueuedLabel.text = "Devs Applying: " + str(queuedDevs)
-	
 	devCount = 0
 	artDevCount = 0
 	codeDevCount = 0
