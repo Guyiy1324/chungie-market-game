@@ -9,10 +9,12 @@ var final_text
 
 var thisDevType
 
+var terminated = false
+
 var green = false
 var red = false
 
-signal decided(accepted, type)
+signal decided(accepted, type, location)
 
 const possibleDevs = [
 	'art',
@@ -21,7 +23,7 @@ const possibleDevs = [
 	'game'
 ]
 
-var template_text: String = "a PLACEHOLDER has shown up go hire him"
+var template_text: String = "a PLACEHOLDER has shown up go hire them"
 
 func initiate(type, location):
 	global_position = location
@@ -59,14 +61,16 @@ func _ready() -> void:
 	pass
 
 func terminate(accepted):
-	if accepted:
-		green = true
-	else:
-		red = true
-	decided.emit(accepted, thisDevType)
-	
-	await get_tree().create_timer(2).timeout
-	queue_free()
+	if !terminated:
+		terminated = true
+		if accepted:
+			green = true
+		else:
+			red = true
+		decided.emit(accepted, thisDevType, global_position.y)
+		
+		await get_tree().create_timer(2).timeout
+		queue_free()
 
 func _close_popup() -> void:
 	#get_tree().paused = false

@@ -56,7 +56,7 @@ func _ready() -> void:
 	devSpawnRhythm(true)
 	diseaseRhythm()
 	moraleRhythm(true)
-	print(queuePopup)
+	eventRhythm()
 
 func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
@@ -67,7 +67,7 @@ func devSpawnRhythm(first):
 		##code for instantiating a popup
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)
-		newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * (queuedDevs - 1))))
+		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 		newPopup.decided.connect(decisionMade)
 	
 	if first:
@@ -75,13 +75,43 @@ func devSpawnRhythm(first):
 			queuedDevs += 1
 			var newPopup = queuePopup.instantiate()
 			popupZone.add_child(newPopup)
-			newPopup.initiate(possibleDevs[randi_range(0,3)], Vector2(32, (68 * queuedDevs - 1)))
+			newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 			newPopup.decided.connect(decisionMade)
 	
 	await get_tree().create_timer(1).timeout
 	devSpawnRhythm(false)
 
-func decisionMade(accepted, type):
+var available = [
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true,
+	true
+]
+
+func findPopupPosition():
+	var index = 0
+	var count = 0
+	for spot in available:
+		if spot:
+			index = count
+			break
+		count += 1
+	available[index] = false
+	
+	return Vector2(16, 68 * index)
+
+func decisionMade(accepted, type, location):
 	if accepted:
 		var newDev = developer.instantiate()
 		
@@ -90,6 +120,9 @@ func decisionMade(accepted, type):
 		newDev.get_children()[0].devType = type
 	else:
 		moraleLevel -= 1
+	
+	var index = floor(location / 68.0)
+	available[index] = true
 	
 	queuedDevs -= 1
 
@@ -111,13 +144,58 @@ func moraleRhythm(first):
 	await get_tree().create_timer(2).timeout
 	moraleRhythm(false)
 
+#region | Event declarations
+
+func maxGreed(): # application surge
+	var random = randi_range(15,30)
+	for i in random:
+		queuedDevs += 1
+		var newPopup = queuePopup.instantiate()
+		popupZone.add_child(newPopup)
+		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
+		newPopup.decided.connect(decisionMade)
+		
+		var random2 = randf() * 0.4
+		if random2 < 0.1:
+			random2 = 0.1
+		await get_tree().create_timer(random2).timeout
+
+func vivaLaRevolution(): # developers riot or just start dying off
+	for dev in devZone.get_children():
+		if randf() < 0.15:
+			dev.get_child(0).die()
+			moraleLevel -= 1
+		
+		await get_tree().create_timer(0.1).timeout
+
+
+
+func compoundFracture(): # dev team overpopulation, also a will wood reference :D
+	pass
+	# literally just like trigger a game over menu or whatever
+	$HUD/gameOver.show()
+
+#endregion
+
+func eventRhythm():
+	await get_tree().create_timer(180).timeout
+	
+	var random = randi_range(0,1)
+	
+	if random == 0:
+		maxGreed()
+	elif random == 1:
+		vivaLaRevolution()
+	
+	eventRhythm()
+
 func releaseRhythm():
 	await get_tree().create_timer(randi_range(200, 260)).timeout
 	
-	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0)) * moraleLevel * 0.01
-	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0)) * moraleLevel * 0.01
-	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0)) * moraleLevel * 0.01
-	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0)) * moraleLevel * 0.01
+	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01)
 	
 	if generatedArtLevel > 10:
 		generatedArtLevel = 10
@@ -194,11 +272,10 @@ func _process(_delta: float) -> void:
 	gameDevCount = 0
 	
 	if queuedDevs > 15:
-		queuedDevs -= 1
-		var newDev = developer.instantiate()
-		newDev.get_children()[0].initiate(Vector2(500,500))
-		newDev.get_children()[0].devType = possibleDevs[randi_range(0,3)]
-		devZone.add_child(newDev)
+		for popup in popupZone.get_children():
+			if popup.terminated == false:
+				popup.terminate(true)
+				break
 	
 	for dev in devZone.get_children():
 		var type = dev.get_children()[0].devType
@@ -215,19 +292,20 @@ func _process(_delta: float) -> void:
 	
 	handleDisgust()
 	
-	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier
+	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
 	
 	if moraleLevel > 100:
 		moraleLevel = 100
 	$HUD/moraleLevel.value = moraleLevel
 	
+	if devCount > 300:
+		compoundFracture()
 
 func handleDisgust():
 	diseaseProgress.value = diseaseLevel
 
 # call on video game
-func increaseMorale():
+func increaseMorale(amount):
 	pass
 	
-
-	
+	moraleLevel += amount

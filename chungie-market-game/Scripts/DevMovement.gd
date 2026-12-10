@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-enum {
-	IDLE,
-	WANDER
-}
+#enum {
+#	IDLE,
+#	WANDER
+#}
 
 #@onready var start_position = global_position
 #@onready var target_position = global_position
@@ -100,6 +100,10 @@ func inRange():
 		return true
 	else:
 		return false
+
+func die():
+	get_parent().get_parent().remove_child(get_parent())
+	queue_free()
 
 func startIdling():
 	if initiated:

@@ -48,4 +48,31 @@ offset_right = 1010.0
 offset_bottom = 88.0
 text = "MORALE"
 
+[node name="gameOver" type="Node2D" parent="HUD" unique_id=64557693]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="HUD/gameOver" unique_id=1247584438]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.16874999, 0.16874999, 0.16874999, 1)
+
+[node name="Label" type="Label" parent="HUD/gameOver" unique_id=1212744780]
+offset_left = 765.0
+offset_top = 211.0
+offset_right = 1177.0
+offset_bottom = 310.0
+theme_override_font_sizes/font_size = 72
+text = "GAME OVER"
+
+[node name="Label2" type="Label" parent="HUD/gameOver" unique_id=29522404]
+custom_maximum_size = Vector2(1600, 724)
+offset_left = 161.0
+offset_top = 335.0
+offset_right = 1761.0
+offset_bottom = 612.0
+theme_override_font_sizes/font_size = 48
+text = "As your Jame Gam team reached 300 \"active\" developers, the golden age ended. With too much people on the team, nobody could get anything done. All that's left is shattered dreams and commit merge conflicts."
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="popupZone" type="Node" parent="." unique_id=1686117542]
