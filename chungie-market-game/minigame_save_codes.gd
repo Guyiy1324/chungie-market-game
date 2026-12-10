@@ -21,3 +21,5 @@ var chosen_text: String = ""
 func _ready() -> void:
 	chosen_text = possible_texts.pick_random()
 	print(chosen_text)
+	
+	
