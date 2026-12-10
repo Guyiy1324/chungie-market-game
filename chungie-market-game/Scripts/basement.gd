@@ -32,7 +32,8 @@ var artDevCount := 0
 var codeDevCount := 0
 var sfxDevCount := 0
 var gameDevCount := 0
-
+var maxMusic: int = randi_range(1, 7)
+var musicRolls: Array[int] = []
 var diseaseLevel = 0
 var display_time: float = 5.0
 
@@ -46,7 +47,7 @@ var text2: String = minigames[1].replace("minigame2", "B")
 var text3: String = minigames[2].replace("minigame3", "C")
 var possible_texts: Array[String] = [text1, text2, text3]
 var chosen_text: String = ""
-
+var RNG: int = randi_range(10, 99)
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.97
 
@@ -146,10 +147,16 @@ func releaseRhythm():
 	else:
 		finalCodeLevel = int(floor(savedCodeLevel))
 	var finalMusicLevel: int
-	if randf() < probabilityMusic:
-		finalMusicLevel = int(ceil(savedMusicLevel))
-	else:
-		finalMusicLevel = int(floor(savedMusicLevel))
+	for i in range(1, maxMusic):
+			var rolledMusic: int
+			if randf() < probabilityMusic:
+				rolledMusic = int(ceil(savedMusicLevel))
+			else:
+				rolledMusic = int(floor(savedMusicLevel))
+			musicRolls.append(rolledMusic)
+	var musicTotal: int = 0
+	for roll in musicRolls:
+		musicTotal += roll
 	var finalDesignLevel: int
 	if randf() < probabilityDesign:
 		finalDesignLevel = int(ceil(savedDesignLevel))
@@ -163,9 +170,19 @@ func releaseRhythm():
 		finalMusicLevel,
 		finalDesignLevel
 	]
+	var finalArtLevel2: int
+	if randf() < probabilityArt:
+		finalArtLevel2 = int(ceil(savedArtLevel))
+	else: 
+		finalArtLevel2 = int(floor(savedArtLevel))
+	var finalArtLevel3: int
+	if randf() < probabilityArt:
+		finalArtLevel3 = int(ceil(savedArtLevel))
+	else: 
+		finalArtLevel3 = int(floor(savedArtLevel))
 	print(storedStuff)
-		
-	
+	var codePA: int = abs((finalArtLevel * 73 + finalDesignLevel * 197 + musicTotal * 31 + RNG * 13) ^ ((finalArtLevel << 3) + (finalDesignLevel << 5) + RNG))
+	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) + str(codePA)
 	releaseRhythm()
 
 func _process(_delta: float) -> void:
