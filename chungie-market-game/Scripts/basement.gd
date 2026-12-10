@@ -47,7 +47,6 @@ var text2: String = minigames[1].replace("minigame2", "B")
 var text3: String = minigames[2].replace("minigame3", "C")
 var possible_texts: Array[String] = [text1, text2, text3]
 var chosen_text: String = ""
-var RNG: int = randi_range(10, 99)
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.97
 
@@ -181,7 +180,9 @@ func releaseRhythm():
 	else: 
 		finalArtLevel3 = int(floor(savedArtLevel))
 	print(storedStuff)
-	var codePA: int = abs((finalArtLevel * 73 + finalDesignLevel * 197 + musicTotal * 31 + RNG * 13) ^ ((finalArtLevel << 3) + (finalDesignLevel << 5) + RNG))
+	var codePA: int = posmod(
+	abs(((finalArtLevel2*8 + finalDesignLevel**2 - 37) * 8 - finalArtLevel**3 + 193)**2), 1000
+	)
 	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) + str(codePA)
 	releaseRhythm()
 
