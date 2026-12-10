@@ -19,6 +19,12 @@ const possibleDevs = [
 	'game'
 ]
 
+const minigames = [
+	'minigame1',
+	'minigame2',
+	'minigame3'
+]
+
 var queuedDevs := 0
 
 var devCount := 0
@@ -26,7 +32,8 @@ var artDevCount := 0
 var codeDevCount := 0
 var sfxDevCount := 0
 var gameDevCount := 0
-
+var maxMusic: int = randi_range(1, 7)
+var musicRolls: Array[int] = []
 var diseaseLevel = 0
 var display_time: float = 5.0
 
@@ -35,6 +42,11 @@ var productivityMultiplier = 1
 
 var moraleLevel = 100
 
+var text1: String = minigames[0].replace("minigame1", "A")
+var text2: String = minigames[1].replace("minigame2", "B")
+var text3: String = minigames[2].replace("minigame3", "C")
+var possible_texts: Array[String] = [text1, text2, text3]
+var chosen_text: String = ""
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.97
 
@@ -115,7 +127,63 @@ func releaseRhythm():
 		generatedDesignLevel = 10
 	if generatedMusicLevel > 10:
 		generatedMusicLevel = 10
-	
+	var savedArtLevel = generatedArtLevel/7
+	var savedCodeLevel = generatedCodeLevel/7
+	var savedMusicLevel = generatedMusicLevel/7
+	var savedDesignLevel = generatedDesignLevel/3
+	var probabilityArt = savedArtLevel%1 
+	var probabilityCode = savedCodeLevel%1
+	var probabilityMusic = savedMusicLevel%1
+	var probabilityDesign = savedDesignLevel%1
+	var finalArtLevel: int
+	if randf() < probabilityArt:
+		finalArtLevel = int(ceil(savedArtLevel))
+	else: 
+		finalArtLevel = int(floor(savedArtLevel))
+	var finalCodeLevel: int
+	if randf() < probabilityCode:
+		finalCodeLevel = int(ceil(savedCodeLevel))
+	else:
+		finalCodeLevel = int(floor(savedCodeLevel))
+	var finalMusicLevel: int
+	for i in range(1, maxMusic):
+			var rolledMusic: int
+			if randf() < probabilityMusic:
+				rolledMusic = int(ceil(savedMusicLevel))
+			else:
+				rolledMusic = int(floor(savedMusicLevel))
+			musicRolls.append(rolledMusic)
+	var musicTotal: int = 0
+	for roll in musicRolls:
+		musicTotal += roll
+	var finalDesignLevel: int
+	if randf() < probabilityDesign:
+		finalDesignLevel = int(ceil(savedDesignLevel))
+	else:
+		finalDesignLevel = int(floor(savedDesignLevel))
+	chosen_text = possible_texts.pick_random()
+	var storedStuff: Array = [
+		chosen_text,
+		finalArtLevel,
+		finalCodeLevel,
+		finalMusicLevel,
+		finalDesignLevel
+	]
+	var finalArtLevel2: int
+	if randf() < probabilityArt:
+		finalArtLevel2 = int(ceil(savedArtLevel))
+	else: 
+		finalArtLevel2 = int(floor(savedArtLevel))
+	var finalArtLevel3: int
+	if randf() < probabilityArt:
+		finalArtLevel3 = int(ceil(savedArtLevel))
+	else: 
+		finalArtLevel3 = int(floor(savedArtLevel))
+	print(storedStuff)
+	var codePA: int = posmod(
+	abs(((finalArtLevel2*8 + finalDesignLevel**2 - 37) * 8 - finalArtLevel**3 + 193)**2), 1000
+	)
+	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) + str(codePA)
 	releaseRhythm()
 
 func _process(_delta: float) -> void:
@@ -160,3 +228,6 @@ func handleDisgust():
 # call on video game
 func increaseMorale():
 	pass
+	
+
+	
