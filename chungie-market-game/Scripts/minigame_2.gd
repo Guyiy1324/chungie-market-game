@@ -15,7 +15,7 @@ var background_texture: Texture2D
 var ground_texture: Texture2D
 var pipe_texture: Texture2D
 var bird_texture: Texture2D
-@export_enum("1", "2", "3") var tile_tier: String = "3" #torres u can switch the tier with this
+@export_enum("1", "2", "3") var tile_tier: String = "2" #torres u can switch the tier with this
 @export var pipe_scene: PackedScene
 @onready var character = $minigame_2_character
 @onready var backgroun = $Background
