@@ -90,12 +90,20 @@ func _process(_delta):
 	if moving && !dragging && initiated:
 		global_position = global_position.lerp(targetPosition, 0.01)
 	
-	
 	if dragging:
 		global_position = get_global_mouse_position()
 	
-	velocity = Vector2(0,0)
-	#move_and_slide()
+	stayInBounds
+
+func stayInBounds():
+	if global_position.x < 16:
+		global_position.x = 16
+	if global_position.x > 1900:
+		global_position.x = 1900
+	if global_position.y < 16:
+		global_position.y = 16
+	if global_position.y > 1060:
+		global_position.y  = 1060
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:
