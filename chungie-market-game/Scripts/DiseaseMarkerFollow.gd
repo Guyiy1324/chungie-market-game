@@ -5,7 +5,8 @@ extends ProgressBar
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	value_changed.connect(_move_marker)
+	_update_disease_marker()
 
 func _move_marker():
 	_update_disease_marker()
@@ -20,4 +21,4 @@ func _update_disease_marker():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	_update_disease_marker()
+	pass
