@@ -2,6 +2,7 @@ extends Node2D
 
 ## Code in this script so far humbly developed by idi0cy without AI. 
 ## Please let me have my prizes. I beg.
+# anything for the drawing tablet eh, I guess bro. 
 
 #region | initial variable declarations
 
@@ -309,3 +310,4 @@ func increaseMorale(amount):
 	pass
 	
 	moraleLevel += amount
+	
