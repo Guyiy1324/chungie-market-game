@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bjyd18wdpa3ud" path="res://Assets/Chungie_Market_Disease_Meter.png" id="2_eqmtf"]
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_gidub"]
 [ext_resource type="Texture2D" uid="uid://didmp2gquxnqc" path="res://Assets/Chungie_Market_Disease_Marker.png" id="3_cn1us"]
-[ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scenes/DiseaseMarkerFollow.gd" id="5_v7ny1"]
+[ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scripts/DiseaseMarkerFollow.gd" id="5_v7ny1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
 bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)

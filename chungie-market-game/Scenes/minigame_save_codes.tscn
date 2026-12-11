@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn1dc6cuv4hoq"]
 
-[ext_resource type="Script" uid="uid://cnlvteuhlvkna" path="res://minigame_save_codes.gd" id="1_3bc0i"]
+[ext_resource type="Script" uid="uid://cnlvteuhlvkna" path="res://Scripts/minigame_save_codes.gd" id="1_3bc0i"]
 
 [node name="Control" type="Control" unique_id=1483700461]
 layout_mode = 3

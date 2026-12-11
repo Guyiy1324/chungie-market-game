@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddc4uwsh0b00y" path="res://Scripts/Player_Movement.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://bh4jdtyxtf5qd" path="res://Assets/Placeholder hand thign.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="3_6t5aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 
@@ -14,6 +15,10 @@ script = ExtResource("1_cvnsp")
 scale = Vector2(6, 6)
 shape = SubResource("RectangleShape2D_vgqql")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921657307]
+[node name="NoClick" type="Sprite2D" parent="." unique_id=1921657307]
 scale = Vector2(0.09, 0.09)
 texture = ExtResource("2_cvnsp")
+
+[node name="Click" type="Sprite2D" parent="." unique_id=1538062091]
+visible = false
+texture = ExtResource("3_6t5aa")
