@@ -37,7 +37,7 @@ var maxMusic: int = randi_range(1, 7)
 var musicRolls: Array[int] = []
 var diseaseLevel = 0
 var display_time: float = 5.0
-
+const maximus: float = 100.0
 var productivityLevel = 50
 var productivityMultiplier = 1
 
@@ -206,14 +206,18 @@ func releaseRhythm():
 		generatedDesignLevel = 10
 	if generatedMusicLevel > 10:
 		generatedMusicLevel = 10
-	var savedArtLevel = generatedArtLevel/7
-	var savedCodeLevel = generatedCodeLevel/7
-	var savedMusicLevel = generatedMusicLevel/7
-	var savedDesignLevel = generatedDesignLevel/3
+	var savedArtLevel = (generatedArtLevel/maximus)*7
+	var savedCodeLevel = (generatedCodeLevel/maximus)*7
+	var savedMusicLevel = (generatedMusicLevel/maximus)*7
+	var savedDesignLevel = (generatedDesignLevel/maximus)*3
 	var probabilityArt = savedArtLevel%1 
+	savedArtLevel = clampi(savedArtLevel, 1, 7)
 	var probabilityCode = savedCodeLevel%1
+	savedCodeLevel = clampi(savedCodeLevel, 1, 7)
 	var probabilityMusic = savedMusicLevel%1
+	savedMusicLevel = clampi(savedMusicLevel, 1, 7)
 	var probabilityDesign = savedDesignLevel%1
+	savedDesignLevel = clampi(savedDesignLevel, 1, 7)
 	var finalArtLevel: int
 	if randf() < probabilityArt:
 		finalArtLevel = int(ceil(savedArtLevel))
@@ -259,10 +263,11 @@ func releaseRhythm():
 	else: 
 		finalArtLevel3 = int(floor(savedArtLevel))
 	print(storedStuff)
-	var codePA: int = posmod(
-	abs(((finalArtLevel2*8 + finalDesignLevel**2 - 37) * 8 - finalArtLevel**3 + 193)**2), 1000
-	)
-	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) + str(codePA)
+	
+	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls)
+	if chosen_text == "A":
+		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) 
+	
 	releaseRhythm()
 
 func _process(_delta: float) -> void:
