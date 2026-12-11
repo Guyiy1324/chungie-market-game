@@ -112,7 +112,7 @@ func findPopupPosition():
 		count += 1
 	available[index] = false
 	
-	return Vector2(16, 68 * index)
+	return Vector2(128, 68 * index)
 
 func decisionMade(accepted, type, location):
 	if accepted:

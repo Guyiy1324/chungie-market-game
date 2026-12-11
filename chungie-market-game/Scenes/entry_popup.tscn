@@ -24,6 +24,8 @@ bg_color = Color(0.6, 0.23921569, 0.2, 1)
 z_index = 100
 layout_mode = 3
 anchors_preset = 0
+offset_left = 310.0
+offset_right = 310.0
 script = ExtResource("1_lpi03")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=32801411]
