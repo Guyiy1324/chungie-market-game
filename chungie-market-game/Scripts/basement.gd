@@ -312,8 +312,8 @@ func _process(_delta: float) -> void:
 	turnProductivityDial()
 
 func handleDisgust():
-	#diseaseProgress.value = diseaseLevel
-	pass
+	diseaseProgress.value = diseaseLevel
+
 
 # call on video game
 func increaseMorale(amount):
