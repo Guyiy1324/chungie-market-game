@@ -77,10 +77,21 @@ var initiated = false
 
 var devType = "null"
 
-func initiate(location):
+func initiate(location, type):
 	global_position = location
 	targetPosition = location
 	initiated = true
+	devType = type
+	
+	if devType == "art":
+		$Sprite2D.texture = load('res://Assets/developer1.png')
+	elif devType == "code":
+		$Sprite2D.texture = load('res://Assets/developer2.png')
+	elif devType == "game":
+		$Sprite2D.texture = load('res://Assets/developer3.png')
+	elif devType == "sfx":
+		$Sprite2D.texture = load('res://Assets/developer4.png')
+	
 	startIdling()
 
 func _process(_delta):
@@ -93,17 +104,17 @@ func _process(_delta):
 	if dragging:
 		global_position = get_global_mouse_position()
 	
-	stayInBounds
+	stayInBounds()
 
 func stayInBounds():
-	if global_position.x < 16:
-		global_position.x = 16
-	if global_position.x > 1900:
-		global_position.x = 1900
-	if global_position.y < 16:
-		global_position.y = 16
-	if global_position.y > 1060:
-		global_position.y  = 1060
+	if global_position.x < 32:
+		global_position.x = 32
+	if global_position.x > 1880:
+		global_position.x = 1880
+	if global_position.y < 32:
+		global_position.y = 32
+	if global_position.y > 1030:
+		global_position.y  = 1030
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:

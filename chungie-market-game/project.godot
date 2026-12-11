@@ -15,6 +15,10 @@ run/main_scene="uid://dabouo28ghts"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
+[autoload]
+
+ThisSucks="*uid://b7ewyxtnldxsv"
+
 [display]
 
 window/size/viewport_width=1920

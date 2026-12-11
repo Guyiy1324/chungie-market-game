@@ -2,17 +2,23 @@
 
 [ext_resource type="Script" uid="uid://drumtokndlmdn" path="res://Scripts/basement.gd" id="1_xbfwj"]
 [ext_resource type="Texture2D" uid="uid://bjyd18wdpa3ud" path="res://Assets/Chungie_Market_Disease_Meter.png" id="2_eqmtf"]
+[ext_resource type="Texture2D" uid="uid://bt7n4gwr1uwf3" path="res://Assets/basement_1-pixilart_1.png" id="2_fcetu"]
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_gidub"]
 [ext_resource type="Texture2D" uid="uid://didmp2gquxnqc" path="res://Assets/Chungie_Market_Disease_Marker.png" id="3_cn1us"]
 [ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scripts/DiseaseMarkerFollow.gd" id="5_v7ny1"]
-[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="6_dc4uw"]
 [ext_resource type="Texture2D" uid="uid://ce6gbeq5crc3e" path="res://Assets/PlaceholderProductivityDial.png" id="7_v7ny1"]
+[ext_resource type="Texture2D" uid="uid://bh4jdtyxtf5qd" path="res://Assets/Placeholder hand thign.png" id="8_fcetu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
 bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)
 
 [node name="Basement" type="Node2D" unique_id=1952227458]
 script = ExtResource("1_xbfwj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=146370096]
+position = Vector2(960.00006, 540.00006)
+scale = Vector2(7.5, 7.5)
+texture = ExtResource("2_fcetu")
 
 [node name="devZone" type="Node" parent="." unique_id=1022020032]
 
@@ -21,15 +27,50 @@ layer = 5
 
 [node name="popupZone" type="Node" parent="HUD" unique_id=1686117542]
 
+[node name="HUDbacking" type="Node2D" parent="HUD" unique_id=731721473]
+
+[node name="ColorRect" type="ColorRect" parent="HUD/HUDbacking" unique_id=1030292395]
+offset_left = 1546.0
+offset_top = 471.0
+offset_right = 1586.0
+offset_bottom = 511.0
+scale = Vector2(7.6201677, 13.214092)
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="ColorRect2" type="ColorRect" parent="HUD/HUDbacking" unique_id=1664800213]
+offset_left = 1534.0001
+offset_top = 12.0
+offset_right = 1574.0001
+offset_bottom = 52.0
+scale = Vector2(7.8918715, 8.819889)
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="ColorRect3" type="ColorRect" parent="HUD/HUDbacking" unique_id=1487210814]
+offset_left = 675.0002
+offset_top = 11.0
+offset_right = 715.0002
+offset_bottom = 51.0
+scale = Vector2(14.869339, 2.213435)
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="ColorRect4" type="ColorRect" parent="HUD/HUDbacking" unique_id=457019110]
+offset_left = 705.0
+offset_top = 975.0
+offset_right = 745.0
+offset_bottom = 1015.0
+scale = Vector2(14.869339, 2.213435)
+color = Color(0, 0, 0, 0.39215687)
+
 [node name="DiseaseMeter" type="TextureRect" parent="HUD" unique_id=1061574881]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -72.0
-offset_bottom = 72.0
+offset_left = -288.0
+offset_top = 81.0
+offset_right = -32.0
+offset_bottom = 225.0
 grow_horizontal = 0
 grow_vertical = 2
 offset_transform_enabled = true
@@ -43,9 +84,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -72.0
-offset_bottom = 72.0
+offset_left = -288.0
+offset_top = 81.0
+offset_right = -32.0
+offset_bottom = 225.0
 grow_horizontal = 0
 grow_vertical = 2
 offset_transform_enabled = true
@@ -56,10 +98,10 @@ flip_h = true
 metadata/_edit_use_anchors_ = true
 
 [node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
-offset_left = 1602.0
-offset_top = 340.0
-offset_right = 1680.0
-offset_bottom = 730.0
+offset_left = 1570.0
+offset_top = 493.0
+offset_right = 1648.0
+offset_bottom = 883.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_xbfwj")
 value = 50.0
 fill_mode = 2
@@ -67,10 +109,10 @@ script = ExtResource("5_v7ny1")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="HUD" unique_id=1710866982]
-offset_left = 1682.0
-offset_top = 752.0
-offset_right = 1906.0
-offset_bottom = 846.0
+offset_left = 1589.0
+offset_top = 869.0
+offset_right = 1813.0
+offset_bottom = 963.0
 theme_override_colors/font_color = Color(0.09016377, 1, 0.06322944, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_gidub")
@@ -96,6 +138,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="gameOver" type="Node2D" parent="HUD" unique_id=64557693]
 visible = false
+z_index = 120
 
 [node name="ColorRect" type="ColorRect" parent="HUD/gameOver" unique_id=1247584438]
 offset_right = 1920.0
@@ -103,21 +146,33 @@ offset_bottom = 1080.0
 color = Color(0.16874999, 0.16874999, 0.16874999, 1)
 
 [node name="Label" type="Label" parent="HUD/gameOver" unique_id=1212744780]
-offset_left = 765.0
-offset_top = 211.0
-offset_right = 1177.0
-offset_bottom = 310.0
+offset_left = 772.0
+offset_top = 65.0
+offset_right = 1184.0
+offset_bottom = 164.0
 theme_override_font_sizes/font_size = 72
 text = "GAME OVER"
 
 [node name="Label2" type="Label" parent="HUD/gameOver" unique_id=29522404]
 custom_maximum_size = Vector2(1600, 724)
-offset_left = 161.0
-offset_top = 335.0
-offset_right = 1761.0
-offset_bottom = 612.0
+offset_left = 168.0
+offset_top = 189.0
+offset_right = 1768.0
+offset_bottom = 466.0
 theme_override_font_sizes/font_size = 48
 text = "As your Jame Gam team reached 300 \"active\" developers, the golden age ended. With too much people on the team, nobody could get anything done. All that's left is shattered dreams and commit merge conflicts."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="HUD/gameOver" unique_id=1961416238]
+custom_maximum_size = Vector2(1600, 724)
+offset_left = 192.0
+offset_top = 544.0
+offset_right = 1792.0
+offset_bottom = 821.0
+theme_override_font_sizes/font_size = 48
+text = "Your best overall game development score:
+"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -129,6 +184,36 @@ scale = Vector2(4, 4)
 texture = ExtResource("7_v7ny1")
 
 [node name="theDial" type="Sprite2D" parent="HUD/productivityDial" unique_id=1433699829]
-position = Vector2(1690.0001, 164)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("6_dc4uw")
+position = Vector2(1690, 167)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("8_fcetu")
+
+[node name="Label" type="Label" parent="HUD/productivityDial" unique_id=1256615352]
+offset_left = 1571.0
+offset_top = 302.0
+offset_right = 1827.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 36
+text = "PRODUCTIVITY"
+
+[node name="untilGameCreation" type="ProgressBar" parent="HUD" unique_id=1925469971]
+offset_left = 740.0
+offset_top = 1025.0
+offset_right = 1252.0
+offset_bottom = 1057.0
+value = 50.0
+metadata/_edit_use_anchors_ = true
+
+[node name="gameCreationTimerLabel" type="Label" parent="HUD" unique_id=1118931960]
+offset_left = 904.0
+offset_top = 988.0
+offset_right = 1093.0
+offset_bottom = 1011.0
+text = "UNTIL GAME PRODUCED"
+metadata/_edit_use_anchors_ = true
+
+[node name="releaseRhythm" type="Timer" parent="." unique_id=40193387]
+wait_time = 60.0
+autostart = true
+
+[connection signal="timeout" from="releaseRhythm" to="." method="_on_release_rhythm_timeout"]
