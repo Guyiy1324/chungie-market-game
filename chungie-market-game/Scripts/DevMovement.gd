@@ -70,7 +70,7 @@ extends CharacterBody2D
 
 #region | Experimental code for idle movement (Code written by idi0cy) [no ai used :p]
 
-var targetPosition
+var targetPosition = Vector2(0,0)
 var moving = false
 var dragging = false
 var initiated = false
@@ -84,16 +84,18 @@ func initiate(location):
 	startIdling()
 
 func _process(_delta):
-	if moving && !dragging && initiated:
-		global_position = global_position.lerp(targetPosition, 0.01)
 	if inRange() && !dragging && initiated:
 		startIdling()
+	
+	if moving && !dragging && initiated:
+		global_position = global_position.lerp(targetPosition, 0.01)
+	
 	
 	if dragging:
 		global_position = get_global_mouse_position()
 	
 	velocity = Vector2(0,0)
-	move_and_slide()
+	#move_and_slide()
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:
