@@ -8,7 +8,8 @@ extends Node2D
 
 @onready var devZone = get_node('devZone')
 @onready var diseaseProgress = get_node('HUD/diseaseProgress')
-@onready var popupZone = get_node('popupZone')
+@onready var popupZone = get_node('HUD/popupZone')
+@onready var theDial = get_node('HUD/productivityDial/theDial')
 
 @onready var developer = preload('res://Scenes/developer.tscn')
 @onready var queuePopup = preload('res://Scenes/entry_popup.tscn')
@@ -78,6 +79,7 @@ func devSpawnRhythm(first):
 			popupZone.add_child(newPopup)
 			newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 			newPopup.decided.connect(decisionMade)
+			print(newPopup.terminated)
 	
 	await get_tree().create_timer(1).timeout
 	devSpawnRhythm(false)
@@ -306,13 +308,17 @@ func _process(_delta: float) -> void:
 	
 	if devCount > 300:
 		compoundFracture()
+	
+	turnProductivityDial()
 
 func handleDisgust():
-	diseaseProgress.value = diseaseLevel
+	#diseaseProgress.value = diseaseLevel
+	pass
 
 # call on video game
 func increaseMorale(amount):
-	pass
-	
 	moraleLevel += amount
-	
+
+func turnProductivityDial():
+	var target_rotation = (productivityLevel * 0.01) * 180
+	theDial.rotation_degrees = theDial.rotation_degrees + (target_rotation - theDial.rotation_degrees) * 0.1

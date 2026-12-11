@@ -5,6 +5,8 @@
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_gidub"]
 [ext_resource type="Texture2D" uid="uid://didmp2gquxnqc" path="res://Assets/Chungie_Market_Disease_Marker.png" id="3_cn1us"]
 [ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scripts/DiseaseMarkerFollow.gd" id="5_v7ny1"]
+[ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="6_dc4uw"]
+[ext_resource type="Texture2D" uid="uid://ce6gbeq5crc3e" path="res://Assets/PlaceholderProductivityDial.png" id="7_v7ny1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
 bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)
@@ -16,6 +18,8 @@ script = ExtResource("1_xbfwj")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=68518519]
 layer = 5
+
+[node name="popupZone" type="Node" parent="HUD" unique_id=1686117542]
 
 [node name="DiseaseMeter" type="TextureRect" parent="HUD" unique_id=1061574881]
 anchors_preset = 6
@@ -31,6 +35,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(4, 4)
 texture = ExtResource("2_eqmtf")
+metadata/_edit_use_anchors_ = true
 
 [node name="DiseaseMarker" type="TextureRect" parent="HUD" unique_id=557647168]
 anchors_preset = 6
@@ -48,6 +53,7 @@ offset_transform_position = Vector2(-150, 0)
 offset_transform_scale = Vector2(5, 5)
 texture = ExtResource("3_cn1us")
 flip_h = true
+metadata/_edit_use_anchors_ = true
 
 [node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
 offset_left = 1602.0
@@ -58,6 +64,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_xbfwj")
 value = 50.0
 fill_mode = 2
 script = ExtResource("5_v7ny1")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="HUD" unique_id=1710866982]
 offset_left = 1682.0
@@ -69,6 +76,7 @@ theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 128
 text = "DISEASE"
+metadata/_edit_use_anchors_ = true
 
 [node name="moraleLevel" type="ProgressBar" parent="HUD" unique_id=704854731]
 offset_left = 722.0
@@ -84,6 +92,7 @@ offset_top = 65.0
 offset_right = 1010.0
 offset_bottom = 88.0
 text = "MORALE"
+metadata/_edit_use_anchors_ = true
 
 [node name="gameOver" type="Node2D" parent="HUD" unique_id=64557693]
 visible = false
@@ -112,4 +121,14 @@ text = "As your Jame Gam team reached 300 \"active\" developers, the golden age 
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="popupZone" type="Node" parent="." unique_id=1686117542]
+[node name="productivityDial" type="Node2D" parent="HUD" unique_id=108259575]
+
+[node name="dialBacking" type="Sprite2D" parent="HUD/productivityDial" unique_id=1254592092]
+position = Vector2(1685, 161)
+scale = Vector2(4, 4)
+texture = ExtResource("7_v7ny1")
+
+[node name="theDial" type="Sprite2D" parent="HUD/productivityDial" unique_id=1433699829]
+position = Vector2(1690.0001, 164)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_dc4uw")

@@ -34,7 +34,7 @@ static func build_frames(start_level: int, end_level: int) -> Array[Dictionary]:
 	return frames
 func animate_to_level(new_target_level: int) -> void:
 	target_level = new_target_level
-	animation_id += 1 
+	animation_id += 1
 	var this_animation_id = animation_id
 	for frame in build_frames(current_level, target_level):
 		if this_animation_id != animation_id:
