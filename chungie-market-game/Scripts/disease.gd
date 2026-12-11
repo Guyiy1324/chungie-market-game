@@ -5,12 +5,17 @@ const SECONDS_PER_FRAME = 0.08
 var unlit_images: Array[Texture2D] = []
 var lit_images: Array[Texture2D] = []
 var current_level = 1
+var target_level = 1
 var animation_id = 0
 func _ready() -> void:
 	for level in range(1, TOTAL_LEVELS + 1):
 		unlit_images.append(load(IMAGE_PATH % [level, ""]))
 		lit_images.append(load(IMAGE_PATH % [level, "_lit"]))
 	show_frame(current_level, true)
+func _process(_delta: float) -> void:
+	var newest_level = productivity_to_level(productivity)
+	if newest_level != target_level:
+		animate_to_level(newest_level)
 static func productivity_to_level(productivity: int) -> int:
 	return clampi(floori(productivity * TOTAL_LEVELS / 101.0) + 1, 1, TOTAL_LEVELS)
 func set_productivity(productivity: int) -> void:
@@ -27,9 +32,8 @@ static func build_frames(start_level: int, end_level: int) -> Array[Dictionary]:
 		level_on_way += direction
 	frames.append({"level": end_level, "is_lit": true})
 	return frames
-func animate_to_level(target_level: int) -> void:
-	if target_level == current_level:
-		return
+func animate_to_level(new_target_level: int) -> void:
+	target_level = new_target_level
 	animation_id += 1 
 	var this_animation_id = animation_id
 	for frame in build_frames(current_level, target_level):
