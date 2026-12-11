@@ -107,14 +107,14 @@ func _process(_delta):
 	stayInBounds()
 
 func stayInBounds():
-	if global_position.x < 32:
-		global_position.x = 32
-	if global_position.x > 1880:
-		global_position.x = 1880
-	if global_position.y < 32:
-		global_position.y = 32
-	if global_position.y > 1030:
-		global_position.y  = 1030
+	if global_position.x < 100:
+		global_position.x = 100
+	if global_position.x > 1800:
+		global_position.x = 1800
+	if global_position.y < 350:
+		global_position.y = 350
+	if global_position.y > 650:
+		global_position.y  = 650
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:
@@ -130,7 +130,7 @@ func startIdling():
 	if initiated:
 		moving = false
 		targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
-		
+		#targetPosition =Vector2(50, 650)
 		await get_tree().create_timer(5 * randf()).timeout
 		moving = true
 
