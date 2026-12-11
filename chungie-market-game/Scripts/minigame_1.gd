@@ -64,7 +64,7 @@ var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 var speed_up = 0
 var current_height = 1
 var pit = 0
-var y_val = 1030
+var y_val:float = 1030
 var hilly = 0
 var hill_timer = 0
 var double_pit = true
@@ -75,10 +75,14 @@ func _ready() -> void:
 	randomize()
 
 	block_template.visible = false
+	if code_tier < 4:
+		y_val = 966
 
 	for i in range(45):
-		_spawn_block(spawn_x - (i * block_width), 1030, 1)
-
+		_spawn_block(spawn_x - (i * block_width), y_val, 1)
+	await get_tree().create_timer(1.0).timeout
+	
+		
 
 func _process(delta: float) -> void:
 
