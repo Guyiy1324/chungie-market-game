@@ -37,7 +37,7 @@ var maxMusic: int = randi_range(1, 7)
 var musicRolls: Array[int] = []
 var diseaseLevel = 0
 var display_time: float = 5.0
-const maximus: float = 100.0
+const maximus: float = 10.0
 var productivityLevel = 50
 var productivityMultiplier = 1
 
@@ -193,10 +193,10 @@ func eventRhythm():
 func releaseRhythm():
 	await get_tree().create_timer(randi_range(200, 260)).timeout
 	
-	var generatedArtLevel = (productivityLevel * 0.01) * ((10/6.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/6.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/6.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/6.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedArtLevel = (productivityLevel * 0.01) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01)
+	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01)
 	
 	if generatedArtLevel > 10:
 		generatedArtLevel = 10
