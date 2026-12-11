@@ -1,8 +1,7 @@
 extends Node2D
 
 @onready var player = $"."
-@onready var ClickThing = $Click
-@onready var NoClickThing = $NoClick
+@onready var AnimatedSprite = $AnimatedSprite2D
 
 const FOLLOW_SPEED = 8
 
@@ -14,11 +13,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _input(event) -> void:
 	if event.is_action_pressed("ui_click"):
-		NoClickThing.hide()
-		ClickThing.show()
+		AnimatedSprite.play("Clicking")
 	else:
-		NoClickThing.show()
-		ClickThing.hide()
+		AnimatedSprite.play("Idle")
 
 func _physics_process(delta):
 	var MouseWhere = get_global_mouse_position()
