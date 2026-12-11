@@ -4,7 +4,10 @@ var game_running: bool = false
 var game_over: bool = false
 var scroll: float = 0.0
 var score: int = 0
-const SCROLL_SPEED: float = 4.0
+const BASE_SCROLL_SPEED: float = 240.0
+const SPEEDUP_DURATION: float = 60.0
+const MAX_SPEED_MULTIPLIER: float = 3.0
+var gameplay_time: float = 0.0
 const PIPE_DELAY: float = 100.0
 const GODOT_ICON_HEIGHT: float = 128.0
 const PIPE_MARGIN: float = GODOT_ICON_HEIGHT * 3.0 + 50.0
@@ -15,14 +18,83 @@ var background_texture: Texture2D
 var ground_texture: Texture2D
 var pipe_texture: Texture2D
 var bird_texture: Texture2D
-@export_enum("1", "2", "3") var tile_tier: String = "2" #torres u can switch the tier with this
+var bug_level: int = 7
+var bug_timer: float = 0.0
+var ground_bug_offset: float = 0.0
+var bird_bug_rotation: float = 0.0
+@export_enum("1", "2", "3")
+var design_tier: String = "3" #torres u can switch the design tier with this
+@export_enum("1", "2", "3", "4", "5", "6", "7")
+var bug_tier: String = "7" #torres u can switch the bug tier with this
 @export var pipe_scene: PackedScene
 @onready var character = $minigame_2_character
 @onready var backgroun = $Background
 
+func setup_tier_bugs() -> void:
+	bug_level = clampi(int(bug_tier), 1, 7)
+	bug_timer = 0.0
+
+func process_tier_bugs(delta: float) -> void:
+	if not game_running:
+		return
+	bug_timer += delta
+	match bug_level:
+		1:
+			# movement speed goes zoom sometimes
+			if fmod(bug_timer, 4.0) < 1.0:
+				for pipe in pipes:
+					if is_instance_valid(pipe):
+						pipe.position.x -= 3.0
+			# button presses don't matter sometimes (they are further in le code)
+		2:
+			# pipes go wierd soemtimes
+			if randf() < 0.01:
+				for pipe in pipes:
+					if is_instance_valid(pipe):
+						pipe.position.x -= 35.0
+			# birdie go flap less sometimes
+			if randf() < 0.02:
+				character.velocity.y *= 0.55
+		3:
+			# shaky scrolling
+			if randf() < 0.035:
+				scroll -= BASE_SCROLL_SPEED * 2.0 * delta
+			# too fast pipes
+			if randf() < 0.02:
+				for pipe in pipes:
+					if is_instance_valid(pipe):
+						pipe.position.x -= 1.5
+		4:
+			# bird has parkinsons disease
+			if randf() < 0.025:
+				character.position.y += randf_range(-3.0, 3.0)
+			# the scores are a lie
+			if randf() < 0.01:
+				$ScoreLabel.text = "SCORE: " + str(max(score - 1, 0))
+		5:
+			# pipes are a little smol but only a little
+			if randf() < 0.02:
+				for pipe in pipes:
+					if is_instance_valid(pipe):
+						pipe.position.y += randf_range(-5.0, 5.0)
+			# ground be slight wierd sometime
+			if randf() < 0.02:
+				ground_bug_offset -= 2.0
+		6:
+			# little move and visual
+			if randf() < 0.015:
+				ground_bug_offset += randf_range(-1.0, 1.0)
+			# a little rotate
+			if randf() < 0.01:
+				bird_bug_rotation = randf_range(-0.05, 0.05)
+		7:
+			# score refreshes (not much)
+			if randf() < 0.01:
+				$ScoreLabel.text = "SCORE: " + str(score)
 
 func _ready() -> void:
 	randomize()
+	setup_tier_bugs()
 	load_tier_textures()
 	backgroun.texture = background_texture
 	var ground_sprite = $minigame_2_ground.get_node("Sprite2D") as Sprite2D
@@ -35,19 +107,19 @@ func _ready() -> void:
 	new_game()
 
 func load_tier_textures() -> void:
-	background_texture = load("res://Assets/minigame_2/background_" + tile_tier + ".jpg")
-	ground_texture = load("res://Assets/minigame_2/ground_" + tile_tier + ".png")
-	pipe_texture = load("res://Assets/minigame_2/pipe_" + tile_tier + ".svg")
-	bird_texture = load("res://Assets/minigame_2/bird_" + tile_tier + ".png")
-	#error helpers
+	background_texture = load("res://Assets/minigame_2/background_" + design_tier + ".jpg")
+	ground_texture = load("res://Assets/minigame_2/ground_" + design_tier + ".png")
+	pipe_texture = load("res://Assets/minigame_2/pipe_" + design_tier + ".svg")
+	bird_texture = load("res://Assets/minigame_2/bird_" + design_tier + ".png")
+	#error testers because there WILL be bugs in the future
 	if background_texture == null:
-		push_error("Could not load background texture for tier " + tile_tier)
+		push_error("Could not load background texture for design tier " + design_tier)
 	if ground_texture == null:
-		push_error("Could not load ground texture for tier " + tile_tier)
+		push_error("Could not load ground texture for design tier " + design_tier)
 	if pipe_texture == null:
-		push_error("Could not load pipe texture for tier " + tile_tier)
+		push_error("Could not load pipe texture for design tier " + design_tier)
 	if bird_texture == null:
-		push_error("Could not load bird texture for tier " + tile_tier)
+		push_error("Could not load bird texture for design tier " + design_tier)
 
 func new_game() -> void:
 	$Timer.stop()
@@ -55,6 +127,8 @@ func new_game() -> void:
 	game_over = false
 	scroll = 0.0
 	score = 0
+	gameplay_time = 0.0
+	bug_timer = 0.0
 	$ScoreLabel.text = "SCORE: 0"
 	$minigame_2_gameover.hide()
 	character.reset()
@@ -63,6 +137,11 @@ func new_game() -> void:
 			pipe.queue_free()
 	pipes.clear()
 	generate_pipes()
+	
+func get_current_speed() -> float:
+	var progress: float = clampf(gameplay_time / SPEEDUP_DURATION, 0.0, 1.0)
+	var speed_multiplier: float = lerpf(1.0, MAX_SPEED_MULTIPLIER, progress)
+	return BASE_SCROLL_SPEED * speed_multiplier
 
 func _input(event: InputEvent) -> void:
 	if game_over:
@@ -79,7 +158,12 @@ func handle_flap() -> void:
 	if not game_running:
 		start_game()
 	elif character.flying:
-		character.flap()
+		if bug_level == 1 and randf() < 0.18:
+			return
+		if bug_level == 2 and randf() < 0.12:
+			character.velocity.y *= 0.65
+		else:
+			character.flap()
 		check_top()
 
 func start_game() -> void:
@@ -99,20 +183,34 @@ func end_game() -> void:
 	game_running = false
 	character.flying = false
 	character.falling = true
+	
+func update_pipe_timer(current_speed: float) -> void:
+	var base_wait_time: float = 2.0
+	var speed_ratio: float = current_speed / BASE_SCROLL_SPEED
+	$Timer.wait_time = base_wait_time / speed_ratio
 
 func _process(delta: float) -> void:
 	if not game_running:
 		return
-	scroll += SCROLL_SPEED
+	gameplay_time += delta
+	process_tier_bugs(delta)
+	var current_speed: float = get_current_speed()
+	scroll += current_speed * delta
 	if scroll >= screen_size.x:
 		scroll = 0.0
 	$minigame_2_ground.position.x = -scroll
+	update_pipe_timer(current_speed)
 	for i in range(pipes.size() - 1, -1, -1):
 		var pipe = pipes[i]
 		if not is_instance_valid(pipe):
 			pipes.remove_at(i)
 			continue
-		pipe.position.x -= SCROLL_SPEED
+		var pipe_speed: float = current_speed
+		if bug_level == 1:
+			pipe_speed += 90.0
+		elif bug_level == 2:
+			pipe_speed += 45.0
+		pipe.position.x -= pipe_speed * delta
 		if pipe.position.x < -PIPE_DELAY:
 			pipe.queue_free()
 			pipes.remove_at(i)
