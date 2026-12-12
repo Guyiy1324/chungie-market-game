@@ -73,7 +73,7 @@ func devSpawnRhythm(first):
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
-		newPopup.decided.connect(decisionMade)
+		newPopup
 	
 	if first:
 		for i in 5:
@@ -256,12 +256,17 @@ func turnProductivityDial():
 	var target_rotation = (productivityLevel * 0.01) * 180
 	theDial.rotation_degrees = theDial.rotation_degrees + (target_rotation - theDial.rotation_degrees) * 0.1
 
+const allMinigames = [
+	"flappy bird",
+	"dino game"
+]
 
 func _on_release_rhythm_timeout() -> void:
-	var generatedArtLevel = (productivityLevel * 0.01) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01)
-	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01)
+	
+	var generatedArtLevel = int((productivityLevel * 0.01) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01) * (6/10.0))
+	var generatedCodeLevel = int((productivityLevel * 0.01) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
+	var generatedDesignLevel = int((productivityLevel * 0.01) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01) * (3/10.0))
+	var generatedMusicLevel = int((productivityLevel * 0.01) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
 	
 	#region | this stuff
 	
@@ -340,14 +345,52 @@ func _on_release_rhythm_timeout() -> void:
 	
 	#endregion
 	
+	if generatedArtLevel == 0:
+		generatedArtLevel = 1
+	if generatedCodeLevel == 0:
+		generatedCodeLevel = 1
+	if generatedDesignLevel == 0:
+		generatedDesignLevel = 1
+	if generatedMusicLevel == 0:
+		generatedMusicLevel = 1
+	
 	var average = (generatedArtLevel + generatedCodeLevel + generatedDesignLevel + generatedMusicLevel) / 4.0
+	var gameType = allMinigames[randi_range(0,1)]
 	
+	highScore = [
+		generatedArtLevel,
+		generatedCodeLevel,
+		generatedDesignLevel,
+		generatedMusicLevel,
+		average,
+		gameType
+	]
 	
-	if average > highScore[4]:
-		highScore = [
-			generatedArtLevel,
-			generatedCodeLevel,
-			generatedDesignLevel,
-			generatedMusicLevel,
-			average
-		]
+	yourGames.append(highScore)
+	print(yourGames)
+
+var yourGames = []
+
+var game_entry = preload('res://Scenes/game_entry.tscn')
+
+@onready var gameMenu = get_node('HUD/gamesMenu')
+
+func _on_my_games_access_pressed() -> void:
+	if gameMenu.visible == true:
+		gameMenu.hide()
+	else:
+		gameMenu.show()
+	
+	for game in $HUD/gamesMenu/ScrollContainer/listContainer.get_children():
+		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
+		game.queue_free()
+	
+	for game in yourGames:
+		var newGameEntry = game_entry.instantiate()
+		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
+		newGameEntry.initiate(game)
+		newGameEntry.gotPressed.connect(loadMinigame)
+
+func loadMinigame(gameStats):
+	print(gameStats)
+	pass

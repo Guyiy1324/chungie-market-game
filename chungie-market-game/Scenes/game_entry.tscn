@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dxmyb8fljp3g0"]
+
+[ext_resource type="Script" uid="uid://cotx801uqohsv" path="res://Scripts/game_entry.gd" id="1_q8bqp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahkpu"]
+bg_color = Color(0.56030494, 0.84313726, 0.47107905, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlqwn"]
+bg_color = Color(0.12663053, 0.55625, 0.080062464, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3vgu"]
+bg_color = Color(0.56078434, 0.84313726, 0.47058824, 1)
+
+[node name="GameEntry" type="Control" unique_id=815239824]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_q8bqp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1087164252]
+layout_mode = 0
+offset_right = 424.0
+offset_bottom = 64.0
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="artLevel" type="Label" parent="." unique_id=1551491248]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 27.0
+text = "Art: X"
+
+[node name="codeLevel" type="Label" parent="." unique_id=204580480]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 5.0
+offset_right = 181.0
+offset_bottom = 28.0
+text = "Code: X"
+
+[node name="designLevel" type="Label" parent="." unique_id=421700290]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 5.0
+offset_right = 417.0
+offset_bottom = 28.0
+text = "Design: X"
+
+[node name="musicLevel" type="Label" parent="." unique_id=456439519]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 5.0
+offset_right = 291.0
+offset_bottom = 28.0
+text = "SFX: X"
+
+[node name="Button" type="Button" parent="." unique_id=1012256575]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 29.0
+offset_right = 264.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahkpu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xlqwn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d3vgu")
+text = "PLAY GAME"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
