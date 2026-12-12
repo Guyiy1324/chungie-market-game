@@ -107,7 +107,7 @@ func _ready() -> void:
 	new_game()
 
 func load_tier_textures() -> void:
-	background_texture = load("res://Assets/minigame_2/background_" + design_tier + ".jpg")
+	background_texture = load("res://Assets/Tiers_Assets/background_" + design_tier + ".jpeg")
 	ground_texture = load("res://Assets/minigame_2/ground_" + design_tier + ".png")
 	pipe_texture = load("res://Assets/minigame_2/pipe_" + design_tier + ".svg")
 	bird_texture = load("res://Assets/minigame_2/bird_" + design_tier + ".png")
