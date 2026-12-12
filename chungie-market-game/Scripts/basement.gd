@@ -57,7 +57,11 @@ var highScore = []
 #endregion
 
 func _ready() -> void:
-	devSpawnRhythm(true)
+	if ThisSucks.savedBasementStats != []:
+		loadWithSave()
+		devSpawnRhythm(false)
+	else:
+		devSpawnRhythm(true)
 	diseaseRhythm()
 	moraleRhythm(true)
 	eventRhythm()
@@ -73,7 +77,7 @@ func devSpawnRhythm(first):
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
-		newPopup
+		newPopup.decided.connect(decisionMade)
 	
 	if first:
 		for i in 5:
@@ -403,10 +407,47 @@ func loadMinigame(gameStats):
 		artDevCount,
 		codeDevCount,
 		sfxDevCount,
-		gameDevCount
+		gameDevCount,
+		queuedDevs,
+		yourGames
 	]
 	
 	if gameStats[-1] == "dino game":
 		ThisSucks.doMinigame(gameStats, basementStats)
 	elif gameStats[-1] == "flappy bird":
 		ThisSucks.doMinigame(gameStats, basementStats)
+
+func loadWithSave():
+	productivityLevel = ThisSucks.savedBasementStats[0]
+	productivityMultiplier = ThisSucks.savedBasementStats[1]
+	diseaseLevel = ThisSucks.savedBasementStats[2]
+	moraleLevel = ThisSucks.savedBasementStats[3]
+	yourGames = ThisSucks.savedBasementStats[-1]
+	
+	for i in ThisSucks.savedBasementStats[4]:
+		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
+		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'art')
+	for i in ThisSucks.savedBasementStats[5]:
+		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
+		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'code')
+	for i in ThisSucks.savedBasementStats[6]:
+		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
+		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'sfx')
+	for i in ThisSucks.savedBasementStats[7]:
+		var newDev = developer.instantiate()
+		
+		devZone.add_child(newDev)
+		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'game')
+	
+	for i in queuedDevs:
+		queuedDevs += 1
+		var newPopup = queuePopup.instantiate()
+		popupZone.add_child(newPopup)
+		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
+		newPopup.decided.connect(decisionMade)
