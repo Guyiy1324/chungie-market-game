@@ -19,7 +19,7 @@ var background_texture: Texture2D
 var ground_texture: Texture2D
 var pipe_texture: Texture2D
 var bird_texture: Texture2D
-var bug_level: int = 1
+var bug_level: int = 7
 var bug_timer: float = 0.0
 var ground_bug_offset: float = 0.0
 var bird_bug_rotation: float = 0.0
