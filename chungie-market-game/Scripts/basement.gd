@@ -235,7 +235,7 @@ func _process(_delta: float) -> void:
 	
 	handleDisgust()
 	
-	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
+	productivityLevel = (log(devCount + 1) * 16) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
 	
 	if moraleLevel > 100:
 		moraleLevel = 100

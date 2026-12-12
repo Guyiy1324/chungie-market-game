@@ -6,8 +6,8 @@
 [ext_resource type="FontFile" uid="uid://oi122a3f2c7i" path="res://Assets/pixels/Pixels.ttf" id="2_gidub"]
 [ext_resource type="Texture2D" uid="uid://didmp2gquxnqc" path="res://Assets/Chungie_Market_Disease_Marker.png" id="3_cn1us"]
 [ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scripts/DiseaseMarkerFollow.gd" id="5_v7ny1"]
-[ext_resource type="Texture2D" uid="uid://ce6gbeq5crc3e" path="res://Assets/PlaceholderProductivityDial.png" id="7_v7ny1"]
-[ext_resource type="Texture2D" uid="uid://bh4jdtyxtf5qd" path="res://Assets/Placeholder hand thign.png" id="8_fcetu"]
+[ext_resource type="Texture2D" uid="uid://bjd15ytyo1ty2" path="res://Assets/Dial_numbers.png" id="7_fcetu"]
+[ext_resource type="Texture2D" uid="uid://deik8u6rlrrrq" path="res://Assets/Dial.png" id="8_fcetu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
 bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)
@@ -190,13 +190,13 @@ autowrap_mode = 3
 [node name="productivityDial" type="Node2D" parent="HUD" unique_id=108259575]
 
 [node name="dialBacking" type="Sprite2D" parent="HUD/productivityDial" unique_id=1254592092]
-position = Vector2(1685, 161)
-scale = Vector2(4, 4)
-texture = ExtResource("7_v7ny1")
+position = Vector2(1691.0001, 171.00003)
+scale = Vector2(2.1666667, 2.1666667)
+texture = ExtResource("7_fcetu")
 
 [node name="theDial" type="Sprite2D" parent="HUD/productivityDial" unique_id=1433699829]
-position = Vector2(1690, 167)
-scale = Vector2(0.02, 0.02)
+position = Vector2(1691, 170)
+scale = Vector2(1.1770833, 1.1770833)
 texture = ExtResource("8_fcetu")
 
 [node name="Label" type="Label" parent="HUD/productivityDial" unique_id=1256615352]
