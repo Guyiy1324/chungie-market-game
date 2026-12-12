@@ -81,6 +81,7 @@ text = "Return to Basement"
 metadata/_edit_use_anchors_ = true
 
 [node name="ScoreLabel" type="Label" parent="playerOptions" unique_id=2026298368]
+z_index = 6
 offset_left = 936.0
 offset_top = 83.0
 offset_right = 1003.0
