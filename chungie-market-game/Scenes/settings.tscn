@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c1i2hl1km7l5b"]
 
 [ext_resource type="Script" uid="uid://bgjynkm1wa5wk" path="res://Scripts/settings.gd" id="1_i44u3"]
-[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="2_aaqfp"]
+[ext_resource type="Texture2D" uid="uid://cmkxeboivlnk7" path="res://Assets/yy_pixelart_mainmenu.png" id="2_aaqfp"]
 [ext_resource type="AudioStream" uid="uid://j141k1m6khty" path="res://Assets/Audio/Goodyyes.mp3" id="2_lhmql"]
-[ext_resource type="Texture2D" uid="uid://vfkyyqddho02" path="res://Assets/minigame_1/toptile_1.png" id="3_j2dne"]
+[ext_resource type="Texture2D" path="res://Assets/minigame_1/toptile_1.png" id="3_j2dne"]
 
 [node name="settings" type="Control" unique_id=1330092381]
 layout_mode = 3
@@ -24,6 +24,7 @@ grow_vertical = 2
 texture = ExtResource("2_aaqfp")
 
 [node name="Front" type="TextureRect" parent="." unique_id=2142288813]
+modulate = Color(1, 1, 1, 0.78431374)
 layout_mode = 0
 offset_left = 610.0
 offset_top = 201.0

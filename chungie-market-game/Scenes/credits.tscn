@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o2er44n3yee1"]
 
-[ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="1_ccovl"]
+[ext_resource type="Texture2D" uid="uid://cmkxeboivlnk7" path="res://Assets/yy_pixelart_mainmenu.png" id="1_ccovl"]
 [ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scripts/credits.gd" id="1_gryuy"]
 [ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="1_r18jl"]
 
@@ -89,6 +89,7 @@ offset_right = 1492.0
 offset_bottom = 991.0
 
 [node name="CreditText" type="Label" parent="ScrollContainer" unique_id=1495064111]
+modulate = Color(1, 1, 1, 0.78431374)
 custom_minimum_size = Vector2(555, 0)
 layout_mode = 2
 size_flags_horizontal = 19
