@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o2er44n3yee1"]
 
-[ext_resource type="Texture2D" uid="uid://cmkxeboivlnk7" path="res://Assets/yy_pixelart_mainmenu.png" id="1_ccovl"]
+[ext_resource type="Texture2D" uid="uid://cig8bwmrgwmsn" path="res://Assets/yy_pixelart_mainmenu.png" id="1_ccovl"]
 [ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scripts/credits.gd" id="1_gryuy"]
 [ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="1_r18jl"]
 
@@ -70,11 +70,16 @@ theme_override_font_sizes/font_size = 128
 text = "Credits"
 
 [node name="CreditBackground" type="TextureRect" parent="." unique_id=1032075584]
-layout_mode = 0
-offset_left = 429.0
-offset_top = 336.0
-offset_right = 1492.0
-offset_bottom = 991.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.5
+offset_top = -207.5
+offset_right = 402.5
+offset_bottom = 447.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -82,11 +87,18 @@ size_flags_vertical = 3
 texture = ExtResource("1_r18jl")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1324517023]
-layout_mode = 0
-offset_left = 429.0
-offset_top = 336.0
-offset_right = 1492.0
-offset_bottom = 991.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -401.5
+offset_top = -207.5
+offset_right = 401.5
+offset_bottom = 447.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CreditText" type="Label" parent="ScrollContainer" unique_id=1495064111]
 modulate = Color(1, 1, 1, 0.78431374)
@@ -97,20 +109,17 @@ size_flags_vertical = 19
 offset_transform_enabled = true
 offset_transform_position = Vector2(25, 20)
 theme_override_font_sizes/font_size = 36
-text = "Team lead: Torres
-Assistant Team Lead: Johnny, Jerry
-Creative Directorate and Storyboarding: Torres, Johnny, 
-Jerry
-Programming Director: Torres
-Programming:  Alex, Hez, Johnny, Josh, Kayden, Leo,
-Wentao, Torres
-Art Design Director: Johnny
-Art Design: Daniel, Darryn, Emma, Huy, Jason, Jinyao,
-Shuang, YY
-Sound Design Director: Jerry
-Sound design: Arjun, Hanson, Henry, Jerry, Lex, Siu
+text = "Team lead: Torres Wang
+Assistant Team Lead: Johnny Chan, Jerry N
+Creative Directorate and Storyboarding: Johnny Chan, Jerry N, Torres Wang
+Art design Director: Johnny Chan
+Art design: Jason Chow, Rex Chow, Olivia K,  Darryn L, Daniel Pan, Huy Pham, Emma Yu, Anythingpig, shuangerissues, xiaomili_rice, yinjade, YY
+Sound design Director: Jerry N.
+Sound design: Henry Duan, Siu Kim, Hanson Lu, Jerry N, GmZ_YT0, gnutxel, jarnu47, Oelthelion
+Programming Director: Torres Wang
+Programming: Torres Wang, Wentao Zhu, Smileydude23, Johnny Chan, idi0cy, Alex Wang, Joshua Cheung
 
- "
+"
 horizontal_alignment = 1
 vertical_alignment = 3
 autowrap_mode = 3
