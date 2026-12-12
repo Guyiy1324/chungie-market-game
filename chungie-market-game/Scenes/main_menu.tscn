@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bthyifg3fgbbm" path="res://Assets/yy_pixelart_mainmenu.png" id="3_opfnp"]
 [ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="4_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="5_n45e2"]
+[ext_resource type="AudioStream" uid="uid://bsyhdj6w34blu" path="res://Assets/Audio/anime ahh beat loop calm.mp3" id="7_cp0ys"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
 layout_mode = 3
@@ -158,6 +159,11 @@ offset_top = 174.0
 offset_right = 1519.0
 offset_bottom = 638.0
 texture = ExtResource("5_n45e2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=241803933]
+stream = ExtResource("7_cp0ys")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main Menu/HBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
