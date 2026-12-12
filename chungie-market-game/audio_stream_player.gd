@@ -6,20 +6,40 @@ func _ready() -> void:
 	await get_tree().process_frame
 	play_music(load("res://Assets/Audio/Main_Menu.mp3"))
 
-func _process(_delta: float) -> void:
-	var scene := get_tree().current_scene
+func _process(delta: float) -> void:
+	var scene = get_tree().current_scene
+
 	if scene == null:
 		return
-	var scene_path: String = scene.scene_file_path
+
+	var scene_path = scene.scene_file_path
+
 	if scene_path == current_scene:
 		return
-	current_scene = scene_path
-	if current_scene == "res://Scenes/basement.tscn":
-		await fade_out(1.0)
-		play_music(load("res://Assets/Audio/Main_Theme.ogg"))
-		fade_in(1.0)
 
-func play_music(track: AudioStream) -> void:
+	current_scene = scene_path
+	update_music(scene_path)
+
+
+func update_music(scene_path: String) -> void:
+
+	await fade_out(1.0)
+
+	if scene_path == "res://Scenes/basement.tscn":
+		play_music(load("res://Assets/Audio/Main_Theme.ogg"))
+
+	elif scene_path in [
+		"res://Scenes/credits.tscn",
+		"res://Scenes/loading_scene.tscn",
+		"res://Scenes/main_menu.tscn",
+		"res://Scenes/settings.tscn"
+	]:
+		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
+
+
+	
+	
+func play_music(track: AudioStream):
 	if stream == track and playing:
 		return
 	stream = track
