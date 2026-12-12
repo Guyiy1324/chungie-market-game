@@ -56,10 +56,10 @@ var active_blocks: Array[StaticBody2D] = []
 
 var distance_since_last_spawn: float = 0.0
 const design_tier = 3
-const tile_tier = "3"
+const tile_tier = "2"
 const code_tier = 1
-var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
-var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
+var tile = preload("res://Assets/Tiers Assets/dirt_" + tile_tier + ".png")
+var toptile = preload("res://Assets/Tiers Assets/grass_" + tile_tier + ".png")
 
 var speed_up = 0
 var current_height = 1
