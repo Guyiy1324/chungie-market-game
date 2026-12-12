@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bgjynkm1wa5wk" path="res://Scripts/settings.gd" id="1_i44u3"]
 [ext_resource type="Texture2D" uid="uid://dgsms236l0na6" path="res://Assets/Chungie Market Incorporated.png" id="2_aaqfp"]
-[ext_resource type="AudioStream" uid="uid://j141k1m6khty" path="res://Assets/Audio/Main_Menu.mp3" id="2_lhmql"]
-[ext_resource type="Texture2D" path="res://Assets/minigame_1/toptile_1.png" id="3_j2dne"]
 
 [node name="settings" type="Control" unique_id=1330092381]
 layout_mode = 3
@@ -30,12 +28,6 @@ offset_left = 610.0
 offset_top = 201.0
 offset_right = 1339.0
 offset_bottom = 878.0
-texture = ExtResource("3_j2dne")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028810468]
-stream = ExtResource("2_lhmql")
-autoplay = true
-parameters/looping = true
 
 [node name="SettingsMenu" type="Control" parent="." unique_id=892897816]
 anchors_preset = 0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfra8fth6d7ep"
-path="res://.godot/imported/IMG_5377.png-7b7887e01680d8168528d67237358d2d.ctex"
+uid="uid://clo8ifq6oo1wk"
+path="res://.godot/imported/pipe_6.png-4c379392ef4375c6be919d0bb3fe63c0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/IMG_5377.png"
-dest_files=["res://.godot/imported/IMG_5377.png-7b7887e01680d8168528d67237358d2d.ctex"]
+source_file="res://Assets/Tiers Assets/pipe_6.png"
+dest_files=["res://.godot/imported/pipe_6.png-4c379392ef4375c6be919d0bb3fe63c0.ctex"]
 
 [params]
 

@@ -70,21 +70,35 @@ theme_override_font_sizes/font_size = 128
 text = "Credits"
 
 [node name="CreditBackground" type="TextureRect" parent="." unique_id=1032075584]
-layout_mode = 0
-offset_left = 429.0
-offset_top = 284.0
-offset_right = 1492.0
-offset_bottom = 991.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.5
+offset_top = -207.5
+offset_right = 402.5
+offset_bottom = 447.5
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("1_r18jl")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1324517023]
-layout_mode = 0
-offset_left = 426.0
-offset_top = 286.0
-offset_right = 1489.0
-offset_bottom = 941.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -401.5
+offset_top = -207.5
+offset_right = 401.5
+offset_bottom = 447.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CreditText" type="Label" parent="ScrollContainer" unique_id=1495064111]
 modulate = Color(1, 1, 1, 0.78431374)
@@ -103,7 +117,7 @@ Art design: Jason Chow, Rex Chow, Olivia K,  Darryn L, Daniel Pan, Huy Pham, Emm
 Sound design Director: Jerry N.
 Sound design: Henry Duan, Siu Kim, Hanson Lu, Jerry N, Lex LX Tung, GmZ_YT0, jarnu47, Oelthelion
 Programming Director: Torres Wang
-Programming: Torres Wang, Wentao Zhu, smileydude23, Johnny Chan, idi0cy, Alex Wang, Joshua Cheung"
+Programming: Torres Wang, Wentao Zhu, Smileydude23, Johnny Chan, idi0cy, Alex Wang, Joshua Cheung"
 horizontal_alignment = 1
 vertical_alignment = 3
 autowrap_mode = 3
