@@ -312,9 +312,8 @@ func _on_release_rhythm_timeout() -> void:
 			else:
 				rolledMusic = int(floor(savedMusicLevel))
 			musicRolls.append(rolledMusic)
-	var musicTotal: int = 0
-	for roll in musicRolls:
-		musicTotal += roll
+	var musicCount: int = musicRolls[finalMusicLevel]
+	var finalMusicSublevel: int = randi_range(1, musicCount)
 	var finalDesignLevel: int
 	if randf() < probabilityDesign:
 		finalDesignLevel = int(ceil(savedDesignLevel))
@@ -326,6 +325,7 @@ func _on_release_rhythm_timeout() -> void:
 		finalArtLevel,
 		finalCodeLevel,
 		finalMusicLevel,
+		finalMusicSublevel,
 		finalDesignLevel
 	]
 	var finalArtLevel2: int
@@ -340,9 +340,9 @@ func _on_release_rhythm_timeout() -> void:
 		finalArtLevel3 = int(floor(savedArtLevel))
 	print(storedStuff)
 	
-	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls)
+	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(finalMusicSublevel)
 	if chosen_text == "A":
-		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls)
+		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(finalMusicSublevel)
 	
 	ThisSucks.listOfGames.append(keycard)
 	#print(keycard)
@@ -366,6 +366,7 @@ func _on_release_rhythm_timeout() -> void:
 		generatedCodeLevel,
 		generatedDesignLevel,
 		generatedMusicLevel,
+		finalMusicSublevel,
 		average,
 		gameType
 	]

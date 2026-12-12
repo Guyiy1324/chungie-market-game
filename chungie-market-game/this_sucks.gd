@@ -13,7 +13,7 @@ var savedBasementStats = []
 
 ## first index is art, second is code, third is design, fourth is music, last is game type
 
-var currentGameStats = [3, 4, 2, 5, 1, "flappy bird"]
+var currentGameStats = [3, 4, 2, 5, 1, 1, "flappy bird"]
 
 var basement = load('res://Scenes/basement.tscn')
 
