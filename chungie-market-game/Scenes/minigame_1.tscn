@@ -73,12 +73,20 @@ metadata/_edit_use_anchors_ = true
 [node name="Button" type="Button" parent="playerOptions" unique_id=2141938505]
 z_index = 5
 offset_left = 859.0
-offset_top = 106.0
+offset_top = 120.0
 offset_right = 1100.0
-offset_bottom = 148.0
+offset_bottom = 162.0
 theme_override_font_sizes/font_size = 24
 text = "Return to Basement"
 metadata/_edit_use_anchors_ = true
+
+[node name="ScoreLabel" type="Label" parent="playerOptions" unique_id=2026298368]
+offset_left = 936.0
+offset_top = 83.0
+offset_right = 1003.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 21
+text = "Score: "
 
 [node name="scoreTimer" type="Timer" parent="." unique_id=1141965864]
 wait_time = 2.0
