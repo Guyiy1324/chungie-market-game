@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bokuk6mjqcojo"
-path="res://.godot/imported/gameover.jpg-e8df487f7083ec496c43de95029ae28d.ctex"
+uid="uid://0rf1r0rxi2sj"
+path="res://.godot/imported/IMG_5325.jpeg-6b6989ffb3826bb7f2711156d85cfcbb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_2/gameover.jpg"
-dest_files=["res://.godot/imported/gameover.jpg-e8df487f7083ec496c43de95029ae28d.ctex"]
+source_file="res://Assets/Tiers Assets/IMG_5325.jpeg"
+dest_files=["res://.godot/imported/IMG_5325.jpeg-6b6989ffb3826bb7f2711156d85cfcbb.ctex"]
 
 [params]
 

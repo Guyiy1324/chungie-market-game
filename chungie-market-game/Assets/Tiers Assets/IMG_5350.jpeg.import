@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hv2ix52uxhli"
-path="res://.godot/imported/background_1.jpg-827197ec8c71bd23898b410aebf9eace.ctex"
+uid="uid://fq5rsn2hihvy"
+path="res://.godot/imported/IMG_5350.jpeg-9762dd5637d386bc2a9daca82503aab7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_2/background_1.jpg"
-dest_files=["res://.godot/imported/background_1.jpg-827197ec8c71bd23898b410aebf9eace.ctex"]
+source_file="res://Assets/Tiers Assets/IMG_5350.jpeg"
+dest_files=["res://.godot/imported/IMG_5350.jpeg-9762dd5637d386bc2a9daca82503aab7.ctex"]
 
 [params]
 
