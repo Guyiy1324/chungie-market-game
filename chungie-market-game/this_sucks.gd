@@ -27,3 +27,8 @@ func doMinigame(gameStats, basementStats):
 		get_tree().change_scene_to_packed(flappyBird)
 	elif gameStats[-1] == "dino game":
 		get_tree().change_scene_to_packed(dinoGame)
+
+func backToTheBasement():
+	
+	
+	pass
