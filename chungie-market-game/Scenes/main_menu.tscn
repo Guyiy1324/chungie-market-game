@@ -3,10 +3,11 @@
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Script" uid="uid://c6y5amj1x6dab" path="res://Scripts/main_menu.gd" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://2rrbfat6wn5d" path="res://Assets/Chungie_Market_Title.png" id="3_n45e2"]
-[ext_resource type="Texture2D" uid="uid://bthyifg3fgbbm" path="res://Assets/yy_pixelart_mainmenu.png" id="3_opfnp"]
+[ext_resource type="Texture2D" uid="uid://cmkxeboivlnk7" path="res://Assets/yy_pixelart_mainmenu.png" id="3_opfnp"]
 [ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="4_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="5_n45e2"]
 [ext_resource type="AudioStream" uid="uid://bsyhdj6w34blu" path="res://Assets/Audio/anime ahh beat loop calm.mp3" id="7_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://1ryqfp677naf" path="res://Assets/Tiers Assets/grass_5.png" id="7_yhxw7"]
 
 [node name="main_menu" type="Control" unique_id=2135310102]
 layout_mode = 3
@@ -96,7 +97,6 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -159,6 +159,44 @@ offset_top = 174.0
 offset_right = 1519.0
 offset_bottom = 638.0
 texture = ExtResource("5_n45e2")
+
+[node name="error" type="Control" parent="PlayGame" unique_id=1155693355]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TextureRect" parent="PlayGame/error" unique_id=136743514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 377.0
+offset_top = 433.5
+offset_right = 1503.0
+offset_bottom = 606.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_yhxw7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="PlayGame/error" unique_id=200002973]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 407.0
+offset_top = 460.0
+offset_right = 1473.0
+offset_bottom = 548.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.81960785, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "!!! No Current Game to Continue !!!"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=241803933]
 stream = ExtResource("7_cp0ys")
