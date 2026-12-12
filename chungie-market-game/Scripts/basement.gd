@@ -372,7 +372,7 @@ func _on_release_rhythm_timeout() -> void:
 	]
 	
 	yourGames.append(highScore)
-	print(yourGames)
+	print(highScore)
 
 var yourGames = []
 
