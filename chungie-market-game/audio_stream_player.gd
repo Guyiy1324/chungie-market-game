@@ -2,6 +2,7 @@ extends AudioStreamPlayer
 var current_scene:String = ""
 
 func _ready() -> void:
+	await get_tree().process_frame
 	play_music(load("res://Assets/Audio/Main_Menu.mp3"))
 	pass
 
