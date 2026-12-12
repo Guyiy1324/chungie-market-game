@@ -37,9 +37,14 @@ func update_music(scene_path: String) -> void:
 		"res://Scenes/credits.tscn",
 		"res://Scenes/loading_scene.tscn",
 		"res://Scenes/main_menu.tscn",
-		"res://Scenes/settings.tscn"
+		"res://Scenes/settings.tscn",
+		"res://Scenes/kindatutorialthing.tscn"
 	]:
 		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
+		
+	else:
+		#add the code there
+		pass
 
 	
 	changing_music = false

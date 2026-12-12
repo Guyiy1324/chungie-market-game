@@ -1,3 +1,136 @@
-[gd_scene format=3 uid="uid://q2bftberw8yn"]
+[gd_scene format=3 uid="uid://cy5cy8voa5r11"]
+
+[ext_resource type="Script" uid="uid://cpulvkh1tvgto" path="res://control.gd" id="1_8x3ig"]
+[ext_resource type="Texture2D" uid="uid://bthyifg3fgbbm" path="res://Assets/yy_pixelart_mainmenu.png" id="2_8cgef"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cgef"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1197684982]
+
+[node name="Control" type="Control" parent="." unique_id=1315602907]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 0
+script = ExtResource("1_8x3ig")
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=824404617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8cgef")
+
+[node name="Back" type="Button" parent="Control" unique_id=502475395]
+custom_minimum_size = Vector2(300, 100)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 0
+offset_left = 181.0
+offset_top = 867.0
+offset_right = 481.0
+offset_bottom = 967.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8cgef")
+text = "Back"
+
+[node name="Label8" type="Label" parent="Control" unique_id=175724130]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 102.0
+offset_right = 375.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 75
+text = "TUTORIAL"
+
+[node name="Label" type="Label" parent="Control" unique_id=1953232715]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 193.0
+offset_right = 1453.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "
+Devs will continuously come in, looking for work. "
+
+[node name="Label2" type="Label" parent="Control" unique_id=2001582218]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 269.0
+offset_right = 812.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "The more you accept, the higher your productivity will go up.
+
+"
+
+[node name="Label3" type="Label" parent="Control" unique_id=122425954]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 316.0
+offset_right = 768.0
+offset_bottom = 433.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "Eventually disease will run rampant if too many devs stay
+inside your basement, working on a game.
+"
+
+[node name="Label4" type="Label" parent="Control" unique_id=1661957328]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 418.0
+offset_right = 1188.0
+offset_bottom = 535.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "Be wary, for if your dev team surpasses 300 people, 
+your company explodes and you lose.
+"
+
+[node name="Label5" type="Label" parent="Control" unique_id=135306488]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 525.0
+offset_right = 1259.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "Your game, made by your devs, will have a tier, 
+and the higher the tier, the better your game is.
+"
+
+[node name="Label6" type="Label" parent="Control" unique_id=1266197567]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 636.0
+offset_right = 1167.0
+offset_bottom = 753.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "Random events can happen that can do both good
+or harm to your dev team and game.
+"
+
+[node name="Label7" type="Label" parent="Control" unique_id=334211390]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 736.0
+offset_right = 751.0
+offset_bottom = 773.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "The goal is to have the best game possible, so good luck!"
+
+[connection signal="pressed" from="Control/Back" to="Control" method="_on_back_pressed"]

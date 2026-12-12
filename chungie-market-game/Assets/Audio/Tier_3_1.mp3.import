@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Tier_3_1.mp3-60b3ec85e4b321a64f7cc8d709a97c5f
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
