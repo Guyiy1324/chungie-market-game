@@ -26,6 +26,7 @@ offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_5txvl")
+metadata/_edit_use_anchors_ = true
 
 [node name="BlockTemplate" type="StaticBody2D" parent="." unique_id=1910174072]
 
@@ -47,3 +48,41 @@ shape = SubResource("RectangleShape2D_5txvl")
 position = Vector2(-32, 32)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_gi7k6")
+
+[node name="playerOptions" type="Node2D" parent="." unique_id=494865223]
+
+[node name="ColorRect" type="ColorRect" parent="playerOptions" unique_id=193208926]
+z_index = 5
+offset_left = 732.0
+offset_top = 45.0
+offset_right = 1244.0
+offset_bottom = 173.0
+color = Color(0, 0, 0, 0.47058824)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="playerOptions" unique_id=1507390206]
+z_index = 6
+offset_left = 915.0
+offset_top = 51.0
+offset_right = 1029.0
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 21
+text = "High Score:"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="playerOptions" unique_id=2141938505]
+z_index = 5
+offset_left = 859.0
+offset_top = 106.0
+offset_right = 1100.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 24
+text = "Return to Basement"
+metadata/_edit_use_anchors_ = true
+
+[node name="scoreTimer" type="Timer" parent="." unique_id=1141965864]
+wait_time = 2.0
+autostart = true
+
+[connection signal="pressed" from="playerOptions/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="scoreTimer" to="." method="_on_score_timer_timeout"]

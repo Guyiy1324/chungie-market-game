@@ -127,7 +127,7 @@ func decisionMade(accepted, type, location):
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), type)
 	else:
-		moraleLevel -= 1
+		moraleLevel -= 2
 	
 	var index = floor(location / 68.0)
 	available[index] = true
@@ -409,6 +409,7 @@ func loadMinigame(gameStats):
 		sfxDevCount,
 		gameDevCount,
 		queuedDevs,
+		"placeholder1",
 		yourGames
 	]
 	
@@ -451,3 +452,5 @@ func loadWithSave():
 		popupZone.add_child(newPopup)
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 		newPopup.decided.connect(decisionMade)
+	
+	moraleLevel += ThisSucks.savedBasementStats[-2]

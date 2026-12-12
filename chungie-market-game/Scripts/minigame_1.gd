@@ -149,6 +149,11 @@ func _process(delta: float) -> void:
 	if speed_up == 20:
 		speed += 1
 		speed_up = 0
+	
+	if score > highScore:
+		$playerOptions/Label.text = "High Score :" + str(score)
+	else:
+		$playerOptions/Label.text = "High Score: " + str(highScore)
 
 
 func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
@@ -252,3 +257,20 @@ func get_height_tier_3(height: int) -> int:
 		)
 	structure_index += 1
 	return new_height
+
+func _on_button_pressed() -> void:
+	takeHighScore()
+	ThisSucks.backToTheBasement(highScore)
+
+var score = 0
+
+func _on_score_timer_timeout() -> void:
+	score += 1
+
+var highScore = 0
+
+func takeHighScore():
+	if score > highScore:
+		highScore = score
+	
+	score = 0

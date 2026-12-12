@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if position.x < 0 or position.y > 1080:
+		get_parent().takeHighScore()
 		get_tree().reload_current_scene()
 	if position.x > 1920:
 		position.x = 1920
