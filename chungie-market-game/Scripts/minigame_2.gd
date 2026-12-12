@@ -18,14 +18,14 @@ var background_texture: Texture2D
 var ground_texture: Texture2D
 var pipe_texture: Texture2D
 var bird_texture: Texture2D
-var bug_level: int = 7
+var bug_level = ThisSucks.currentGameStats[1]
 var bug_timer: float = 0.0
 var ground_bug_offset: float = 0.0
 var bird_bug_rotation: float = 0.0
 @export_enum("1", "2", "3", "4", "5", "6")
-var design_tier: String = "5" #torres u can switch the design tier with this
+var design_tier = str(ThisSucks.currentGameStats[0]) #torres u can switch the design tier with this
 @export_enum("1", "2", "3", "4", "5", "6", "7")
-var bug_tier: String = "7" #torres u can switch the bug tier with this
+var bug_tier = str(ThisSucks.currentGameStats[1]) #torres u can switch the bug tier with this
 @export var pipe_scene: PackedScene
 @onready var character = $minigame_2_character
 @onready var backgroun = $Background

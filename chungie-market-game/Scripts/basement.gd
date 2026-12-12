@@ -391,6 +391,22 @@ func _on_my_games_access_pressed() -> void:
 		newGameEntry.initiate(game)
 		newGameEntry.gotPressed.connect(loadMinigame)
 
+var minigame1 = load('res://Scenes/minigame_1.tscn')
+var minigame2 = load('res://Scenes/minigame_2.tscn')
+
 func loadMinigame(gameStats):
-	print(gameStats)
-	pass
+	var basementStats = [
+		productivityLevel,
+		productivityMultiplier,
+		diseaseLevel,
+		moraleLevel,
+		artDevCount,
+		codeDevCount,
+		sfxDevCount,
+		gameDevCount
+	]
+	
+	if gameStats[-1] == "dino game":
+		ThisSucks.doMinigame(gameStats, basementStats)
+	elif gameStats[-1] == "flappy bird":
+		ThisSucks.doMinigame(gameStats, basementStats)
