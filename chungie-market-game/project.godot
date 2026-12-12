@@ -18,6 +18,7 @@ config/icon="res://Assets/icon.svg"
 [autoload]
 
 ThisSucks="*uid://b7ewyxtnldxsv"
+BgMusic="*uid://duccquv0r2bba"
 
 [display]
 
