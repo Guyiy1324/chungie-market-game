@@ -83,14 +83,14 @@ func initiate(location, type):
 	initiated = true
 	devType = type
 	
-	#if devType == "art":
-	#	$Sprite2D.texture = load('res://Assets/developer1.png')
-	#elif devType == "code":
-	#	$Sprite2D.texture = load('res://Assets/developer2.png')
-	#elif devType == "game":
-	#	$Sprite2D.texture = load('res://Assets/developer3.png')
-	#elif devType == "sfx":
-	#	$Sprite2D.texture = load('res://Assets/developer4.png')
+	if devType == "art":
+		$Sprite2D.texture = load('res://Assets/dev_art_sprite.png')
+	elif devType == "code":
+		$Sprite2D.texture = load('res://Assets/dev_code_sprite.png')
+	elif devType == "game":
+		$Sprite2D.texture = load('res://Assets/dev_game_sprite.png')
+	elif devType == "sfx":
+		$Sprite2D.texture = load('res://Assets/dev_music_sprite.png')
 	
 	startIdling()
 

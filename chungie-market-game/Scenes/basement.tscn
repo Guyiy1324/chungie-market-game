@@ -234,6 +234,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_fcetu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kqp2o")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_fcetu")
 text = "MY GAMES"
+metadata/_edit_use_anchors_ = true
 
 [node name="gamesMenu" type="Node2D" parent="HUD" unique_id=1203991353]
 visible = false
