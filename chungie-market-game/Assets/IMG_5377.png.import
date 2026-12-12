@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3eao4rh6k5tx"
-path="res://.godot/imported/Grass Block Side View.png-5bcb271e4fad2b7113ff730330a1b68b.ctex"
+uid="uid://dfra8fth6d7ep"
+path="res://.godot/imported/IMG_5377.png-7b7887e01680d8168528d67237358d2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tiers Assets/Grass Block Side View.png"
-dest_files=["res://.godot/imported/Grass Block Side View.png-5bcb271e4fad2b7113ff730330a1b68b.ctex"]
+source_file="res://Assets/IMG_5377.png"
+dest_files=["res://.godot/imported/IMG_5377.png-7b7887e01680d8168528d67237358d2d.ctex"]
 
 [params]
 
