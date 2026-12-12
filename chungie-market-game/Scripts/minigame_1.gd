@@ -58,9 +58,9 @@ var active_blocks: Array[StaticBody2D] = []
 @export var spawn_x: float = 2500.0
 @export var despawn_x: float = -500.0
 
-const design_tier := 3
-const tile_tier := "2"
-const code_tier := 1
+var design_tier = ThisSucks.currentGameStats[2]
+var tile_tier = str(ThisSucks.currentGameStats[0])
+var code_tier = ThisSucks.currentGameStats[1]
 
 var tile: Texture2D
 var toptile: Texture2D
@@ -77,12 +77,32 @@ var current_structure: Array = []
 var structure_index := 0
 var structure_base_height := 1
 
+var backgroundPath1 = ("res://Assets/Tiers Assets/background_1.jpeg")
+var backgroundPath2 = ("res://Assets/Tiers Assets/background_2.jpeg")
+var backgroundPath3 = ("res://Assets/Tiers Assets/background_3.jpeg")
+var backgroundPath4 = ("res://Assets/Tiers Assets/background_4.jpeg")
+var backgroundPath5 = ("res://Assets/Tiers Assets/background_5.jpeg")
+var backgroundPath6 = ("res://Assets/Tiers Assets/background_6.jpeg")
 
 func _ready() -> void:
 	randomize()
 	tile = load("res://Assets/Tiers Assets/dirt_" + tile_tier + ".png") as Texture2D
 	toptile = load("res://Assets/Tiers Assets/grass_" + tile_tier + ".png") as Texture2D
-	var background_path := ("res://Assets/Tiers Assets/background_" + tile_tier + ".jpeg")
+	var background_path# := ("res://Assets/Tiers Assets/background_" + tile_tier + ".jpeg")
+	if tile_tier == "1":
+		background_path = backgroundPath1
+	elif tile_tier == "2":
+		background_path = backgroundPath2
+	elif tile_tier == "3":
+		background_path = backgroundPath3
+	elif tile_tier == "4":
+		background_path = backgroundPath4
+	elif tile_tier == "5":
+		background_path = backgroundPath5
+	elif tile_tier == "6":
+		background_path = backgroundPath6
+	
+	
 	var background_texture := load(background_path) as Texture2D
 	if background_texture == null:
 		push_error("Could not load background: " + background_path)
