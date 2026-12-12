@@ -446,7 +446,9 @@ func loadWithSave():
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'game')
 	
+	queuedDevs = ThisSucks.savedBasementStats[8]
 	for i in queuedDevs:
+		print('iteration')
 		queuedDevs += 1
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)

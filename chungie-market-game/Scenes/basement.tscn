@@ -254,11 +254,11 @@ theme_override_font_sizes/font_size = 32
 text = "PLAY YOUR GAMES BELOW"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="HUD/gamesMenu" unique_id=1332730254]
-custom_maximum_size = Vector2(512, 600)
+custom_maximum_size = Vector2(512, 512)
 offset_left = 726.0
 offset_top = 238.0
 offset_right = 1238.0
-offset_bottom = 838.0
+offset_bottom = 750.0
 
 [node name="listContainer" type="VBoxContainer" parent="HUD/gamesMenu/ScrollContainer" unique_id=1924348567]
 custom_maximum_size = Vector2(512, 512)
@@ -266,7 +266,7 @@ layout_mode = 2
 theme_override_constants/separation = 72
 
 [node name="releaseRhythm" type="Timer" parent="." unique_id=40193387]
-wait_time = 3.0
+wait_time = 60.0
 autostart = true
 
 [connection signal="pressed" from="HUD/myGamesAccess" to="." method="_on_my_games_access_pressed"]

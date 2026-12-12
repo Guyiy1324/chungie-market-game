@@ -28,8 +28,6 @@ func _process(delta: float) -> void:
 func update_music(scene_path: String) -> void:
 	changing_music = true
 
-
-
 	if scene_path == "res://Scenes/basement.tscn":
 		play_music(load("res://Assets/Audio/Main_Theme.ogg"))
 
@@ -43,7 +41,7 @@ func update_music(scene_path: String) -> void:
 		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
 		
 	else:
-		#add the code there
+		#Don't know quite how to do this, forgot the full instructions mb
 		pass
 
 	

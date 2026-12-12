@@ -263,14 +263,14 @@ func _on_button_pressed() -> void:
 	ThisSucks.backToTheBasement(highScore)
 
 var score = 0
+var highScore = 0
 
 func _on_score_timer_timeout() -> void:
 	score += 1
 
-var highScore = 0
+
 
 func takeHighScore():
 	if score > highScore:
 		highScore = score
-	
 	score = 0
