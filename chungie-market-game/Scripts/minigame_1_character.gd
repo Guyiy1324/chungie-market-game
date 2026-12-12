@@ -1,14 +1,21 @@
 extends CharacterBody2D
 
-
+@onready var parent = get_parent()
 var SPEED = 400.0
 var gravity = 1980.0
 const ACCELERATION = 1500.0
-const FRICTION = 2000.0
-const JUMP_VELOCITY = -860.0
+var FRICTION = 2000.0
+var JUMP_VELOCITY = -860.0
 func _ready() -> void:
 	position.x = 1100
-	position.y = 950
+	position.y = 900
+	if parent.code_tier < 5:
+		gravity = 990
+		JUMP_VELOCITY = -620
+	if parent.code_tier < 3:
+		SPEED = 300
+	if parent.code_tier < 2:
+		FRICTION = 0
 func _physics_process(delta: float) -> void:
 	# Gravity
 	if not is_on_floor():

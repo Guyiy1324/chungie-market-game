@@ -9,8 +9,7 @@ func _ready() -> void:
 	_update_disease_marker()
 
 func _move_marker():
-	pass
-#	_update_disease_marker()
+	_update_disease_marker()
 
 func _update_disease_marker():
 	var idk := inverse_lerp(min_value, max_value, value)

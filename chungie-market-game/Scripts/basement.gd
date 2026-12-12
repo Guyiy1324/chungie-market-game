@@ -8,7 +8,8 @@ extends Node2D
 
 @onready var devZone = get_node('devZone')
 @onready var diseaseProgress = get_node('HUD/diseaseProgress')
-@onready var popupZone = get_node('popupZone')
+@onready var popupZone = get_node('HUD/popupZone')
+@onready var theDial = get_node('HUD/productivityDial/theDial')
 
 @onready var developer = preload('res://Scenes/developer.tscn')
 @onready var queuePopup = preload('res://Scenes/entry_popup.tscn')
@@ -51,6 +52,8 @@ var chosen_text: String = ""
 const baseDevSpawnThreshold = 0.98
 const baseDiseaseIncrementThreshold = 0.97
 
+var highScore = []
+
 #endregion
 
 func _ready() -> void:
@@ -58,6 +61,7 @@ func _ready() -> void:
 	diseaseRhythm()
 	moraleRhythm(true)
 	eventRhythm()
+	releaseRhythm()
 
 func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
@@ -110,15 +114,14 @@ func findPopupPosition():
 		count += 1
 	available[index] = false
 	
-	return Vector2(16, 68 * index)
+	return Vector2(128, 68 * index)
 
 func decisionMade(accepted, type, location):
 	if accepted:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(500,500))
-		newDev.get_children()[0].devType = type
+		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), type)
 	else:
 		moraleLevel -= 1
 	
@@ -174,12 +177,13 @@ func vivaLaRevolution(): # developers riot or just start dying off
 func compoundFracture(): # dev team overpopulation, also a will wood reference :D
 	pass
 	# literally just like trigger a game over menu or whatever
+	$HUD/gameOver/Label3.text += str(highScore)
 	$HUD/gameOver.show()
 
 #endregion
 
 func eventRhythm():
-	await get_tree().create_timer(180).timeout
+	await get_tree().create_timer(72).timeout
 	
 	var random = randi_range(0,1)
 	
@@ -191,12 +195,75 @@ func eventRhythm():
 	eventRhythm()
 
 func releaseRhythm():
-	await get_tree().create_timer(randi_range(200, 260)).timeout
+	#await get_tree().create_timer(randi_range(200, 260)).timeout
+	#await get_tree().create_timer(60).timeout
 	
+	pass
+	
+	#releaseRhythm()
+
+func _process(_delta: float) -> void:
+	
+	devCount = 0
+	artDevCount = 0
+	codeDevCount = 0
+	sfxDevCount = 0
+	gameDevCount = 0
+	
+	if queuedDevs > 15:
+		for popup in popupZone.get_children():
+			if popup.terminated == false:
+				popup.terminate(true)
+				break
+	
+	for dev in devZone.get_children():
+		var type = dev.get_children()[0].devType
+		if type == 'art':
+			artDevCount += 1
+		elif type == 'code':
+			codeDevCount += 1
+		elif type == 'sfx':
+			sfxDevCount += 1
+		elif type == 'game':
+			gameDevCount += 1
+		
+		devCount += 1
+	
+	handleDisgust()
+	
+	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
+	
+	if moraleLevel > 100:
+		moraleLevel = 100
+	$HUD/moraleLevel.value = moraleLevel
+	
+	if devCount > 300:
+		compoundFracture()
+	
+	turnProductivityDial()
+	
+	$HUD/untilGameCreation.value = $releaseRhythm.time_left / 60.0 * 100
+
+func handleDisgust():
+	diseaseProgress.value = diseaseLevel
+
+
+# call on video game
+func increaseMorale(amount):
+	moraleLevel += amount
+
+func turnProductivityDial():
+	var target_rotation = (productivityLevel * 0.01) * 180
+	theDial.rotation_degrees = theDial.rotation_degrees + (target_rotation - theDial.rotation_degrees) * 0.1
+
+
+func _on_release_rhythm_timeout() -> void:
 	var generatedArtLevel = (productivityLevel * 0.01) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01)
 	var generatedCodeLevel = (productivityLevel * 0.01) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01)
 	var generatedDesignLevel = (productivityLevel * 0.01) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01)
 	var generatedMusicLevel = (productivityLevel * 0.01) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01)
+	
+	#region | this stuff
 	
 	if generatedArtLevel > 10:
 		generatedArtLevel = 10
@@ -210,13 +277,13 @@ func releaseRhythm():
 	var savedCodeLevel = (generatedCodeLevel/maximus)*7
 	var savedMusicLevel = (generatedMusicLevel/maximus)*7
 	var savedDesignLevel = (generatedDesignLevel/maximus)*3
-	var probabilityArt = savedArtLevel%1 
+	var probabilityArt = int(savedArtLevel)%1
 	savedArtLevel = clampi(savedArtLevel, 1, 7)
-	var probabilityCode = savedCodeLevel%1
+	var probabilityCode = int(savedCodeLevel)%1
 	savedCodeLevel = clampi(savedCodeLevel, 1, 7)
-	var probabilityMusic = savedMusicLevel%1
+	var probabilityMusic = int(savedMusicLevel)%1
 	savedMusicLevel = clampi(savedMusicLevel, 1, 7)
-	var probabilityDesign = savedDesignLevel%1
+	var probabilityDesign = int(savedDesignLevel)%1
 	savedDesignLevel = clampi(savedDesignLevel, 1, 7)
 	var finalArtLevel: int
 	if randf() < probabilityArt:
@@ -266,53 +333,21 @@ func releaseRhythm():
 	
 	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls)
 	if chosen_text == "A":
-		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls) 
+		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(musicRolls)
 	
-	releaseRhythm()
-
-func _process(_delta: float) -> void:
-	devCount = 0
-	artDevCount = 0
-	codeDevCount = 0
-	sfxDevCount = 0
-	gameDevCount = 0
+	ThisSucks.listOfGames.append(keycard)
+	#print(keycard)
 	
-	if queuedDevs > 15:
-		for popup in popupZone.get_children():
-			if popup.terminated == false:
-				popup.terminate(true)
-				break
+	#endregion
 	
-	for dev in devZone.get_children():
-		var type = dev.get_children()[0].devType
-		if type == 'art':
-			artDevCount += 1
-		elif type == 'code':
-			codeDevCount += 1
-		elif type == 'sfx':
-			sfxDevCount += 1
-		elif type == 'game':
-			gameDevCount += 1
-		
-		devCount += 1
+	var average = (generatedArtLevel + generatedCodeLevel + generatedDesignLevel + generatedMusicLevel) / 4.0
 	
-	handleDisgust()
 	
-	productivityLevel = (log(devCount + 1) * 15) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
-	
-	if moraleLevel > 100:
-		moraleLevel = 100
-	$HUD/moraleLevel.value = moraleLevel
-	
-	if devCount > 300:
-		compoundFracture()
-
-func handleDisgust():
-	diseaseProgress.value = diseaseLevel
-
-# call on video game
-func increaseMorale(amount):
-	pass
-	
-	moraleLevel += amount
-	
+	if average > highScore[4]:
+		highScore = [
+			generatedArtLevel,
+			generatedCodeLevel,
+			generatedDesignLevel,
+			generatedMusicLevel,
+			average
+		]

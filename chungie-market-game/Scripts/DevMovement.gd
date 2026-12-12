@@ -70,30 +70,51 @@ extends CharacterBody2D
 
 #region | Experimental code for idle movement (Code written by idi0cy) [no ai used :p]
 
-var targetPosition
+var targetPosition = Vector2(0,0)
 var moving = false
 var dragging = false
 var initiated = false
 
 var devType = "null"
 
-func initiate(location):
+func initiate(location, type):
 	global_position = location
 	targetPosition = location
 	initiated = true
+	devType = type
+	
+	if devType == "art":
+		$Sprite2D.texture = load('res://Assets/developer1.png')
+	elif devType == "code":
+		$Sprite2D.texture = load('res://Assets/developer2.png')
+	elif devType == "game":
+		$Sprite2D.texture = load('res://Assets/developer3.png')
+	elif devType == "sfx":
+		$Sprite2D.texture = load('res://Assets/developer4.png')
+	
 	startIdling()
 
 func _process(_delta):
-	if moving && !dragging && initiated:
-		global_position = global_position.lerp(targetPosition, 0.01)
 	if inRange() && !dragging && initiated:
 		startIdling()
+	
+	if moving && !dragging && initiated:
+		global_position = global_position.lerp(targetPosition, 0.01)
 	
 	if dragging:
 		global_position = get_global_mouse_position()
 	
-	velocity = Vector2(0,0)
-	move_and_slide()
+	stayInBounds()
+
+func stayInBounds():
+	if global_position.x < 100:
+		global_position.x = 100
+	if global_position.x > 1800:
+		global_position.x = 1800
+	if global_position.y < 350:
+		global_position.y = 350
+	if global_position.y > 650:
+		global_position.y  = 650
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:
@@ -109,7 +130,7 @@ func startIdling():
 	if initiated:
 		moving = false
 		targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
-		
+		#targetPosition =Vector2(50, 650)
 		await get_tree().create_timer(5 * randf()).timeout
 		moving = true
 

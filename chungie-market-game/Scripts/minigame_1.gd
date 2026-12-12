@@ -1,59 +1,70 @@
 
 extends Node2D
 
+#-99 is jump -98 is go backwards
 var tier_3_structures = [
-	# Flat ground
+	[0, 0, 0, 0, 0],
 	[0, 0, 0, 0],
-	
-	# Flat ground2
-	[0, 0,],
-	
-	# Flat ground3
 	[0, 0, 0],
-	
-	#AI for now
-	# Gradual hill
-	[1, 2, 3, 3, 4, 4, 4, 5, 5, 5],
-
-	# Small hill
-	[1, 2, 3, 3, 2, 1],
-
-	# Sharp hill
-	[1, 2, 4, 5, 4, 2, 1],
-
-	# Valley
-	[4, 3, 2, 1, 2, 3, 4],
-
-	# Stepped plateau
-	[1, 2, 3, 4, 4, 4, 4, 3, 2],
-
-	# Uneven terrain
-	[2, 3, 1, 4, 2, 3, 5, 2],
-
-	# Large flat section
-	[2, 3, 4, 4, 4, 4, 4, 4, 3, 2],
-
-	# Multiple peaks
-	[1, 2, 3, 2, 1, 2, 3, 4, 3, 2]
+	[5, 0, 0, 1, 2, 3, 3, 4, 4, 4, 5, 5, 5],
+	[3, 0, 1, 2, 3, 3, 3, 2, 1],
+	[5, 0, 1, 2, 4, 5, 4, 2, 1],
+	[0, -4, 0, -1, -2, -3, -2, -1, 0],
+	[4, 0, 1, 2, 3, 4, 4, 4, 4, 3, 2],
+	[3, -2, 0, 1, -1, 2, 0, 1, 3, 0],
+	[4, 0, 1, 2, 3, 2, 1, 2, 3, 4, 3, 2],
+	[0, -4, 0, 0, -1, -1, -2, -3, -4],
+	[0, -3, 0, 0, -1, -1, -2, -3],
+	[0, -2, 0, 0, -1, -2],
+	[0, -1, 0, 0, -1],
+	[0, 0, -99, 0],
+	[0, 0, -99, -99, 0],
+	[0, 0, -99, -99, -99, 0],
+	[0, 0, -99, -99, -99, -99, 0],
+	[0, 0, -99, -99, -99, -99, -99, 0],
+	[1, 0, -99, -99, -99, 1],
+	[1, 0, -99, -99, -99, -99, 1],
+	[2, 0, -99, -99, -99, -99, 2],
+	[2, 0, -99, -99, -99, 2],
+	[3, 0, -99, -99, -99, 3],
+	[3, 0, -99, -99, -99, -99, 3],
+	[1, 0, -99, -99, -99, 1],
+	[0, -1, -99, -99, -99, -99, -1],
+	[0, -2, -99, -99, -99, -99, -2],
+	[0, -2, -99, -99, -99, -2],
+	[0, -3, -99, -99, -99, -3],
+	[0, -4, -99, -99, -99, -99, -4],
+	[0, -5, -99, -99, -99, -99, -5],
+	[0, -6, -99, -99, -99, -99, -6],
+	[0, -6, -99, -99, -99, -99, -99, -6],
+	[4, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, 3, -1, 4, -1, -1, -98, 4, 4, 4],
+	[5, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, -1, -1, 3, -1, 5, -98, 5, 5, 5],
+	[4, 0, 0, 0, 0, 0, 0, 0, 0, -98, 3, -1, -1, -1, 4, -98, 4, 4, 4],
+	[5, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, 2, 2, -98, 5, 5, 5],
+	[6, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, 3, 3, 3, -1, 6, -98, 6, 6, 6],
+	[6, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, -1, -1, 4, -1, 2, 2, -98, 6, 6, 6],
+	[7, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, 6, 6, -1, 3, 3, -98, 7, 7, 7],
+	[7, 0, 0, 0, 0, 0, 0, 0, 0, -98, -1, 3, -1, 6, 6, -1, -1, -98, 7, 7, 7]
 ]
 @onready var block_template: StaticBody2D = $BlockTemplate
 var active_blocks: Array[StaticBody2D] = []
 
 @export var speed: float = 100.0
-@export var block_width: float = 62.0
+@export var block_width: float = 61.0
 @export var spawn_x: float = 2500.0
 @export var despawn_x: float = -500.0
 
 var distance_since_last_spawn: float = 0.0
 const design_tier = 3
 const tile_tier = "3"
+const code_tier = 1
 var tile = preload("res://Assets/minigame_1/tile_" + tile_tier + ".png")
 var toptile = preload("res://Assets/minigame_1/toptile_" + tile_tier + ".png")
 
 var speed_up = 0
 var current_height = 1
 var pit = 0
-var y_val = 1030
+var y_val:float = 1030
 var hilly = 0
 var hill_timer = 0
 var double_pit = true
@@ -64,10 +75,14 @@ func _ready() -> void:
 	randomize()
 
 	block_template.visible = false
+	if code_tier < 4:
+		y_val = 966
 
 	for i in range(45):
-		_spawn_block(spawn_x - (i * block_width), 1030, 1)
-
+		_spawn_block(spawn_x - (i * block_width), y_val, 1)
+	await get_tree().create_timer(1.0).timeout
+	
+		
 
 func _process(delta: float) -> void:
 
@@ -111,6 +126,10 @@ func _spawn_block(x_pos: float, y_pos: float, num: int) -> void:
 			block.get_node("Sprite2D").texture = toptile
 		else:
 			block.get_node("Sprite2D").texture = tile
+		if randi_range(0, 100) == 0 and code_tier < 7:
+			block.get_node("Sprite2D").texture = toptile
+		if randi_range(0, 10) == 0 and code_tier < 6:
+			block.get_node("Sprite2D").texture = toptile
 		if block == null:
 			return
 
@@ -134,7 +153,8 @@ func get_height(height: int, tier: int) -> int:
 		height = get_height_tier_2(height)
 	elif tier == 3:
 		height = get_height_tier_3(height)
-		
+		if height == -1:
+			return -1
 
 	if height > 12:
 		height = 12
@@ -154,18 +174,48 @@ func get_height_tier_2(height: int) -> int:
 	return height
 	
 func get_height_tier_3(height: int) -> int:
+	var new_height
 
 	if structure_index >= current_structure.size():
-
-		current_structure = tier_3_structures.pick_random()
-		structure_index = 0
-
+		structure_index = 2
 		structure_base_height = height
 
-	var new_height = structure_base_height + current_structure[structure_index]
+		while true:
+			current_structure = tier_3_structures.pick_random()
+			if current_structure[0] + height <= 12 and height + current_structure[1] >= 0:
+				break
+
+	if structure_index >= current_structure.size():
+		return height
+
+	if current_structure[structure_index] == -99:
+		structure_index += 1
+		return -1
+
+	elif current_structure[structure_index] == -98:
+		structure_index += 1
+		var steps = 1
+
+		while structure_index < current_structure.size():
+			var value = current_structure[structure_index]
+
+			if value == -98:
+				structure_index += 1
+				break
+
+			if value != -1:
+				var normal_y = y_val - (64 * (structure_base_height - 1))
+				_spawn_block(
+					spawn_x - (61 * steps),
+					normal_y - (64 * value),
+					1
+				)
+
+			steps += 1
+			structure_index += 1
+		new_height = structure_base_height + current_structure[structure_index]
+	else:
+		new_height = structure_base_height + current_structure[structure_index]
 
 	structure_index += 1
-
-	new_height = clampi(new_height, 1, 12)
-
 	return new_height
