@@ -24,4 +24,8 @@ shape = SubResource("CapsuleShape2D_48xlc")
 wait_time = 50.0
 autostart = true
 
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=353787434]
+target_position = Vector2(0, 0)
+collide_with_areas = true
+
 [connection signal="timeout" from="Timer" to="CharacterBody2D" method="_on_timer_timeout"]

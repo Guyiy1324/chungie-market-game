@@ -104,17 +104,21 @@ func _process(_delta):
 	if dragging:
 		global_position = get_global_mouse_position()
 	
-	stayInBounds()
+	#stayInBounds()
 
-func stayInBounds():
-	if global_position.x < 100:
-		global_position.x = 100
-	if global_position.x > 1800:
-		global_position.x = 1800
-	if global_position.y < 350:
-		global_position.y = 350
-	if global_position.y > 650:
-		global_position.y  = 650
+func stayInBounds(place):
+	var newThing = place
+	
+	if newThing[0] < 100:
+		newThing[0] = 100
+	if newThing[0] > 1800:
+		newThing[0] = 1800
+	if newThing[1] < 350:
+		newThing[1] = 350
+	if newThing[1] > 650:
+		newThing[1]  = 650
+	
+	return newThing
 
 func inRange():
 	if targetPosition.distance_to(global_position) < 15:
@@ -129,7 +133,20 @@ func die():
 func startIdling():
 	if initiated:
 		moving = false
+		#var searching = true
+		#var candidatePosition
+		#
+		#while searching:
+		#	candidatePosition = Vector2(randi_range(-250, 250), randi_range(-250, 250))
+		#	get_node('../RayCast2D').target_position = Vector2(randi_range(-250, 250), randi_range(-250, 250))
+		#	#get_node('../RayCast2D').force_raycast_update()
+		#	print(get_node('../RayCast2D').get_collider())
+		#	if get_node('../RayCast2D').get_collider() == null:
+		#		searching = false
+		#		targetPosition = global_position + candidatePosition
+		
 		targetPosition = global_position + Vector2(randi_range(-250, 250), randi_range(-250, 250))
+		targetPosition = stayInBounds(targetPosition)
 		await get_tree().create_timer(5 * randf()).timeout
 		moving = true
 

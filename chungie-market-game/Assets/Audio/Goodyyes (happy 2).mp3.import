@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://do67pyvus1i8"
+path="res://.godot/imported/Goodyyes (happy 2).mp3-7b176105dafb3fe6f16db2e488bce667.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Goodyyes (happy 2).mp3"
+dest_files=["res://.godot/imported/Goodyyes (happy 2).mp3-7b176105dafb3fe6f16db2e488bce667.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

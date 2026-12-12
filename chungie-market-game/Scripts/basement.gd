@@ -127,7 +127,7 @@ func decisionMade(accepted, type, location):
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), type)
 	else:
-		moraleLevel -= 2
+		moraleLevel -= 4
 	
 	var index = floor(location / 68.0)
 	available[index] = true
@@ -155,7 +155,7 @@ func moraleRhythm(first):
 #region | Event declarations
 
 func maxGreed(): # application surge
-	var random = randi_range(10,20)
+	var random = randi_range(5,10)
 	for i in random:
 		queuedDevs += 1
 		var newPopup = queuePopup.instantiate()
@@ -169,25 +169,37 @@ func maxGreed(): # application surge
 		await get_tree().create_timer(random2).timeout
 
 func vivaLaRevolution(): # developers riot or just start dying off
-	for dev in devZone.get_children():
-		if randf() < 0.15:
-			dev.get_child(0).die()
-			moraleLevel -= 1
-		
-		await get_tree().create_timer(0.1).timeout
+	if devCount > 16:
+		for dev in devZone.get_children():
+			if randf() < 0.15:
+				dev.get_child(0).die()
+				moraleLevel -= 1
+			
+			await get_tree().create_timer(0.1).timeout
+	else:
+		maxGreed()
 
 
 
 func compoundFracture(): # dev team overpopulation, also a will wood reference :D
 	pass
 	# literally just like trigger a game over menu or whatever
-	$HUD/gameOver/Label3.text += str(highScore)
+	ThisSucks.savedBasementStats = []
+	var candidate
+	var smallest = 0
+	
+	for item in highScore:
+		if item[-2] > smallest:
+			smallest = item[-2]
+			candidate = item
+	
+	$HUD/gameOver/Label3.text += str(candidate[-2])
 	$HUD/gameOver.show()
 
 #endregion
 
 func eventRhythm():
-	await get_tree().create_timer(72).timeout
+	await get_tree().create_timer(32).timeout
 	
 	var random = randi_range(0,1)
 	
@@ -470,3 +482,7 @@ func loadWithSave():
 	moraleLevel += ThisSucks.savedBasementStats[-2]
 	
 	$releaseRhythm.start(ThisSucks.savedBasementStats[9])
+
+func _on_back_to_main_menu_pressed() -> void:
+	print("AAAAAAAAAAAA")
+	

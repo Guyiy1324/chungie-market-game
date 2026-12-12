@@ -15,6 +15,8 @@ var savedBasementStats = []
 
 var currentGameStats = [3, 4, 2, 5, 1, 1, "flappy bird"]
 
+var mainMenu = load('res://Scenes/main_menu.tscn')
+
 var basement = load('res://Scenes/basement.tscn')
 
 var dinoGame = load('res://Scenes/minigame_1.tscn')
@@ -33,3 +35,7 @@ func doMinigame(gameStats, basementStats):
 func backToTheBasement(score):
 	savedBasementStats[-2] = score
 	get_tree().change_scene_to_packed(basement)
+
+func gameOverBackToMenu():
+	savedBasementStats = []
+	get_tree().change_scene_to_packed(mainMenu)
