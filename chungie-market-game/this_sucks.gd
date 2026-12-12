@@ -21,7 +21,7 @@ var flappyBird = load('res://Scenes/minigame_2.tscn')
 func doMinigame(gameStats, basementStats):
 	savedBasementStats = basementStats
 	
-	currentGameStats
+	currentGameStats = gameStats
 	
 	if gameStats[-1] == "flappy bird":
 		get_tree().change_scene_to_packed(flappyBird)
