@@ -420,6 +420,7 @@ func loadMinigame(gameStats):
 		sfxDevCount,
 		gameDevCount,
 		queuedDevs,
+		$releaseRhythm.time_left,
 		"placeholder1",
 		yourGames
 	]
@@ -467,3 +468,5 @@ func loadWithSave():
 		newPopup.decided.connect(decisionMade)
 	
 	moraleLevel += ThisSucks.savedBasementStats[-2]
+	
+	$releaseRhythm.start(ThisSucks.savedBasementStats[9])
