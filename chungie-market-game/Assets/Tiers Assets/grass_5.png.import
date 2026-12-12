@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ci5amlu7i1pwf"
-path="res://.godot/imported/final cobblestone for tier 6.png-555bc1abfc1ce12476122364ac28c0a5.ctex"
+uid="uid://1ryqfp677naf"
+path="res://.godot/imported/grass_5.png-f5e436096ab62078d52d3c1afb55db8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tiers Assets/final cobblestone for tier 6.png"
-dest_files=["res://.godot/imported/final cobblestone for tier 6.png-555bc1abfc1ce12476122364ac28c0a5.ctex"]
+source_file="res://Assets/Tiers Assets/grass_5.png"
+dest_files=["res://.godot/imported/grass_5.png-f5e436096ab62078d52d3c1afb55db8d.ctex"]
 
 [params]
 

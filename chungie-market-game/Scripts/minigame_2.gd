@@ -23,7 +23,7 @@ var bug_timer: float = 0.0
 var ground_bug_offset: float = 0.0
 var bird_bug_rotation: float = 0.0
 @export_enum("1", "2", "3")
-var design_tier: String = "3" #torres u can switch the design tier with this
+var design_tier: String = "2" #torres u can switch the design tier with this
 @export_enum("1", "2", "3", "4", "5", "6", "7")
 var bug_tier: String = "7" #torres u can switch the bug tier with this
 @export var pipe_scene: PackedScene
@@ -107,10 +107,10 @@ func _ready() -> void:
 	new_game()
 
 func load_tier_textures() -> void:
-	background_texture = load("res://Assets/Tiers_Assets/background_" + design_tier + ".jpeg")
-	ground_texture = load("res://Assets/minigame_2/ground_" + design_tier + ".png")
-	pipe_texture = load("res://Assets/minigame_2/pipe_" + design_tier + ".svg")
-	bird_texture = load("res://Assets/minigame_2/bird_" + design_tier + ".png")
+	background_texture = load("res://Assets/Tiers Assets/background_" + design_tier + ".jpeg")
+	ground_texture = load("res://Assets/Tiers Assets/ground_" + design_tier + ".png")
+	pipe_texture = load("res://Assets/Tiers Assets/pipe_" + design_tier + ".svg")
+	bird_texture = load("res://Assets/Tiers Assets/bird_" + design_tier + ".png")
 	#error testers because there WILL be bugs in the future
 	if background_texture == null:
 		push_error("Could not load background texture for design tier " + design_tier)
