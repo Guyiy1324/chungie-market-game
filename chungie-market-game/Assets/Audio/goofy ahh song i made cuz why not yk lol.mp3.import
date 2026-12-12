@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://j057o8s4choj"
+path="res://.godot/imported/goofy ahh song i made cuz why not yk lol.mp3-6687964100ad4e885ad0a81191916e99.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/goofy ahh song i made cuz why not yk lol.mp3"
+dest_files=["res://.godot/imported/goofy ahh song i made cuz why not yk lol.mp3-6687964100ad4e885ad0a81191916e99.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
