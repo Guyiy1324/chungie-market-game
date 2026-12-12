@@ -41,6 +41,10 @@ func update_music(scene_path: String) -> void:
 		"res://Scenes/kindatutorialthing.tscn"
 	]:
 		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
+		
+	else:
+		#add the code there
+		pass
 
 	
 	changing_music = false
