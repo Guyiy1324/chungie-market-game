@@ -34,6 +34,7 @@ func _on_new_pressed() -> void:
 
 
 func _on_continue_pressed() -> void:
+<<<<<<< Updated upstream
 	# Show the error Control node
 	error.visible = true
 	error.modulate.a = 1.0
@@ -47,3 +48,10 @@ func _on_continue_pressed() -> void:
 
 	# Hide it after the fade finishes
 	tween.tween_callback(error.hide)
+=======
+	pass # Torres u got dat
+
+
+func _on_tutorial_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/kindatutorialthing.tscn")
+>>>>>>> Stashed changes
