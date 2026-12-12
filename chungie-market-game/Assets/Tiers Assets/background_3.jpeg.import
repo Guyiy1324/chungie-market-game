@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dypi425gfagks"
-path="res://.godot/imported/Tier 5 background.png-6a8a74d90b83071267259dd684ef9137.ctex"
+uid="uid://cde2librd452w"
+path="res://.godot/imported/background_3.jpeg-064f4621ac53175697e5500c07fe16d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tiers Assets/Tier 5 background.png"
-dest_files=["res://.godot/imported/Tier 5 background.png-6a8a74d90b83071267259dd684ef9137.ctex"]
+source_file="res://Assets/Tiers Assets/background_3.jpeg"
+dest_files=["res://.godot/imported/background_3.jpeg-064f4621ac53175697e5500c07fe16d9.ctex"]
 
 [params]
 
