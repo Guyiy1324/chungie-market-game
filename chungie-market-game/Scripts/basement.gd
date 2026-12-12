@@ -155,7 +155,7 @@ func moraleRhythm(first):
 #region | Event declarations
 
 func maxGreed(): # application surge
-	var random = randi_range(15,30)
+	var random = randi_range(10,20)
 	for i in random:
 		queuedDevs += 1
 		var newPopup = queuePopup.instantiate()
@@ -373,6 +373,16 @@ func _on_release_rhythm_timeout() -> void:
 	
 	yourGames.append(highScore)
 	print(highScore)
+	
+	for game in $HUD/gamesMenu/ScrollContainer/listContainer.get_children():
+		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
+		game.queue_free()
+	
+	for game in yourGames:
+		var newGameEntry = game_entry.instantiate()
+		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
+		newGameEntry.initiate(game)
+		newGameEntry.gotPressed.connect(loadMinigame)
 
 var yourGames = []
 

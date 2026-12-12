@@ -18,8 +18,8 @@ script = ExtResource("1_q8bqp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1087164252]
 layout_mode = 0
-offset_right = 424.0
-offset_bottom = 64.0
+offset_right = 590.0
+offset_bottom = 96.0
 color = Color(0, 0, 0, 0.47058824)
 
 [node name="artLevel" type="Label" parent="." unique_id=1551491248]
@@ -54,12 +54,20 @@ offset_right = 291.0
 offset_bottom = 28.0
 text = "SFX: X"
 
+[node name="gameType" type="Label" parent="." unique_id=70690323]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 50.0
+offset_right = 270.0
+offset_bottom = 73.0
+text = "Game: Flappy Bird"
+
 [node name="Button" type="Button" parent="." unique_id=1012256575]
 layout_mode = 0
-offset_left = 167.0
-offset_top = 29.0
-offset_right = 264.0
-offset_bottom = 60.0
+offset_left = 18.0
+offset_top = 46.0
+offset_right = 115.0
+offset_bottom = 77.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -67,5 +75,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ahkpu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xlqwn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_d3vgu")
 text = "PLAY GAME"
+
+[node name="average" type="Label" parent="." unique_id=611540218]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 50.0
+offset_right = 469.0
+offset_bottom = 73.0
+text = "Avg Score: X"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
