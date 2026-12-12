@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f3uluf5odlm"
-path="res://.godot/imported/flappy background.png-6e4b69740984974f229870385c829fea.ctex"
+uid="uid://ci5amlu7i1pwf"
+path="res://.godot/imported/final cobblestone for tier 6.png-555bc1abfc1ce12476122364ac28c0a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/flappy background.png"
-dest_files=["res://.godot/imported/flappy background.png-6e4b69740984974f229870385c829fea.ctex"]
+source_file="res://Assets/Tiers Assets/final cobblestone for tier 6.png"
+dest_files=["res://.godot/imported/final cobblestone for tier 6.png-555bc1abfc1ce12476122364ac28c0a5.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvrq568pj5hcj"
-path="res://.godot/imported/tile_6.png-a836c4110eb42b100c71c621915f8f4b.ctex"
+uid="uid://dypi425gfagks"
+path="res://.godot/imported/Tier 5 background.png-6a8a74d90b83071267259dd684ef9137.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_1/tile_6.png"
-dest_files=["res://.godot/imported/tile_6.png-a836c4110eb42b100c71c621915f8f4b.ctex"]
+source_file="res://Assets/Tiers Assets/Tier 5 background.png"
+dest_files=["res://.godot/imported/Tier 5 background.png-6a8a74d90b83071267259dd684ef9137.ctex"]
 
 [params]
 

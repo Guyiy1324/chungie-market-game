@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk14d6e68kuap"
-path="res://.godot/imported/tile_3.png-fac5ade46f2b363922d9482cd7bf690a.ctex"
+uid="uid://doibu5fein77m"
+path="res://.godot/imported/pixilart-sprite.png-8ac7a7fd1b944c3a3cefa8e6ad6afc61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/minigame_1/tile_3.png"
-dest_files=["res://.godot/imported/tile_3.png-fac5ade46f2b363922d9482cd7bf690a.ctex"]
+source_file="res://Assets/Tiers Assets/pixilart-sprite.png"
+dest_files=["res://.godot/imported/pixilart-sprite.png-8ac7a7fd1b944c3a3cefa8e6ad6afc61.ctex"]
 
 [params]
 
