@@ -34,9 +34,17 @@ func _on_new_pressed() -> void:
 
 
 func _on_continue_pressed() -> void:
+	# Show the error Control node
 	error.visible = true
 	error.modulate.a = 1.0
 	var tween := create_tween()
 	tween.tween_interval(0.5)
 	tween.tween_property(error, "modulate:a", 0.0, 1.0)
 	tween.tween_callback(error.hide)
+=======
+	pass # Torres u got dat
+
+
+func _on_tutorial_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/kindatutorialthing.tscn")
+>>>>>>> Stashed changes

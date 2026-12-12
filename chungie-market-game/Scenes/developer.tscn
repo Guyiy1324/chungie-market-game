@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://j0dql061dx65"]
 
 [ext_resource type="Script" uid="uid://du7vtdfcdbieb" path="res://Scripts/DevMovement.gd" id="1_0dvpe"]
-[ext_resource type="Texture2D" uid="uid://bompk4cys5f1e" path="res://Assets/developer1.png" id="2_0dvpe"]
+[ext_resource type="Texture2D" uid="uid://dx47w12tlploy" path="res://Assets/Tiers Assets/bird_2.png" id="2_0dvpe"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_48xlc"]
 radius = 20.0
@@ -13,7 +13,8 @@ height = 68.0
 script = ExtResource("1_0dvpe")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2035642870]
-scale = Vector2(3, 3)
+position = Vector2(1.9073486e-05, -3.8146973e-06)
+scale = Vector2(0.077972636, 0.13255362)
 texture = ExtResource("2_0dvpe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1994157656]

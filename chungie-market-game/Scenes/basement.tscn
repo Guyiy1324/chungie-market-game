@@ -12,6 +12,13 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
 bg_color = Color(0.08462901, 0.38125002, 0.02985181, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcetu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqp2o"]
+bg_color = Color(0.375, 0.375, 0.375, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fcetu"]
+
 [node name="Basement" type="Node2D" unique_id=1952227458]
 script = ExtResource("1_xbfwj")
 
@@ -36,6 +43,7 @@ offset_right = 1586.0
 offset_bottom = 511.0
 scale = Vector2(7.6201677, 13.214092)
 color = Color(0, 0, 0, 0.39215687)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="HUD/HUDbacking" unique_id=1664800213]
 offset_left = 1534.0001
@@ -44,6 +52,7 @@ offset_right = 1574.0001
 offset_bottom = 52.0
 scale = Vector2(7.8918715, 8.819889)
 color = Color(0, 0, 0, 0.39215687)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect3" type="ColorRect" parent="HUD/HUDbacking" unique_id=1487210814]
 offset_left = 675.0002
@@ -52,6 +61,7 @@ offset_right = 715.0002
 offset_bottom = 51.0
 scale = Vector2(14.869339, 2.213435)
 color = Color(0, 0, 0, 0.39215687)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect4" type="ColorRect" parent="HUD/HUDbacking" unique_id=457019110]
 offset_left = 705.0
@@ -60,6 +70,7 @@ offset_right = 745.0
 offset_bottom = 1015.0
 scale = Vector2(14.869339, 2.213435)
 color = Color(0, 0, 0, 0.39215687)
+metadata/_edit_use_anchors_ = true
 
 [node name="DiseaseMeter" type="TextureRect" parent="HUD" unique_id=1061574881]
 anchors_preset = 6
@@ -195,6 +206,7 @@ offset_right = 1827.0
 offset_bottom = 352.0
 theme_override_font_sizes/font_size = 36
 text = "PRODUCTIVITY"
+metadata/_edit_use_anchors_ = true
 
 [node name="untilGameCreation" type="ProgressBar" parent="HUD" unique_id=1925469971]
 offset_left = 740.0
@@ -212,8 +224,50 @@ offset_bottom = 1011.0
 text = "UNTIL GAME PRODUCED"
 metadata/_edit_use_anchors_ = true
 
+[node name="myGamesAccess" type="Button" parent="HUD" unique_id=1632358068]
+offset_left = 1269.0
+offset_top = 16.0
+offset_right = 1537.0
+offset_bottom = 93.0
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_fcetu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kqp2o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fcetu")
+text = "MY GAMES"
+
+[node name="gamesMenu" type="Node2D" parent="HUD" unique_id=1203991353]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="HUD/gamesMenu" unique_id=99939440]
+offset_left = 709.0
+offset_top = 149.0
+offset_right = 1253.0
+offset_bottom = 873.0
+color = Color(0.690625, 0.690625, 0.690625, 1)
+
+[node name="Label" type="Label" parent="HUD/gamesMenu" unique_id=1801798379]
+offset_left = 781.0
+offset_top = 159.0
+offset_right = 1193.0
+offset_bottom = 204.0
+theme_override_font_sizes/font_size = 32
+text = "PLAY YOUR GAMES BELOW"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HUD/gamesMenu" unique_id=1332730254]
+custom_maximum_size = Vector2(512, 600)
+offset_left = 726.0
+offset_top = 238.0
+offset_right = 1238.0
+offset_bottom = 838.0
+
+[node name="listContainer" type="VBoxContainer" parent="HUD/gamesMenu/ScrollContainer" unique_id=1924348567]
+custom_maximum_size = Vector2(512, 512)
+layout_mode = 2
+theme_override_constants/separation = 72
+
 [node name="releaseRhythm" type="Timer" parent="." unique_id=40193387]
-wait_time = 60.0
+wait_time = 3.0
 autostart = true
 
+[connection signal="pressed" from="HUD/myGamesAccess" to="." method="_on_my_games_access_pressed"]
 [connection signal="timeout" from="releaseRhythm" to="." method="_on_release_rhythm_timeout"]
