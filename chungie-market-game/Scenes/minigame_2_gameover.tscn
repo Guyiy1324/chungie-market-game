@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ihv1mtnilhlk"]
 
 [ext_resource type="Script" uid="uid://cmboqrjswmkfo" path="res://Scripts/minigame_2_gameover.gd" id="1_7h17h"]
-[ext_resource type="Texture2D" uid="uid://bokuk6mjqcojo" path="res://Assets/minigame_2/gameover.jpg" id="4_ay5rj"]
+[ext_resource type="Texture2D" uid="uid://byv57wnn50nbg" path="res://Assets/Tiers Assets/gameover.jpeg" id="2_7xymx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvxhw"]
 bg_color = Color(0, 0, 0, 1)
@@ -36,7 +36,7 @@ modulate = Color(1, 1, 1, 0.73333335)
 clip_contents = true
 layout_mode = 2
 theme = SubResource("Theme_o6yob")
-texture = ExtResource("4_ay5rj")
+texture = ExtResource("2_7xymx")
 
 [node name="Restart" type="Button" parent="." unique_id=511953481]
 anchors_preset = 8

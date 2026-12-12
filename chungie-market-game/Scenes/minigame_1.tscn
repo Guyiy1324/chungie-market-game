@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://Scripts/minigame_1.gd" id="1_2n61g"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="2_gi7k6"]
-[ext_resource type="Texture2D" uid="uid://b3eao4rh6k5tx" path="res://Assets/Tiers Assets/ground_1.png" id="2_o6yob"]
+[ext_resource type="Texture2D" uid="uid://b3eao4rh6k5tx" path="res://Assets/Tiers Assets/grass_2.png" id="2_o6yob"]
 [ext_resource type="Script" uid="uid://dff5wc0pfw3gp" path="res://Scripts/minigame_1_character.gd" id="3_o6yob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
