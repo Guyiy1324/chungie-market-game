@@ -420,7 +420,6 @@ func _on_my_games_access_pressed() -> void:
 	for game in $HUD/gamesMenu/ScrollContainer/listContainer.get_children():
 		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
 		game.queue_free()
-	
 	for game in yourGames:
 		var newGameEntry = game_entry.instantiate()
 		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
