@@ -98,7 +98,9 @@ func _ready() -> void:
 	load_tier_textures()
 	backgroun.texture = background_texture
 	var ground_sprite = $minigame_2_ground.get_node("Sprite2D") as Sprite2D
+	var ground_sprite2 = $minigame_2_ground.get_node("Sprite2D2") as Sprite2D
 	ground_sprite.texture = ground_texture
+	ground_sprite2.texture = ground_texture
 	ground_height = ground_sprite.texture.get_height()
 	var bird_sprite = character.get_node_or_null("Sprite2D") as Sprite2D
 	if bird_sprite != null:
