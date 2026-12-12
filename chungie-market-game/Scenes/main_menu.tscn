@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://cux6m2nkba3gv" path="res://Assets/Themes/GameTheme.tres" id="1_48xlc"]
 [ext_resource type="Script" uid="uid://c6y5amj1x6dab" path="res://Scripts/main_menu.gd" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://2rrbfat6wn5d" path="res://Assets/Chungie_Market_Title.png" id="3_n45e2"]
-[ext_resource type="Texture2D" uid="uid://cmkxeboivlnk7" path="res://Assets/yy_pixelart_mainmenu.png" id="3_opfnp"]
+[ext_resource type="Texture2D" uid="uid://cig8bwmrgwmsn" path="res://Assets/yy_pixelart_mainmenu.png" id="3_opfnp"]
 [ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="4_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://dkpmhsv5vwjsn" path="res://Assets/icon.svg" id="5_n45e2"]
 [ext_resource type="AudioStream" uid="uid://bsyhdj6w34blu" path="res://Assets/Audio/anime ahh beat loop calm.mp3" id="7_cp0ys"]
@@ -97,6 +97,7 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
