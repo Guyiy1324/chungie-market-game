@@ -68,7 +68,7 @@ offset_bottom = 71.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Return to 
-Main Menu"
+Basement"
 
 [node name="Control" type="Control" parent="." unique_id=1171994774]
 layout_mode = 3
