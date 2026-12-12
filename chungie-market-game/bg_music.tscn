@@ -3,4 +3,5 @@
 [ext_resource type="Script" uid="uid://dmrowc7gdohwe" path="res://audio_stream_player.gd" id="1_p1osb"]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1089049177]
+volume_db = -10.0
 script = ExtResource("1_p1osb")
