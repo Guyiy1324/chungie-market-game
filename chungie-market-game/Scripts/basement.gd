@@ -399,10 +399,12 @@ func _on_release_rhythm_timeout() -> void:
 		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
 		game.queue_free()
 	
+	var count = 0
 	for game in yourGames:
+		count += 1
 		var newGameEntry = game_entry.instantiate()
 		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
-		newGameEntry.initiate(game)
+		newGameEntry.initiate(game, count)
 		newGameEntry.gotPressed.connect(loadMinigame)
 
 var yourGames = []
@@ -420,11 +422,13 @@ func _on_my_games_access_pressed() -> void:
 	for game in $HUD/gamesMenu/ScrollContainer/listContainer.get_children():
 		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
 		game.queue_free()
+	var count = 0
 	for game in yourGames:
+		count += 1
 		var newGameEntry = game_entry.instantiate()
 		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
-		newGameEntry.initiate(game)
-		newGameEntry.gotPressed.connect(loadMinigame)
+		newGameEntry.initiate(game, count)
+		newGameEntry.gotPressed.connect(loadMinigame, count)
 
 var minigame1 = load('res://Scenes/minigame_1.tscn')
 var minigame2 = load('res://Scenes/minigame_2.tscn')

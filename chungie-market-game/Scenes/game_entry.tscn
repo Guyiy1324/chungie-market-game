@@ -18,7 +18,7 @@ script = ExtResource("1_q8bqp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1087164252]
 layout_mode = 0
-offset_right = 590.0
+offset_right = 464.0
 offset_bottom = 96.0
 color = Color(0, 0, 0, 0.47058824)
 
@@ -32,26 +32,26 @@ text = "Art: X"
 
 [node name="codeLevel" type="Label" parent="." unique_id=204580480]
 layout_mode = 0
-offset_left = 123.0
-offset_top = 5.0
-offset_right = 181.0
-offset_bottom = 28.0
+offset_left = 88.0
+offset_top = 4.0
+offset_right = 146.0
+offset_bottom = 27.0
 text = "Code: X"
 
 [node name="designLevel" type="Label" parent="." unique_id=421700290]
 layout_mode = 0
-offset_left = 346.0
-offset_top = 5.0
-offset_right = 417.0
-offset_bottom = 28.0
+offset_left = 256.0
+offset_top = 3.0
+offset_right = 327.0
+offset_bottom = 26.0
 text = "Design: X"
 
 [node name="musicLevel" type="Label" parent="." unique_id=456439519]
 layout_mode = 0
-offset_left = 248.0
-offset_top = 5.0
-offset_right = 291.0
-offset_bottom = 28.0
+offset_left = 179.0
+offset_top = 4.0
+offset_right = 225.0
+offset_bottom = 27.0
 text = "SFX: X"
 
 [node name="gameType" type="Label" parent="." unique_id=70690323]
@@ -78,10 +78,20 @@ text = "PLAY GAME"
 
 [node name="average" type="Label" parent="." unique_id=611540218]
 layout_mode = 0
-offset_left = 328.0
-offset_top = 50.0
-offset_right = 469.0
-offset_bottom = 73.0
+offset_left = 306.0
+offset_top = 52.0
+offset_right = 447.0
+offset_bottom = 75.0
 text = "Avg Score: X"
+
+[node name="Label" type="Label" parent="." unique_id=2109074865]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 2.0
+offset_right = 411.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0.56078434, 0.84313726, 0.47058824, 1)
+theme_override_font_sizes/font_size = 32
+text = "#X"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
