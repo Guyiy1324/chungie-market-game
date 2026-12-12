@@ -218,6 +218,13 @@ func releaseRhythm():
 	
 	#releaseRhythm()
 
+func countDevsAndDisplay():
+	$HUD/devCount/devCountLabel.text = "Developers: " + str(devCount)
+	$HUD/devCount/devCountLabel2.text = "Art Developers: " + str(artDevCount)
+	$HUD/devCount/devCountLabel3.text = "Code Developers: " + str(codeDevCount)
+	$HUD/devCount/devCountLabel4.text = "Game Designers: " + str(gameDevCount)
+	$HUD/devCount/devCountLabel5.text = "Musicians: " + str(sfxDevCount)
+
 func _process(_delta: float) -> void:
 	
 	devCount = 0
@@ -245,9 +252,11 @@ func _process(_delta: float) -> void:
 		
 		devCount += 1
 	
+	countDevsAndDisplay()
+	
 	handleDisgust()
 	
-	productivityLevel = (log(devCount + 1) * 16) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
+	productivityLevel = (log(devCount + 1) * 19) - (diseaseLevel / 3.0) * productivityMultiplier * (moraleLevel * 0.01)
 	
 	if moraleLevel > 100:
 		moraleLevel = 100
@@ -279,10 +288,10 @@ const allMinigames = [
 
 func _on_release_rhythm_timeout() -> void:
 	
-	var generatedArtLevel = int((productivityLevel * 0.01) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01) * (6/10.0))
-	var generatedCodeLevel = int((productivityLevel * 0.01) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
-	var generatedDesignLevel = int((productivityLevel * 0.01) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01) * (3/10.0))
-	var generatedMusicLevel = int((productivityLevel * 0.01) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
+	var generatedArtLevel = int((productivityLevel * 0.04) * ((10/25.0) * (artDevCount / 10.0)) * (moraleLevel * 0.01) * (6/10.0))
+	var generatedCodeLevel = int((productivityLevel * 0.04) * ((10/25.0) * (codeDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
+	var generatedDesignLevel = int((productivityLevel * 0.04) * ((10/25.0) * (gameDevCount / 10.0)) * (moraleLevel * 0.01) * (3/10.0))
+	var generatedMusicLevel = int((productivityLevel * 0.04) * ((10/25.0) * (sfxDevCount / 10.0)) * (moraleLevel * 0.01) * (7/10.0))
 	
 	#region | this stuff
 	
