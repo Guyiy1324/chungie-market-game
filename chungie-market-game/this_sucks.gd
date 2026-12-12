@@ -4,7 +4,8 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	var root = get_tree().root
+	currentScene = root.get_child(root.get_child_count() - 1)
 
 func _process(delta: float) -> void:
 	pass
@@ -22,18 +23,39 @@ var basement = load('res://Scenes/basement.tscn')
 var dinoGame = load('res://Scenes/minigame_1.tscn')
 var flappyBird = load('res://Scenes/minigame_2.tscn')
 
+var currentScene = null
+
 func doMinigame(gameStats, basementStats):
 	savedBasementStats = basementStats
-	
 	currentGameStats = gameStats
 	
+	
+	
 	if gameStats[-1] == "flappy bird":
+		#call_deferred("switchScene", flappyBird)
 		get_tree().change_scene_to_packed(flappyBird)
 	elif gameStats[-1] == "dino game":
+		#call_deferred("switchScene", dinoGame)
 		get_tree().change_scene_to_packed(dinoGame)
+
+func switchScene(thing):
+	currentScene.free()
+	var theOne = thing
+	currentScene = theOne.instantiate()
+	get_tree().root.add_child(currentScene)
+	#get_tree().currentScene = currentScene
 
 func backToTheBasement(score):
 	savedBasementStats[-2] = score
+	
+	#if currentScene == "flappy bird":
+	#	get_tree().get_root().remove_child(flappyBird)
+	#	flappyBird.queue_free()
+	#elif currentScene == "dino game":
+	#	get_tree().get_root().remove_child(dinoGame)
+	#	dinoGame.queue_free()
+	
+	#call_deferred("switchScene", basement)
 	get_tree().change_scene_to_packed(basement)
 
 func gameOverBackToMenu():

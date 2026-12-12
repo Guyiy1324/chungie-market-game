@@ -260,6 +260,8 @@ func _process(_delta: float) -> void:
 	
 	if moraleLevel > 100:
 		moraleLevel = 100
+	if moraleLevel < 0:
+		moraleLevel = 0
 	$HUD/moraleLevel.value = moraleLevel
 	
 	if devCount > 300:
@@ -379,6 +381,15 @@ func _on_release_rhythm_timeout() -> void:
 	if generatedMusicLevel == 0:
 		generatedMusicLevel = 1
 	
+	if generatedArtLevel > 6:
+		generatedArtLevel = 6
+	if generatedCodeLevel > 7:
+		generatedCodeLevel = 7
+	if generatedDesignLevel > 3:
+		generatedDesignLevel = 3
+	if generatedMusicLevel > 7:
+		generatedMusicLevel = 7
+	
 	var average = (generatedArtLevel + generatedCodeLevel + generatedDesignLevel + generatedMusicLevel) / 4.0
 	var gameType = allMinigames[randi_range(0,1)]
 	
@@ -406,6 +417,8 @@ func _on_release_rhythm_timeout() -> void:
 		$HUD/gamesMenu/ScrollContainer/listContainer.add_child(newGameEntry)
 		newGameEntry.initiate(game, count)
 		newGameEntry.gotPressed.connect(loadMinigame)
+	
+	$releaseRhythm.start(60)
 
 var yourGames = []
 
@@ -484,8 +497,6 @@ func loadWithSave():
 	
 	queuedDevs = ThisSucks.savedBasementStats[8]
 	for i in queuedDevs:
-		print('iteration')
-		queuedDevs += 1
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
@@ -494,7 +505,8 @@ func loadWithSave():
 	moraleLevel += ThisSucks.savedBasementStats[-2]
 	
 	$releaseRhythm.start(ThisSucks.savedBasementStats[9])
+	#$releaseRhythm.time_left = ThisSucks.savedBasementStats[9]
 
 func _on_back_to_main_menu_pressed() -> void:
 	print("AAAAAAAAAAAA")
-	
+	ThisSucks.gameOverBackToMenu()
