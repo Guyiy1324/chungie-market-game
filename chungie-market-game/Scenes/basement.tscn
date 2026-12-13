@@ -79,6 +79,7 @@ offset_right = 458.47
 offset_bottom = 27.940731
 scale = Vector2(7.6201677, 13.214092)
 color = Color(0, 0, 0, 0.39215687)
+metadata/_edit_use_anchors_ = true
 
 [node name="DiseaseMeter" type="TextureRect" parent="HUD" unique_id=1061574881]
 anchors_preset = 6
@@ -95,6 +96,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(4, 4)
 texture = ExtResource("2_eqmtf")
+metadata/_edit_use_anchors_ = true
 
 [node name="DiseaseMarker" type="TextureRect" parent="HUD" unique_id=557647168]
 anchors_preset = 6
@@ -113,6 +115,7 @@ offset_transform_position = Vector2(-150, 0)
 offset_transform_scale = Vector2(5, 5)
 texture = ExtResource("3_cn1us")
 flip_h = true
+metadata/_edit_use_anchors_ = true
 
 [node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
 offset_left = 1600.0
@@ -126,6 +129,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_xbfwj")
 value = 50.0
 fill_mode = 2
 script = ExtResource("5_v7ny1")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="HUD" unique_id=1710866982]
 offset_left = 1628.0
@@ -137,6 +141,7 @@ theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 72
 text = "DISEASE"
+metadata/_edit_use_anchors_ = true
 
 [node name="moraleLevel" type="ProgressBar" parent="HUD" unique_id=704854731]
 offset_left = 722.0
@@ -304,6 +309,7 @@ offset_bottom = 52.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 48
 text = "Developers: XYZ"
+metadata/_edit_use_anchors_ = true
 
 [node name="devCountLabel2" type="Label" parent="HUD/devCount" unique_id=1894672340]
 offset_left = 453.0
@@ -313,6 +319,7 @@ offset_bottom = 83.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 48
 text = "Art Developers: X"
+metadata/_edit_use_anchors_ = true
 
 [node name="devCountLabel3" type="Label" parent="HUD/devCount" unique_id=369172246]
 offset_left = 441.0
@@ -322,6 +329,7 @@ offset_bottom = 109.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 48
 text = "Code Developers: X"
+metadata/_edit_use_anchors_ = true
 
 [node name="devCountLabel4" type="Label" parent="HUD/devCount" unique_id=1178291434]
 offset_left = 446.0
@@ -331,6 +339,7 @@ offset_bottom = 137.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 48
 text = "Game Designers: X"
+metadata/_edit_use_anchors_ = true
 
 [node name="devCountLabel5" type="Label" parent="HUD/devCount" unique_id=932494719]
 offset_left = 473.0
@@ -340,6 +349,7 @@ offset_bottom = 166.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 48
 text = "Musicians: X"
+metadata/_edit_use_anchors_ = true
 
 [node name="mainMenu" type="Button" parent="HUD" unique_id=154533931]
 offset_left = 1549.0
@@ -349,6 +359,7 @@ offset_bottom = 1027.0
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 72
 text = "Main Menu"
+metadata/_edit_use_anchors_ = true
 
 [node name="releaseRhythm" type="Timer" parent="." unique_id=40193387]
 wait_time = 60.0

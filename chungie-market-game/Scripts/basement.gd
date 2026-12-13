@@ -372,13 +372,13 @@ func _on_release_rhythm_timeout() -> void:
 	
 	#endregion
 	
-	if generatedArtLevel == 0:
+	if generatedArtLevel <= 0:
 		generatedArtLevel = 1
-	if generatedCodeLevel == 0:
+	if generatedCodeLevel <= 0:
 		generatedCodeLevel = 1
-	if generatedDesignLevel == 0:
+	if generatedDesignLevel <= 0:
 		generatedDesignLevel = 1
-	if generatedMusicLevel == 0:
+	if generatedMusicLevel <= 0:
 		generatedMusicLevel = 1
 	
 	if generatedArtLevel > 6:

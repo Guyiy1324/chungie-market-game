@@ -1,18 +1,19 @@
 
 extends AudioStreamPlayer
-
+var volume:float = -4.0
 var current_scene: String = ""
 var changing_music: bool = false
 
 func _ready() -> void:
+
 	await get_tree().process_frame
 	play_music(load("res://Assets/Audio/Main_Menu.mp3"))
-	fade_in(1.0)
+	fade_in(volume, 1.0)
 
 
 func _process(delta: float) -> void:
 	var scene = get_tree().current_scene
-
+	
 	if scene == null or changing_music:
 		return
 
@@ -29,6 +30,7 @@ func update_music(scene_path: String) -> void:
 	changing_music = true
 
 	if scene_path == "res://Scenes/basement.tscn":
+		volume = 0
 		play_music(load("res://Assets/Audio/Basement Main Theme.ogg"))
 
 	elif scene_path in [
@@ -38,10 +40,11 @@ func update_music(scene_path: String) -> void:
 		"res://Scenes/settings.tscn",
 		"res://Scenes/kindatutorialthing.tscn"
 	]:
+		volume = -4
 		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
 		
 	else:
-		#Don't know quite how to do this, forgot the full instructions mb
+		volume = 0
 		if ThisSucks.currentGameStats[3] == 1:
 			if ThisSucks.currentGameStats[4] == 1:
 				play_music(load("res://Assets/Audio/Tier_1_1.mp3"))
@@ -97,7 +100,7 @@ func play_music(track: AudioStream) -> void:
 		return
 	await fade_out(1.0)
 	stream = track
-	fade_in(1.0)
+	fade_in(volume, 1.0)
 	play()
 
 
@@ -105,11 +108,11 @@ func stop_music() -> void:
 	stop()
 
 
-func fade_in(duration: float = 2.0) -> void:
+func fade_in(final: float, duration: float = 2.0) -> void:
 	volume_db = -40.0
-
+	
 	var tween = create_tween()
-	tween.tween_property(self, "volume_db", 0.0, duration)
+	tween.tween_property(self, "volume_db", final, duration)
 
 
 func fade_out(duration: float = 2.0) -> void:

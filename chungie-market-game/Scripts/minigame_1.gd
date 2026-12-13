@@ -245,11 +245,11 @@ func get_height_tier_3(height: int) -> int:
 
 func load_high_score() -> void:
 	var file := FileAccess.open(PLATFORM_HIGHSCORE_FILE, FileAccess.READ)
-	if file == null:
-		high_score = 0
-		return
-	high_score = int(file.get_var())
-	file.close()
+	#if file == null:
+	#	high_score = 0
+	#	return
+	#high_score = int(file.get_var())
+	#file.close()
 
 func save_high_score() -> void:
 	var file := FileAccess.open(
