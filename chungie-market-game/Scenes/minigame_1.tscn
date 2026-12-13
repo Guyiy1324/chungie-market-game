@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://dff5wc0pfw3gp" path="res://Scripts/minigame_1_character.gd" id="3_o6yob"]
 [ext_resource type="Texture2D" uid="uid://d2ujrgbyxclyf" path="res://Assets/Tiers Assets/character_6.png" id="5_0uv5o"]
 [ext_resource type="Texture2D" uid="uid://0rf1r0rxi2sj" path="res://Assets/Tiers Assets/background_1.jpeg" id="5_5txvl"]
-[ext_resource type="Texture2D" uid="uid://221u5m5bev87" path="res://Assets/Tiers Assets/character_1.png" id="5_jmcek"]
+[ext_resource type="Texture2D" uid="uid://inb12rnq4dck" path="res://Assets/Tiers Assets/character_1.png" id="5_jmcek"]
 [ext_resource type="Texture2D" uid="uid://c6wnul76mhrhf" path="res://Assets/Tiers Assets/character_2.png" id="6_ne1wf"]
-[ext_resource type="Texture2D" uid="uid://cftcqe8ajha64" path="res://Assets/Tiers Assets/character_5.png" id="7_qytqt"]
+[ext_resource type="Texture2D" uid="uid://bdrrgcb3gsnkp" path="res://Assets/Tiers Assets/character_5.png" id="7_qytqt"]
 [ext_resource type="Texture2D" uid="uid://bdil7gqsuwf74" path="res://Assets/Tiers Assets/character_3.png" id="7_vj06g"]
 [ext_resource type="Texture2D" uid="uid://bij1w3k470rxe" path="res://Assets/Tiers Assets/character_4.png" id="8_o14ck"]
 
@@ -79,27 +79,27 @@ region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2dauy"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(0, 0, 160, 160)
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4andj"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(160, 0, 160, 160)
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rmdn4"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(320, 0, 160, 160)
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6dxw8"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(480, 0, 160, 160)
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6eixn"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(640, 0, 160, 160)
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bd6ri"]
 atlas = ExtResource("7_qytqt")
-region = Rect2(800, 0, 160, 160)
+region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojqsy"]
 atlas = ExtResource("5_0uv5o")
@@ -316,7 +316,8 @@ shape = SubResource("RectangleShape2D_5txvl")
 position = Vector2(-36, 23)
 scale = Vector2(1.35, 1.35)
 sprite_frames = SubResource("SpriteFrames_o14ck")
-animation = &"6-idle"
+animation = &"6-default"
+frame_progress = 0.62740403
 
 [node name="playerOptions" type="Node2D" parent="." unique_id=494865223]
 
