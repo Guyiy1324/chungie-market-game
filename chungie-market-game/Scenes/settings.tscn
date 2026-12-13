@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bgjynkm1wa5wk" path="res://Scripts/settings.gd" id="1_i44u3"]
 [ext_resource type="Texture2D" uid="uid://wemisnogirqv" path="res://Assets/TabBackground.png" id="2_aaqfp"]
 [ext_resource type="Texture2D" uid="uid://dgdixgq1needj" path="res://Assets/yy_pixelart_mainmenu.png" id="2_j2dne"]
-[ext_resource type="AudioStream" uid="uid://4rl8tvj5t36v" path="res://Assets/Audio/Main_Menu.mp3" id="2_lhmql"]
 
 [node name="settings" type="Control" unique_id=1330092381]
 layout_mode = 3
@@ -31,11 +30,6 @@ offset_top = 201.0
 offset_right = 1339.0
 offset_bottom = 878.0
 texture = ExtResource("2_aaqfp")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1028810468]
-stream = ExtResource("2_lhmql")
-autoplay = true
-parameters/looping = true
 
 [node name="SettingsMenu" type="Control" parent="." unique_id=892897816]
 anchors_preset = 0
