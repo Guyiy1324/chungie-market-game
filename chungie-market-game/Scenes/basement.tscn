@@ -365,6 +365,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="randomEventNotif" type="Node2D" parent="HUD" unique_id=1931750300]
 visible = false
+position = Vector2(-693, 412)
 
 [node name="ColorRect" type="ColorRect" parent="HUD/randomEventNotif" unique_id=808024296]
 offset_left = 724.0
