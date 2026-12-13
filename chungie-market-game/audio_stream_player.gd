@@ -29,7 +29,7 @@ func update_music(scene_path: String) -> void:
 	changing_music = true
 
 	if scene_path == "res://Scenes/basement.tscn":
-		play_music(load("res://Assets/Audio/Main_Theme.ogg"))
+		play_music(load("res://Assets/Audio/Basement Main Theme.ogg"))
 
 	elif scene_path in [
 		"res://Scenes/credits.tscn",
