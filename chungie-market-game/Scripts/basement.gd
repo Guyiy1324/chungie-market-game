@@ -311,7 +311,7 @@ func turnProductivityDial():
 
 const allMinigames = [
 	"flappy bird",
-	"dino game"
+	"platformer"
 ]
 
 func _on_release_rhythm_timeout() -> void:
@@ -487,7 +487,7 @@ func loadMinigame(gameStats):
 		yourGames
 	]
 	
-	if gameStats[-1] == "dino game":
+	if gameStats[-1] == "platformer":
 		ThisSucks.doMinigame(gameStats, basementStats)
 	elif gameStats[-1] == "flappy bird":
 		ThisSucks.doMinigame(gameStats, basementStats)
