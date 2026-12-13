@@ -259,7 +259,7 @@ func _process(_delta: float) -> void:
 	sfxDevCount = 0
 	gameDevCount = 0
 	
-	if queuedDevs > 15:
+	if queuedDevs > 10:
 		for popup in popupZone.get_children():
 			if popup.terminated == false:
 				popup.terminate(true)
