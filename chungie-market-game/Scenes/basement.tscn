@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://didmp2gquxnqc" path="res://Assets/Chungie_Market_Disease_Marker.png" id="3_cn1us"]
 [ext_resource type="Script" uid="uid://uifoqisd52b" path="res://Scripts/DiseaseMarkerFollow.gd" id="5_v7ny1"]
 [ext_resource type="Texture2D" uid="uid://bjd15ytyo1ty2" path="res://Assets/Dial_numbers.png" id="7_fcetu"]
+[ext_resource type="Texture2D" uid="uid://wemisnogirqv" path="res://Assets/TabBackground.png" id="7_kqp2o"]
 [ext_resource type="Texture2D" uid="uid://deik8u6rlrrrq" path="res://Assets/Dial.png" id="8_fcetu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbfwj"]
@@ -171,6 +172,11 @@ z_index = 120
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0.315625, 0.315625, 0.315625, 1)
+
+[node name="TextureRect" type="TextureRect" parent="HUD/gameOver" unique_id=2104492179]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("7_kqp2o")
 
 [node name="Label" type="Label" parent="HUD/gameOver" unique_id=1212744780]
 offset_left = 772.0
