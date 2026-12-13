@@ -35,7 +35,7 @@ var codeDevCount := 0
 var sfxDevCount := 0
 var gameDevCount := 0
 var maxMusic: int = randi_range(1, 7)
-var musicRolls: Array[int] = [4, 3, 2, 3, 2, 1, 2]
+var musicRolls: Array[int] = [4, 4, 2, 3, 2, 1, 2]
 var diseaseLevel = 0
 var display_time: float = 5.0
 const maximus: float = 10.0
@@ -343,14 +343,14 @@ func _on_release_rhythm_timeout() -> void:
 	else:
 		finalDesignLevel = int(floor(savedDesignLevel))
 	chosen_text = possible_texts.pick_random()
-	var storedStuff: Array = [
-		chosen_text,
-		finalArtLevel,
-		finalCodeLevel,
-		finalMusicLevel,
-		finalMusicSublevel,
-		finalDesignLevel
-	]
+	#var storedStuff: Array = [
+	#	chosen_text,
+	#	finalArtLevel,
+	#	finalCodeLevel,
+	#	finalMusicLevel,
+	#	finalMusicSublevel,
+	#	finalDesignLevel
+	#]
 	var finalArtLevel2: int
 	if randf() < probabilityArt:
 		finalArtLevel2 = int(ceil(savedArtLevel))

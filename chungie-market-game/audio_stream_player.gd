@@ -56,8 +56,10 @@ func update_music(scene_path: String) -> void:
 				play_music(load("res://Assets/Audio/Tier_2_1.mp3"))
 			elif ThisSucks.currentGameStats[4] == 2:
 				play_music(load("res://Assets/Audio/Tier_2_2.mp3"))
-			elif ThisSucks.currentGameStats[4] == 2:
+			elif ThisSucks.currentGameStats[4] == 3:
 				play_music(load("res://Assets/Audio/Tier_2_3.mp3"))
+			elif ThisSucks.currentGameStats[4] == 4:
+				play_music(load("res://Assets/Audio/Tier_2_4.mp3"))
 		elif ThisSucks.currentGameStats[3] == 3:
 			if ThisSucks.currentGameStats[4] == 1:
 				play_music(load("res://Assets/Audio/Tier_3_1.mp3"))
@@ -75,11 +77,15 @@ func update_music(scene_path: String) -> void:
 				play_music(load("res://Assets/Audio/Tier_5_1.mp3"))
 			elif ThisSucks.currentGameStats[4] == 2:
 				play_music(load("res://Assets/Audio/Tier_5_2.mp3"))
+		elif ThisSucks.currentGameStats[3] == 6:
+			if ThisSucks.currentGameStats[4] == 1:
+				play_music(load("res://Assets/Audio/Tier_6_1.mp3"))
 		elif ThisSucks.currentGameStats[3] == 7:
 			if ThisSucks.currentGameStats[4] == 1:
 				play_music(load("res://Assets/Audio/Tier_7_1.mp3"))
 			elif ThisSucks.currentGameStats[4] == 2:
 				play_music(load("res://Assets/Audio/Tier_7_2.mp3"))
+		
 		else: # for music that doesn't exist
 			play_music(load("res://Assets/Audio/Tier_5_1"))
 
