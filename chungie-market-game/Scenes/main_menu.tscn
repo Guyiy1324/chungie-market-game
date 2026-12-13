@@ -107,7 +107,6 @@ stretch_mode = 2
 [node name="Node" type="Node" parent="." unique_id=1372115281]
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
-visible = false
 anchors_preset = 0
 offset_left = 960.0
 offset_top = 540.0
@@ -275,3 +274,5 @@ text = "!!! No Current Game to Continue !!!"
 [connection signal="pressed" from="PlayGame/new" to="." method="_on_new_pressed"]
 [connection signal="pressed" from="PlayGame/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="PlayGame/return" to="." method="_on_return_pressed"]
+[connection signal="gui_input" from="PlayGame/TextureRect" to="." method="_on_texture_rect_gui_input"]
+[connection signal="gui_input" from="PlayGame/TextureRect2" to="." method="_on_texture_rect_2_gui_input"]

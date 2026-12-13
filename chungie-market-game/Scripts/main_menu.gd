@@ -50,3 +50,13 @@ func _on_continue_pressed() -> void:
 
 func _on_tutorial_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/kindatutorialthing.tscn")
+
+
+func _on_texture_rect_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		_on_new_pressed()
+
+
+func _on_texture_rect_2_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		_on_continue_pressed()
