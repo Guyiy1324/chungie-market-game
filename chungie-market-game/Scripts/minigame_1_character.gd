@@ -71,6 +71,11 @@ func play_default():
 		animated_sprite.play("6-default")
 	else:
 		animated_sprite.play("1-default")
+	
+	if ThisSucks.currentGameStats[0] == 2 or ThisSucks.currentGameStats[0] == 6:
+		$AnimatedSprite2D.scale = Vector2(0.4, 0.4)
+	else:
+		$AnimatedSprite2D.scale = Vector2(1, 1)
 
 func play_idle():
 	if ThisSucks.currentGameStats[0] == 1:
@@ -87,3 +92,8 @@ func play_idle():
 		animated_sprite.play("6-idle")
 	else:
 		animated_sprite.play("1-idle")
+		
+	if ThisSucks.currentGameStats[0] == 2 or ThisSucks.currentGameStats[0] == 6:
+		$AnimatedSprite2D.scale = Vector2(0.4, 0.4)
+	else:
+		$AnimatedSprite2D.scale = Vector2(1, 1)

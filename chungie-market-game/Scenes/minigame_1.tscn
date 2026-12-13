@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://Scripts/minigame_1.gd" id="1_2n61g"]
 [ext_resource type="Texture2D" uid="uid://b3eao4rh6k5tx" path="res://Assets/Tiers Assets/grass_2.png" id="2_o6yob"]
 [ext_resource type="Script" uid="uid://dff5wc0pfw3gp" path="res://Scripts/minigame_1_character.gd" id="3_o6yob"]
-[ext_resource type="Texture2D" uid="uid://d2ujrgbyxclyf" path="res://Assets/character_6.png" id="5_0uv5o"]
+[ext_resource type="Texture2D" uid="uid://d2ujrgbyxclyf" path="res://Assets/Tiers Assets/character_6.png" id="5_0uv5o"]
 [ext_resource type="Texture2D" uid="uid://0rf1r0rxi2sj" path="res://Assets/Tiers Assets/background_1.jpeg" id="5_5txvl"]
-[ext_resource type="Texture2D" uid="uid://221u5m5bev87" path="res://Assets/character_1.png" id="5_jmcek"]
-[ext_resource type="Texture2D" uid="uid://c6wnul76mhrhf" path="res://Assets/character_2.png" id="6_ne1wf"]
-[ext_resource type="Texture2D" uid="uid://cftcqe8ajha64" path="res://Assets/character_5.png" id="7_qytqt"]
+[ext_resource type="Texture2D" uid="uid://221u5m5bev87" path="res://Assets/Tiers Assets/character_1.png" id="5_jmcek"]
+[ext_resource type="Texture2D" uid="uid://c6wnul76mhrhf" path="res://Assets/Tiers Assets/character_2.png" id="6_ne1wf"]
+[ext_resource type="Texture2D" uid="uid://cftcqe8ajha64" path="res://Assets/Tiers Assets/character_5.png" id="7_qytqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
 size = Vector2(62.5, 63)
@@ -259,7 +259,7 @@ shape = SubResource("RectangleShape2D_5txvl")
 position = Vector2(-36, 23)
 scale = Vector2(1.35, 1.35)
 sprite_frames = SubResource("SpriteFrames_o14ck")
-animation = &"3-default"
+animation = &"1-default"
 
 [node name="playerOptions" type="Node2D" parent="." unique_id=494865223]
 
