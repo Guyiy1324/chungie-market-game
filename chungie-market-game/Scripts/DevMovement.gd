@@ -77,8 +77,12 @@ var initiated = false
 
 var devType = "null"
 
-func initiate(type):
-	var location = Vector2(randi_range(800,900), 250)
+func initiate(dev:int, type):
+	var location = Vector2(0,0)
+	if dev == 0:
+		location = Vector2(randi_range(800,900), 250)
+	else:
+		location = Vector2(randi_range(100,1800), randi_range(250,650))
 	global_position = location
 	targetPosition = location
 	initiated = true
@@ -115,7 +119,7 @@ func stayInBounds(place):
 	if newThing[0] > 1800:
 		newThing[0] = 1800
 	if newThing[1] < 250:
-		newThing[1] = 350
+		newThing[1] = 250
 	if newThing[1] > 650:
 		newThing[1]  = 650
 	
