@@ -67,6 +67,7 @@ func _ready() -> void:
 	moraleRhythm(true)
 	eventRhythm()
 	releaseRhythm()
+	$HUD/gameOver.visible = false
 
 func devSpawnRhythm(first):
 	var newDevChance = randf() * (1 - (diseaseLevel * 0.01))
