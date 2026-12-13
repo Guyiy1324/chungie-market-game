@@ -182,18 +182,18 @@ func vivaLaRevolution(): # developers riot or just start dying off
 
 
 func compoundFracture(): # dev team overpopulation, also a will wood reference :D
-	pass
+	print("This is happening")
 	# literally just like trigger a game over menu or whatever
 	ThisSucks.savedBasementStats = []
 	var candidate
 	var smallest = 0
 	
-	for item in highScore:
+	for item in yourGames:
 		if item[-2] > smallest:
 			smallest = item[-2]
 			candidate = item
 	
-	$HUD/gameOver/Label3.text += str(candidate[-2])
+	$HUD/gameOver/Label3.text = "Your best overall game development score: " + str(candidate[-2])
 	$HUD/gameOver.show()
 
 #endregion
@@ -361,7 +361,7 @@ func _on_release_rhythm_timeout() -> void:
 		finalArtLevel3 = int(ceil(savedArtLevel))
 	else: 
 		finalArtLevel3 = int(floor(savedArtLevel))
-	print(storedStuff)
+	#print(storedStuff)
 	
 	var keycard: String = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalArtLevel3) + str(finalCodeLevel) + str(finalDesignLevel) + str(finalMusicSublevel)
 	if chosen_text == "A":
@@ -404,7 +404,6 @@ func _on_release_rhythm_timeout() -> void:
 	]
 	
 	yourGames.append(highScore)
-	print(highScore)
 	
 	for game in $HUD/gamesMenu/ScrollContainer/listContainer.get_children():
 		$HUD/gamesMenu/ScrollContainer/listContainer.remove_child(game)
@@ -508,5 +507,4 @@ func loadWithSave():
 	#$releaseRhythm.time_left = ThisSucks.savedBasementStats[9]
 
 func _on_back_to_main_menu_pressed() -> void:
-	print("AAAAAAAAAAAA")
 	ThisSucks.gameOverBackToMenu()
