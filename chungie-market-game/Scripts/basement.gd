@@ -170,6 +170,7 @@ func moraleRhythm(first):
 
 func maxGreed(): # application surge
 	var random = randi_range(5,10)
+	showNotif(0)
 	for i in random:
 		queuedDevs += 1
 		var newPopup = queuePopup.instantiate()
@@ -184,6 +185,7 @@ func maxGreed(): # application surge
 
 func vivaLaRevolution(): # developers riot or just start dying off
 	if devCount > 16:
+		showNotif(1)
 		for dev in devZone.get_children():
 			if randf() < 0.1:
 				dev.get_child(0).die()
@@ -193,7 +195,17 @@ func vivaLaRevolution(): # developers riot or just start dying off
 	else:
 		maxGreed()
 
-
+func showNotif(event):
+	if event == 0:
+		$HUD/randomEventNotif/Label.text = "Application Surge!"
+		$HUD/randomEventNotif/desc.text = "Devs are band wagonning onto your team, and will join rapidly!"
+	elif event == 1:
+		$HUD/randomEventNotif/Label.text = "Developer Riot!"
+		$HUD/randomEventNotif/desc.text = "Devs are feeling kinda bored, and will leave rapidly!"
+	
+	$HUD/randomEventNotif.show()
+	await get_tree().create_timer(5).timeout
+	$HUD/randomEventNotif.hide()
 
 func compoundFracture(): # dev team overpopulation, also a will wood reference :D
 	print("This is happening")
