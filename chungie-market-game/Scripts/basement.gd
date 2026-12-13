@@ -63,6 +63,7 @@ func _ready() -> void:
 	else:
 		devSpawnRhythm(true)
 	diseaseRhythm()
+	diseaseConsquenceCheck()
 	moraleRhythm(true)
 	eventRhythm()
 	releaseRhythm()
@@ -143,6 +144,19 @@ func diseaseRhythm():
 	await get_tree().create_timer(1).timeout
 	diseaseRhythm()
 
+func diseaseConsquenceCheck():
+	if diseaseLevel > 50:
+		if devZone.get_child_count() > 0:
+			var check = randf()
+			if check > diseaseLevel * 0.01:
+				var victim = devZone.get_child(randi_range(0, (devZone.get_child_count() - 1)))
+				devZone.remove_child(victim)
+				victim.queue_free()
+				moraleLevel -= 3
+	
+	await get_tree().create_timer(0.75).timeout
+	diseaseConsquenceCheck()
+
 func moraleRhythm(first):
 	if first:
 		await get_tree().create_timer(240).timeout
@@ -171,7 +185,7 @@ func maxGreed(): # application surge
 func vivaLaRevolution(): # developers riot or just start dying off
 	if devCount > 16:
 		for dev in devZone.get_children():
-			if randf() < 0.15:
+			if randf() < 0.1:
 				dev.get_child(0).die()
 				moraleLevel -= 1
 			
