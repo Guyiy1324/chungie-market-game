@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cy5cy8voa5r11"]
+[gd_scene format=3 uid="uid://q2bftberw8yn"]
 
 [ext_resource type="Script" uid="uid://cpulvkh1tvgto" path="res://control.gd" id="1_8x3ig"]
-[ext_resource type="Texture2D" uid="uid://bthyifg3fgbbm" path="res://Assets/yy_pixelart_mainmenu.png" id="2_8cgef"]
+[ext_resource type="Texture2D" uid="uid://dgdixgq1needj" path="res://Assets/yy_pixelart_mainmenu.png" id="2_8cgef"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cgef"]
 bg_color = Color(0, 0, 0, 1)
@@ -126,11 +126,21 @@ or harm to your dev team and game.
 [node name="Label7" type="Label" parent="Control" unique_id=334211390]
 layout_mode = 0
 offset_left = 19.0
-offset_top = 736.0
+offset_top = 787.0
 offset_right = 751.0
-offset_bottom = 773.0
+offset_bottom = 824.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 27
 text = "The goal is to have the best game possible, so good luck!"
+
+[node name="Label9" type="Label" parent="Control" unique_id=2101859395]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 728.0
+offset_right = 751.0
+offset_bottom = 765.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 27
+text = "Boost team morale by playing the games they make!"
 
 [connection signal="pressed" from="Control/Back" to="Control" method="_on_back_pressed"]
