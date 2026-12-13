@@ -1,4 +1,6 @@
 extends Control
+func _ready():
+	$SettingsMenu/CheckBox.set_pressed_no_signal(AudioServer.is_bus_mute(0))
 
 func _on_volumn_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(0,value)
