@@ -93,14 +93,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -401.5
-offset_top = -207.5
-offset_right = 401.5
-offset_bottom = 447.5
+offset_left = -386.0
+offset_top = -184.5
+offset_right = 389.0
+offset_bottom = 425.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CreditText" type="Label" parent="ScrollContainer" unique_id=1495064111]
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=1080339277]
+custom_minimum_size = Vector2(740, 0)
+layout_mode = 2
+
+[node name="CreditText" type="Label" parent="ScrollContainer/MarginContainer" unique_id=1495064111]
 modulate = Color(1, 1, 1, 0.78431374)
 custom_minimum_size = Vector2(555, 0)
 layout_mode = 2
@@ -108,7 +112,7 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 offset_transform_enabled = true
 offset_transform_position = Vector2(25, 20)
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 34
 text = "Team lead: Torres Wang
 Assistant Team Lead: Johnny Chan, Jerry N
 Creative Directorate and Storyboarding: Johnny Chan, Jerry N, Torres Wang
