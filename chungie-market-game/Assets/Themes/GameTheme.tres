@@ -15,6 +15,7 @@ bg_color = Color(0.39521152, 0.12575051, 0.40064898, 1)
 [resource]
 default_font = ExtResource("2_lcet5")
 default_font_size = 60
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
 Button/styles/hover = SubResource("StyleBoxFlat_lcet5")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_biuy5")
 Button/styles/normal = SubResource("StyleBoxFlat_prtri")

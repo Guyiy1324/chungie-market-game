@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://n1d5k5e2wgbv"]
 
 [ext_resource type="Script" uid="uid://ddc4uwsh0b00y" path="res://Scripts/Player_Movement.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://cbmy2qi4x1upy" path="res://Assets/HandAnimations.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c4hb5njfnv4uh" path="res://Assets/HandAnimations.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 

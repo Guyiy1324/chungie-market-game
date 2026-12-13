@@ -16,6 +16,9 @@ func _input(event) -> void:
 		AnimatedSprite.play("Clicking")
 	else:
 		AnimatedSprite.play("Idle")
+	if event.is_action_pressed("ui_scroll"):
+#		create_tween().tween_property()
+		pass
 
 func _physics_process(delta):
 	var MouseWhere = get_global_mouse_position()
