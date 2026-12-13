@@ -29,12 +29,12 @@ func doMinigame(gameStats, basementStats):
 	savedBasementStats = basementStats
 	currentGameStats = gameStats
 	
-	
+	print(gameStats[-1])
 	
 	if gameStats[-1] == "flappy bird":
 		#call_deferred("switchScene", flappyBird)
 		get_tree().change_scene_to_packed(flappyBird)
-	elif gameStats[-1] == "dino game":
+	elif gameStats[-1] == "platformer":
 		#call_deferred("switchScene", dinoGame)
 		high_score = 0
 		get_tree().change_scene_to_packed(platformer)
