@@ -136,6 +136,7 @@ offset_right = 1003.0
 offset_bottom = 113.0
 theme_override_font_sizes/font_size = 21
 text = "Score: "
+metadata/_edit_use_anchors_ = true
 
 [node name="scoreTimer" type="Timer" parent="." unique_id=1141965864]
 wait_time = 2.0

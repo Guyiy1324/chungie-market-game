@@ -256,6 +256,8 @@ metadata/_edit_use_anchors_ = true
 [node name="myGamesAccess" type="Button" parent="HUD" unique_id=1632358068]
 anchors_preset = -1
 anchor_left = 0.0126893995
+anchor_top = -0.0074074073
+anchor_right = 0.0126893995
 anchor_bottom = -0.0074074073
 offset_left = 1269.0
 offset_top = 16.0
