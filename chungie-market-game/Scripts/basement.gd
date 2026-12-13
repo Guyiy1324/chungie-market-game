@@ -151,7 +151,8 @@ func diseaseConsquenceCheck():
 			if check > diseaseLevel * 0.01:
 				var victim = devZone.get_child(randi_range(0, (devZone.get_child_count() - 1)))
 				devZone.remove_child(victim)
-				victim.queue_free()
+				#victim.queue_free()
+				victim.die(1)
 				moraleLevel -= 3
 	
 	await get_tree().create_timer(0.75).timeout
@@ -188,7 +189,7 @@ func vivaLaRevolution(): # developers riot or just start dying off
 		showNotif(1)
 		for dev in devZone.get_children():
 			if randf() < 0.1:
-				dev.get_child(0).die()
+				dev.get_child(0).die(0)
 				moraleLevel -= 1
 			
 			await get_tree().create_timer(0.1).timeout

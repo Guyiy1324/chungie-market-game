@@ -74,13 +74,14 @@ var targetPosition = Vector2(0,0)
 var moving = false
 var dragging = false
 var initiated = false
+var isDead = false
 
 var devType = "null"
 
 func initiate(dev:int, type):
 	var location = Vector2(0,0)
 	if dev == 0:
-		location = Vector2(randi_range(800,900), 250)
+		location = Vector2(randi_range(800,900), 220)
 	else:
 		location = Vector2(randi_range(100,1800), randi_range(250,650))
 	global_position = location
@@ -100,14 +101,15 @@ func initiate(dev:int, type):
 	startIdling()
 
 func _process(_delta):
-	if inRange() && !dragging && initiated:
-		startIdling()
-	
-	if moving && !dragging && initiated:
-		global_position = global_position.lerp(targetPosition, 0.01)
-	
-	if dragging:
-		global_position = get_global_mouse_position()
+	if isDead == false:
+		if inRange() && !dragging && initiated:
+			startIdling()
+		
+		if moving && !dragging && initiated:
+			global_position = global_position.lerp(targetPosition, 0.01)
+		
+		if dragging:
+			global_position = get_global_mouse_position()
 	
 	#stayInBounds()
 
@@ -118,8 +120,8 @@ func stayInBounds(place):
 		newThing[0] = 100
 	if newThing[0] > 1800:
 		newThing[0] = 1800
-	if newThing[1] < 250:
-		newThing[1] = 250
+	if newThing[1] < 270:
+		newThing[1] = 270
 	if newThing[1] > 650:
 		newThing[1]  = 650
 	
@@ -131,7 +133,19 @@ func inRange():
 	else:
 		return false
 
-func die():
+func die(type:int):
+	isDead = true
+	if type == 0: #leaving
+		var leaveDoor = create_tween()
+		leaveDoor.tween_property(self, "global_position", Vector2(randi_range(800,900), 220), 1.5)
+		await leaveDoor.finished
+	elif type == 1: #dying
+		rotation = deg_to_rad(90)
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(self, "modulate:a", 0.0, 3.0)
+	tween.tween_property(self, "scale", Vector2.ZERO, 3.0)
+	await tween.finished
 	get_parent().get_parent().remove_child(get_parent())
 	queue_free()
 
