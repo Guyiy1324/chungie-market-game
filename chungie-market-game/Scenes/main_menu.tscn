@@ -107,6 +107,7 @@ stretch_mode = 2
 [node name="Node" type="Node" parent="." unique_id=1372115281]
 
 [node name="PlayGame" type="Control" parent="." unique_id=792577859]
+visible = false
 anchors_preset = 0
 offset_left = 960.0
 offset_top = 540.0
