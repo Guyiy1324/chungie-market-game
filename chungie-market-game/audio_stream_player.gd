@@ -49,6 +49,8 @@ func update_music(scene_path: String) -> void:
 				play_music(load("res://Assets/Audio/Tier_1_2.mp3"))
 			elif ThisSucks.currentGameStats[4] == 3:
 				play_music(load("res://Assets/Audio/Tier_1_3.mp3"))
+			elif ThisSucks.currentGameStats[4] == 4:
+				play_music(load("res://Assets/Audio/Tier_1_4.mp3"))
 		elif ThisSucks.currentGameStats[3] == 2:
 			if ThisSucks.currentGameStats[4] == 1:
 				play_music(load("res://Assets/Audio/Tier_2_1.mp3"))
