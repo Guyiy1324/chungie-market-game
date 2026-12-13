@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgdixgq1needj" path="res://Assets/yy_pixelart_mainmenu.png" id="1_ccovl"]
 [ext_resource type="Script" uid="uid://cvdvo3gale2ur" path="res://Scripts/credits.gd" id="1_gryuy"]
-[ext_resource type="Texture2D" uid="uid://cykd2ghx30cf1" path="res://Assets/minigame_1/Minigame1_toptile_1.png" id="1_r18jl"]
+[ext_resource type="Texture2D" uid="uid://wemisnogirqv" path="res://Assets/TabBackground.png" id="3_ccovl"]
 
 [node name="Control" type="Control" unique_id=1759376608]
 layout_mode = 3
@@ -51,7 +51,7 @@ offset_right = 353.5
 offset_bottom = -284.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_r18jl")
+texture = ExtResource("3_ccovl")
 
 [node name="CreditsWords" type="Label" parent="CreditTitle" unique_id=1945444703]
 layout_mode = 1
@@ -84,7 +84,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_r18jl")
+texture = ExtResource("3_ccovl")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1324517023]
 layout_mode = 1
