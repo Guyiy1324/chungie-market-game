@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://221u5m5bev87" path="res://Assets/Tiers Assets/character_1.png" id="5_jmcek"]
 [ext_resource type="Texture2D" uid="uid://c6wnul76mhrhf" path="res://Assets/Tiers Assets/character_2.png" id="6_ne1wf"]
 [ext_resource type="Texture2D" uid="uid://cftcqe8ajha64" path="res://Assets/Tiers Assets/character_5.png" id="7_qytqt"]
-[ext_resource type="Texture2D" uid="uid://bpecgfcsekfr7" path="res://Assets/Tiers Assets/character_3_temp.png" id="7_vj06g"]
+[ext_resource type="Texture2D" uid="uid://bdil7gqsuwf74" path="res://Assets/Tiers Assets/character_3.png" id="7_vj06g"]
 [ext_resource type="Texture2D" uid="uid://bij1w3k470rxe" path="res://Assets/Tiers Assets/character_4.png" id="8_o14ck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]
@@ -48,6 +48,18 @@ region = Rect2(384, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_kioj1"]
 atlas = ExtResource("6_ne1wf")
 region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1o73w"]
+atlas = ExtResource("7_vj06g")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f25t8"]
+atlas = ExtResource("7_vj06g")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ryak"]
+atlas = ExtResource("7_vj06g")
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g8u17"]
 atlas = ExtResource("8_o14ck")
@@ -166,7 +178,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_vj06g")
+"texture": SubResource("AtlasTexture_1o73w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f25t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ryak")
 }],
 "loop": 1,
 "name": &"3-default",
@@ -174,7 +192,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_vj06g")
+"texture": SubResource("AtlasTexture_1o73w")
 }],
 "loop": 1,
 "name": &"3-idle",
@@ -295,11 +313,10 @@ position = Vector2(-31.5, 33)
 shape = SubResource("RectangleShape2D_5txvl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1531416225]
-visible = false
 position = Vector2(-36, 23)
 scale = Vector2(1.35, 1.35)
 sprite_frames = SubResource("SpriteFrames_o14ck")
-animation = &"3-idle"
+animation = &"6-idle"
 
 [node name="playerOptions" type="Node2D" parent="." unique_id=494865223]
 
