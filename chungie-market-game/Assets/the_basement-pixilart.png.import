@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b16cu07kecx28"
-path="res://.godot/imported/Bat sprite.png-00dbdc30c6cc9b4fb11004d890874243.ctex"
+uid="uid://8uteknqwe0o7"
+path="res://.godot/imported/the_basement-pixilart.png-ce42402bf52e83279070e417a42af9fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tiers Assets/Bat sprite.png"
-dest_files=["res://.godot/imported/Bat sprite.png-00dbdc30c6cc9b4fb11004d890874243.ctex"]
+source_file="res://Assets/the_basement-pixilart.png"
+dest_files=["res://.godot/imported/the_basement-pixilart.png-ce42402bf52e83279070e417a42af9fc.ctex"]
 
 [params]
 

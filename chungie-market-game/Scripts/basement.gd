@@ -35,7 +35,7 @@ var codeDevCount := 0
 var sfxDevCount := 0
 var gameDevCount := 0
 var maxMusic: int = randi_range(1, 7)
-var musicRolls: Array[int] = [2, 2, 2, 1, 1, 1, 2]
+var musicRolls: Array[int] = [4, 3, 2, 3, 2, 1, 2]
 var diseaseLevel = 0
 var display_time: float = 5.0
 const maximus: float = 10.0
@@ -478,22 +478,22 @@ func loadWithSave():
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'art')
+		newDev.get_children()[0].initiate('art')
 	for i in ThisSucks.savedBasementStats[5]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'code')
+		newDev.get_children()[0].initiate('code')
 	for i in ThisSucks.savedBasementStats[6]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'sfx')
+		newDev.get_children()[0].initiate('sfx')
 	for i in ThisSucks.savedBasementStats[7]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), 'game')
+		newDev.get_children()[0].initiate('game')
 	
 	queuedDevs = ThisSucks.savedBasementStats[8]
 	for i in queuedDevs:
