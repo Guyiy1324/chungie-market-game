@@ -77,9 +77,9 @@ var initiated = false
 
 var devType = "null"
 
-func initiate(location, type):
-	global_position = location
-	targetPosition = location
+func initiate(type):
+	global_position = Vector2(900, 250)
+	targetPosition = Vector2(900, 250)
 	initiated = true
 	devType = type
 	
@@ -113,7 +113,7 @@ func stayInBounds(place):
 		newThing[0] = 100
 	if newThing[0] > 1800:
 		newThing[0] = 1800
-	if newThing[1] < 350:
+	if newThing[1] < 250:
 		newThing[1] = 350
 	if newThing[1] > 650:
 		newThing[1]  = 650
