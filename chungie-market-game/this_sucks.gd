@@ -61,3 +61,6 @@ func backToTheBasement(score):
 func gameOverBackToMenu():
 	savedBasementStats = []
 	get_tree().change_scene_to_packed(mainMenu)
+
+func backToMenu():
+	get_tree().change_scene_to_packed(mainMenu)

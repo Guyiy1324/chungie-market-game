@@ -37,10 +37,10 @@ layer = 5
 [node name="HUDbacking" type="Node2D" parent="HUD" unique_id=731721473]
 
 [node name="ColorRect" type="ColorRect" parent="HUD/HUDbacking" unique_id=1030292395]
-offset_left = 1546.0
-offset_top = 471.0
-offset_right = 1586.0
-offset_bottom = 511.0
+offset_left = 1543.0
+offset_top = 378.0
+offset_right = 1583.0
+offset_bottom = 418.0
 scale = Vector2(7.6201677, 13.214092)
 color = Color(0, 0, 0, 0.39215687)
 metadata/_edit_use_anchors_ = true
@@ -86,16 +86,15 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -288.0
-offset_top = 81.0
-offset_right = -32.0
-offset_bottom = 225.0
+offset_left = -291.0
+offset_top = -12.0
+offset_right = -35.0
+offset_bottom = 132.0
 grow_horizontal = 0
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(4, 4)
 texture = ExtResource("2_eqmtf")
-metadata/_edit_use_anchors_ = true
 
 [node name="DiseaseMarker" type="TextureRect" parent="HUD" unique_id=557647168]
 anchors_preset = 6
@@ -103,10 +102,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -288.0
-offset_top = 81.0
-offset_right = -32.0
-offset_bottom = 225.0
+offset_left = -291.0
+offset_top = -12.0
+offset_right = -35.0
+offset_bottom = 132.0
 grow_horizontal = 0
 grow_vertical = 2
 offset_transform_enabled = true
@@ -114,30 +113,27 @@ offset_transform_position = Vector2(-150, 0)
 offset_transform_scale = Vector2(5, 5)
 texture = ExtResource("3_cn1us")
 flip_h = true
-metadata/_edit_use_anchors_ = true
 
 [node name="diseaseProgress" type="ProgressBar" parent="HUD" unique_id=712432372]
-offset_left = 1570.0
-offset_top = 493.0
-offset_right = 1648.0
-offset_bottom = 883.0
+offset_left = 1567.0
+offset_top = 400.0
+offset_right = 1645.0
+offset_bottom = 790.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_xbfwj")
 value = 50.0
 fill_mode = 2
 script = ExtResource("5_v7ny1")
-metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="HUD" unique_id=1710866982]
-offset_left = 1589.0
-offset_top = 869.0
-offset_right = 1813.0
-offset_bottom = 963.0
+offset_left = 1586.0
+offset_top = 776.0
+offset_right = 1810.0
+offset_bottom = 870.0
 theme_override_colors/font_color = Color(0.09016377, 1, 0.06322944, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("2_gidub")
 theme_override_font_sizes/font_size = 128
 text = "DISEASE"
-metadata/_edit_use_anchors_ = true
 
 [node name="moraleLevel" type="ProgressBar" parent="HUD" unique_id=704854731]
 offset_left = 722.0
@@ -319,10 +315,19 @@ offset_right = 605.0
 offset_bottom = 159.0
 text = "Musicians: X"
 
+[node name="mainMenu" type="Button" parent="HUD" unique_id=154533931]
+offset_left = 1549.0
+offset_top = 945.0
+offset_right = 1850.0
+offset_bottom = 1027.0
+theme_override_font_sizes/font_size = 54
+text = "Main Menu"
+
 [node name="releaseRhythm" type="Timer" parent="." unique_id=40193387]
 wait_time = 60.0
 autostart = true
 
 [connection signal="pressed" from="HUD/gameOver/backToMainMenu" to="." method="_on_back_to_main_menu_pressed"]
 [connection signal="pressed" from="HUD/myGamesAccess" to="." method="_on_my_games_access_pressed"]
+[connection signal="pressed" from="HUD/mainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="timeout" from="releaseRhythm" to="." method="_on_release_rhythm_timeout"]
