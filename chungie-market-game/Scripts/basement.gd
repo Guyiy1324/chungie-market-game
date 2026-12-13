@@ -501,7 +501,8 @@ func loadWithSave():
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 		newPopup.decided.connect(decisionMade)
 	
-	if ThisSucks.savedBasementStats[-2] != "placeholder1":
+	
+	if ThisSucks.savedBasementStats[-2] is not String:
 		moraleLevel += ThisSucks.savedBasementStats[-2]
 	
 	$releaseRhythm.start(ThisSucks.savedBasementStats[9])

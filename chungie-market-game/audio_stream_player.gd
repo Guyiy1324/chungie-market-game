@@ -85,7 +85,6 @@ func update_music(scene_path: String) -> void:
 				play_music(load("res://Assets/Audio/Tier_7_1.mp3"))
 			elif ThisSucks.currentGameStats[4] == 2:
 				play_music(load("res://Assets/Audio/Tier_7_2.mp3"))
-		
 		else: # for music that doesn't exist
 			play_music(load("res://Assets/Audio/Tier_5_1"))
 
