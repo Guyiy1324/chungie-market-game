@@ -78,8 +78,9 @@ var initiated = false
 var devType = "null"
 
 func initiate(type):
-	global_position = Vector2(900, 250)
-	targetPosition = Vector2(900, 250)
+	var location = Vector2(randi_range(800,900), 250)
+	global_position = location
+	targetPosition = location
 	initiated = true
 	devType = type
 	

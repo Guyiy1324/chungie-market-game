@@ -125,7 +125,7 @@ func decisionMade(accepted, type, location):
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), type)
+		newDev.get_children()[0].initiate(type)
 	else:
 		moraleLevel -= 4
 	
