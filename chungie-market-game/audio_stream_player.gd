@@ -8,7 +8,7 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 	play_music(load("res://Assets/Audio/Main_Menu.mp3"))
-	fade_in(volume, 1.0)
+	fade_in(ThisSucks.audio_multiplier + volume, 1.0)
 
 
 func _process(delta: float) -> void:
@@ -100,7 +100,7 @@ func play_music(track: AudioStream) -> void:
 		return
 	await fade_out(1.0)
 	stream = track
-	fade_in(volume, 1.0)
+	fade_in(ThisSucks.audio_multiplier + volume, 1.0)
 	play()
 
 
@@ -120,3 +120,7 @@ func fade_out(duration: float = 2.0) -> void:
 	tween.tween_property(self, "volume_db", -40.0, duration)
 
 	await tween.finished
+	
+func update(new_volume: float) -> void:
+	AudioServer.set_bus_volume_db(0, new_volume + volume)
+	

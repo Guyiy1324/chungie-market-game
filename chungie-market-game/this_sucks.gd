@@ -1,7 +1,7 @@
 extends Node
 
 @export var listOfGames = []
-
+var audio_multiplier = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var root = get_tree().root
