@@ -501,10 +501,30 @@ func loadWithSave():
 		newPopup.initiate(possibleDevs[randi_range(0,3)], findPopupPosition())
 		newPopup.decided.connect(decisionMade)
 	
-	moraleLevel += ThisSucks.savedBasementStats[-2]
+	if ThisSucks.savedBasementStats[-2] != "placeholder1":
+		moraleLevel += ThisSucks.savedBasementStats[-2]
 	
 	$releaseRhythm.start(ThisSucks.savedBasementStats[9])
-	#$releaseRhythm.time_left = ThisSucks.savedBasementStats[9]
 
 func _on_back_to_main_menu_pressed() -> void:
 	ThisSucks.gameOverBackToMenu()
+
+func _on_main_menu_pressed() -> void:
+	var basementStats = [
+		productivityLevel,
+		productivityMultiplier,
+		diseaseLevel,
+		moraleLevel,
+		artDevCount,
+		codeDevCount,
+		sfxDevCount,
+		gameDevCount,
+		queuedDevs,
+		$releaseRhythm.time_left,
+		"placeholder1",
+		yourGames
+	]
+	
+	ThisSucks.savedBasementStats = basementStats
+	
+	ThisSucks.backToMenu()
