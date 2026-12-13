@@ -82,7 +82,6 @@ var structure_index: int = 0
 var structure_base_height: int = 1
 
 var score: int = 0
-var high_score: int = 0
 
 var background_path_1 := "res://Assets/Tiers Assets/background_1.jpeg"
 var background_path_2 := "res://Assets/Tiers Assets/background_2.jpeg"
@@ -244,35 +243,38 @@ func get_height_tier_3(height: int) -> int:
 	return new_height
 
 func load_high_score() -> void:
-	var file := FileAccess.open(PLATFORM_HIGHSCORE_FILE, FileAccess.READ)
+	#var file := FileAccess.open(PLATFORM_HIGHSCORE_FILE, FileAccess.READ)
 	#if file == null:
 	#	high_score = 0
 	#	return
 	#high_score = int(file.get_var())
 	#file.close()
+	#ThisSucks.high_score = 0
+	pass
 
 func save_high_score() -> void:
-	var file := FileAccess.open(
-		PLATFORM_HIGHSCORE_FILE,
-		FileAccess.WRITE
-	)
-	if file == null:
-		push_error("Could not save platform high score.")
-		return
-	file.store_var(high_score)
-	file.close()
+	#var file := FileAccess.open(
+	#	PLATFORM_HIGHSCORE_FILE,
+	#	FileAccess.WRITE
+	#)
+	#if file == null:
+	#	push_error("Could not save platform high score.")
+	#	return
+	#file.store_var(high_score)
+	#file.close()
+	pass
 
 func update_high_score() -> void:
-	if score <= high_score:
+	if score <= ThisSucks.high_score:
 		return
-	high_score = score
-	save_high_score()
+	ThisSucks.high_score = score
+	#save_high_score()
 
 func update_score_labels() -> void:
 	if is_instance_valid(score_label):
 		score_label.text = "Score: " + str(score)
 	if is_instance_valid(highscore_label):
-		highscore_label.text = "High Score: " + str(high_score)
+		highscore_label.text = "High Score: " + str(ThisSucks.high_score)
 
 func _on_score_timer_timeout() -> void:
 	score += 1
@@ -281,8 +283,8 @@ func _on_score_timer_timeout() -> void:
 
 func _on_button_pressed() -> void:
 	update_high_score()
-	save_high_score()
-	ThisSucks.backToTheBasement(high_score)
+	#save_high_score()
+	ThisSucks.backToTheBasement(ThisSucks.high_score)
 
 func takeHighScore() -> void:
 	update_high_score()

@@ -36,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		)
 	else:
 		play_idle()
-		animated_sprite.play("idle")
 		velocity.x = move_toward(
 			velocity.x,
 			0 - get_parent().speed,
@@ -48,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		$AnimatedSprite2D.flip_h = false
 	if position.x < 0 or position.y > 1080:
-		print("doing this part")
+		#print("doing this part")
 		get_parent().takeHighScore()
 		get_tree().reload_current_scene()
 	if position.x > 1920:

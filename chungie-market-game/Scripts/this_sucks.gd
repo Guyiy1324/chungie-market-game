@@ -22,7 +22,7 @@ var basement = load('res://Scenes/basement.tscn')
 
 var dinoGame = load('res://Scenes/minigame_1.tscn')
 var flappyBird = load('res://Scenes/minigame_2.tscn')
-
+var high_score = 0
 var currentScene = null
 
 func doMinigame(gameStats, basementStats):
@@ -36,6 +36,7 @@ func doMinigame(gameStats, basementStats):
 		get_tree().change_scene_to_packed(flappyBird)
 	elif gameStats[-1] == "dino game":
 		#call_deferred("switchScene", dinoGame)
+		high_score = 0
 		get_tree().change_scene_to_packed(dinoGame)
 
 func switchScene(thing):
