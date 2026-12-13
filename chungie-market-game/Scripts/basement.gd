@@ -125,7 +125,7 @@ func decisionMade(accepted, type, location):
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate(Vector2(randi_range(64, 1800),randi_range(32, 1000)), type)
+		newDev.get_children()[0].initiate(0, type)
 	else:
 		moraleLevel -= 4
 	
@@ -478,22 +478,22 @@ func loadWithSave():
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate('art')
+		newDev.get_children()[0].initiate(1, 'art')
 	for i in ThisSucks.savedBasementStats[5]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate('code')
+		newDev.get_children()[0].initiate(1, 'code')
 	for i in ThisSucks.savedBasementStats[6]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate('sfx')
+		newDev.get_children()[0].initiate(1, 'sfx')
 	for i in ThisSucks.savedBasementStats[7]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
-		newDev.get_children()[0].initiate('game')
+		newDev.get_children()[0].initiate(1, 'game')
 	
 	queuedDevs = ThisSucks.savedBasementStats[8]
 	for i in queuedDevs:
