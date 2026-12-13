@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cu0fbqtfkrvv4"
+path="res://.godot/imported/Basement Main Theme.ogg-22e4598f2f230a584fc70b62f0eb1628.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/Basement Main Theme.ogg"
+dest_files=["res://.godot/imported/Basement Main Theme.ogg-22e4598f2f230a584fc70b62f0eb1628.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
