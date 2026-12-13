@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b10atxmeu7hqb" path="res://Scripts/minigame_1.gd" id="1_2n61g"]
 [ext_resource type="Texture2D" uid="uid://b3eao4rh6k5tx" path="res://Assets/Tiers Assets/grass_2.png" id="2_o6yob"]
 [ext_resource type="Script" uid="uid://dff5wc0pfw3gp" path="res://Scripts/minigame_1_character.gd" id="3_o6yob"]
-[ext_resource type="Texture2D" uid="uid://d2ujrgbyxclyf" path="res://Assets/CharacterTier1-Alien.png" id="5_0uv5o"]
+[ext_resource type="Texture2D" uid="uid://d2ujrgbyxclyf" path="res://Assets/character_6.png" id="5_0uv5o"]
 [ext_resource type="Texture2D" uid="uid://0rf1r0rxi2sj" path="res://Assets/Tiers Assets/background_1.jpeg" id="5_5txvl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2n61g"]

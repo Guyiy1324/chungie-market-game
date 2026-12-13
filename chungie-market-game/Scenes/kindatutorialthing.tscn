@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q2bftberw8yn"]
 
-[ext_resource type="Script" uid="uid://cpulvkh1tvgto" path="res://control.gd" id="1_8x3ig"]
+[ext_resource type="Script" uid="uid://cpulvkh1tvgto" path="res://Scripts/control.gd" id="1_8x3ig"]
 [ext_resource type="Texture2D" uid="uid://dgdixgq1needj" path="res://Assets/yy_pixelart_mainmenu.png" id="2_8cgef"]
 [ext_resource type="Texture2D" uid="uid://wemisnogirqv" path="res://Assets/TabBackground.png" id="3_lp7ky"]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2ujrgbyxclyf"
-path="res://.godot/imported/CharacterTier1-Alien.png-5787d7ca95d6137a453cb244f8583ee4.ctex"
+uid="uid://d2hvtn3gnqeej"
+path="res://.godot/imported/character_backup.png-e8390f069681e6e2f6feac76a2161e61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CharacterTier1-Alien.png"
-dest_files=["res://.godot/imported/CharacterTier1-Alien.png-5787d7ca95d6137a453cb244f8583ee4.ctex"]
+source_file="res://Assets/character_backup.png"
+dest_files=["res://.godot/imported/character_backup.png-e8390f069681e6e2f6feac76a2161e61.ctex"]
 
 [params]
 
