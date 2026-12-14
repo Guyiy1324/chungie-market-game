@@ -296,16 +296,19 @@ theme_override_font_sizes/font_size = 32
 text = "PLAY YOUR GAMES BELOW"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="HUD/gamesMenu" unique_id=1332730254]
-custom_maximum_size = Vector2(512, 560)
-offset_left = 726.0
-offset_top = 238.0
-offset_right = 1238.0
-offset_bottom = 750.0
+custom_maximum_size = Vector2(512, 632)
+offset_left = 730.0
+offset_top = 223.0
+offset_right = 1242.0
+offset_bottom = 735.0
+offset_transform_enabled = true
+vertical_scroll_mode = 2
 
 [node name="listContainer" type="VBoxContainer" parent="HUD/gamesMenu/ScrollContainer" unique_id=1924348567]
-custom_maximum_size = Vector2(512, -1)
 layout_mode = 2
+size_flags_vertical = 19
 theme_override_constants/separation = 112
+reverse_sort = true
 
 [node name="devCount" type="Node2D" parent="HUD" unique_id=668666382]
 
