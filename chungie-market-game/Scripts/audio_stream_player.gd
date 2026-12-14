@@ -41,7 +41,7 @@ func update_music(scene_path: String) -> void:
 		"res://Scenes/kindatutorialthing.tscn"
 	]:
 		volume = -4
-		play_music(load("res://Assets/Audio/Main_Menu.mp3"))
+		play_music(load("res://Assets/Audio/Credits.mp3"))
 		
 	else:
 		volume = 0
@@ -86,10 +86,10 @@ func update_music(scene_path: String) -> void:
 		elif ThisSucks.currentGameStats[3] == 7:
 			if ThisSucks.currentGameStats[4] == 1:
 				play_music(load("res://Assets/Audio/Tier_7_1.mp3"))
-			elif ThisSucks.currentGameStats[4] == 2:
-				play_music(load("res://Assets/Audio/Tier_7_2.mp3"))
+			#elif ThisSucks.currentGameStats[4] == 2:
+			#	play_music(load("res://Assets/Audio/Tier_7_2.mp3"))
 		else: # for music that doesn't exist
-			play_music(load("res://Assets/Audio/Tier_5_1"))
+			play_music(load("res://Assets/Audio/Tier7_1.mp3"))
 
 	
 	changing_music = false

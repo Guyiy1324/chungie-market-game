@@ -19,7 +19,7 @@ func _ready() -> void:
 		SPEED = 300
 	if parent.code_tier < 2:
 		FRICTION = 0
-	animated_sprite.play("idle")
+	play_idle()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -71,11 +71,6 @@ func play_default():
 	else:
 		animated_sprite.play("1-default")
 	
-	if ThisSucks.currentGameStats[0] == 2 or ThisSucks.currentGameStats[0] == 6:
-		$AnimatedSprite2D.scale = Vector2(0.4, 0.4)
-	else:
-		$AnimatedSprite2D.scale = Vector2(1, 1)
-
 func play_idle():
 	if ThisSucks.currentGameStats[0] == 1:
 		animated_sprite.play("1-idle")
@@ -91,8 +86,3 @@ func play_idle():
 		animated_sprite.play("6-idle")
 	else:
 		animated_sprite.play("1-idle")
-		
-	if ThisSucks.currentGameStats[0] == 2 or ThisSucks.currentGameStats[0] == 6:
-		$AnimatedSprite2D.scale = Vector2(0.4, 0.4)
-	else:
-		$AnimatedSprite2D.scale = Vector2(1, 1)
