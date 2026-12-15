@@ -8,7 +8,7 @@ func _ready() -> void:
 	value_changed.connect(_move_marker)
 	_update_disease_marker()
 
-func _move_marker():
+func _move_marker(_value):
 	_update_disease_marker()
 
 func _update_disease_marker():

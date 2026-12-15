@@ -299,10 +299,11 @@ func update_highscore_label() -> void:
 	highscore_label.text = "HIGHSCORE: " + str(highscore)
 
 func load_highscore() -> void:
-	var file := FileAccess.open(
-		"user://highscore.save",
-		FileAccess.READ
-	)
+	pass
+	#var file := FileAccess.open(
+	#	"user://highscore.save",
+	#	FileAccess.READ
+	#)
 	#if file == null:
 	#	highscore = 0
 	#else:
@@ -311,10 +312,11 @@ func load_highscore() -> void:
 	#update_highscore_label()
 
 func save_highscore() -> void:
-	var file := FileAccess.open(
-		"user://highscore.save",
-		FileAccess.WRITE
-	)
+	pass
+	#var file := FileAccess.open(
+	#	"user://highscore.save",
+	#	FileAccess.WRITE
+	#)
 	#if file == null:
 	#	push_error("Could not save highscore.")
 	#	return

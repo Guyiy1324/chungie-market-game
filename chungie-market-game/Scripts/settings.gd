@@ -20,10 +20,10 @@ func _on_resolutions_item_selected(index: int) -> void:
 			DisplayServer.window_set_size(Vector2i(1280, 720))
 
 func _on_check_box_2_toggled(toggled_on: bool) -> void:
-	if toggled_on: true
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	if toggled_on: false
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	if toggled_on == true:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if toggled_on == false:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 func _on_button_pressed() -> void:

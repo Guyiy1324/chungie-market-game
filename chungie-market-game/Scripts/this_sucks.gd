@@ -7,7 +7,7 @@ func _ready() -> void:
 	var root = get_tree().root
 	currentScene = root.get_child(root.get_child_count() - 1)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 var savedBasementStats = []

@@ -5,3 +5,5 @@
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1089049177]
 volume_db = -10.0
 script = ExtResource("1_p1osb")
+
+[connection signal="finished" from="." to="." method="_on_track_finished"]

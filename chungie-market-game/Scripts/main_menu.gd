@@ -9,7 +9,7 @@ func _ready() -> void:
 	error.modulate.a = 0.0
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 

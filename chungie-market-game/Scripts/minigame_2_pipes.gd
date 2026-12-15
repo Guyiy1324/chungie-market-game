@@ -8,5 +8,5 @@ func _on_body_entered(body: Node2D) -> void:
 		hit.emit()
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(_body: Node2D) -> void:
 	scored.emit()
