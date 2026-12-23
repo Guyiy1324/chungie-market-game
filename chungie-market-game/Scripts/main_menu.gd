@@ -30,12 +30,12 @@ func _on_return_pressed() -> void:
 
 
 func _on_new_pressed() -> void:
-	ThisSucks.savedBasementStats = []
+	Global.savedBasementStats = []
 	get_tree().change_scene_to_file("res://Scenes/basement.tscn")
 
 
 func _on_continue_pressed() -> void:
-	if ThisSucks.savedBasementStats != []:
+	if Global.savedBasementStats != []:
 		get_tree().change_scene_to_file("res://Scenes/basement.tscn")
 	else:
 		# Show the error Control node

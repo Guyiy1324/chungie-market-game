@@ -212,7 +212,7 @@ func showNotif(event):
 func compoundFracture(): # dev team overpopulation, also a will wood reference :D
 	print("This is happening")
 	# literally just like trigger a game over menu or whatever
-	ThisSucks.savedBasementStats = []
+	Global.savedBasementStats = []
 	var candidate
 	var smallest = 0
 	
@@ -395,7 +395,7 @@ func _on_release_rhythm_timeout() -> void:
 	if chosen_text == "A":
 		keycard = chosen_text + str(finalArtLevel) + str(finalArtLevel2) + str(finalCodeLevel) + str(finalDesignLevel) + str(finalMusicSublevel)
 	
-	ThisSucks.listOfGames.append(keycard)
+	Global.listOfGames.append(keycard)
 	#print(keycard)
 	
 	#endregion
@@ -490,39 +490,39 @@ func loadMinigame(gameStats):
 	]
 	
 	if gameStats[-1] == "platformer":
-		ThisSucks.doMinigame(gameStats, basementStats)
+		Global.doMinigame(gameStats, basementStats)
 	elif gameStats[-1] == "flappy bird":
-		ThisSucks.doMinigame(gameStats, basementStats)
+		Global.doMinigame(gameStats, basementStats)
 
 func loadWithSave():
-	productivityLevel = ThisSucks.savedBasementStats[0]
-	productivityMultiplier = ThisSucks.savedBasementStats[1]
-	diseaseLevel = ThisSucks.savedBasementStats[2]
-	moraleLevel = ThisSucks.savedBasementStats[3]
-	yourGames = ThisSucks.savedBasementStats[-1]
+	productivityLevel = Global.savedBasementStats[0]
+	productivityMultiplier = Global.savedBasementStats[1]
+	diseaseLevel = Global.savedBasementStats[2]
+	moraleLevel = Global.savedBasementStats[3]
+	yourGames = Global.savedBasementStats[-1]
 	
-	for i in ThisSucks.savedBasementStats[4]:
+	for i in Global.savedBasementStats[4]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(1, 'art')
-	for i in ThisSucks.savedBasementStats[5]:
+	for i in Global.savedBasementStats[5]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(1, 'code')
-	for i in ThisSucks.savedBasementStats[6]:
+	for i in Global.savedBasementStats[6]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(1, 'sfx')
-	for i in ThisSucks.savedBasementStats[7]:
+	for i in Global.savedBasementStats[7]:
 		var newDev = developer.instantiate()
 		
 		devZone.add_child(newDev)
 		newDev.get_children()[0].initiate(1, 'game')
 	
-	queuedDevs = ThisSucks.savedBasementStats[8]
+	queuedDevs = Global.savedBasementStats[8]
 	for i in queuedDevs:
 		var newPopup = queuePopup.instantiate()
 		popupZone.add_child(newPopup)
@@ -530,13 +530,13 @@ func loadWithSave():
 		newPopup.decided.connect(decisionMade)
 	
 	
-	if ThisSucks.savedBasementStats[-2] is not String:
-		moraleLevel += ThisSucks.savedBasementStats[-2]
+	if Global.savedBasementStats[-2] is not String:
+		moraleLevel += Global.savedBasementStats[-2]
 	
-	$releaseRhythm.start(ThisSucks.savedBasementStats[9])
+	$releaseRhythm.start(Global.savedBasementStats[9])
 
 func _on_back_to_main_menu_pressed() -> void:
-	ThisSucks.gameOverBackToMenu()
+	Global.gameOverBackToMenu()
 
 func _on_main_menu_pressed() -> void:
 	var basementStats = [
@@ -554,6 +554,6 @@ func _on_main_menu_pressed() -> void:
 		yourGames
 	]
 	
-	ThisSucks.savedBasementStats = basementStats
+	Global.savedBasementStats = basementStats
 	
-	ThisSucks.backToMenu()
+	Global.backToMenu()

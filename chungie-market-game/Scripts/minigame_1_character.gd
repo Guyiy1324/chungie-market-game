@@ -56,33 +56,33 @@ func _physics_process(delta: float) -> void:
 		position.y = 0
 		
 func play_default():
-	if ThisSucks.currentGameStats[0] == 1:
+	if Global.currentGameStats[0] == 1:
 		animated_sprite.play("1-default")
-	elif ThisSucks.currentGameStats[0] == 2:
+	elif Global.currentGameStats[0] == 2:
 		animated_sprite.play("2-default")
-	elif ThisSucks.currentGameStats[0] == 3:
+	elif Global.currentGameStats[0] == 3:
 		animated_sprite.play("3-default")
-	elif ThisSucks.currentGameStats[0] == 4:
+	elif Global.currentGameStats[0] == 4:
 		animated_sprite.play("4-default")
-	elif ThisSucks.currentGameStats[0] == 5:
+	elif Global.currentGameStats[0] == 5:
 		animated_sprite.play("5-default")
-	elif ThisSucks.currentGameStats[0] == 6:
+	elif Global.currentGameStats[0] == 6:
 		animated_sprite.play("6-default")
 	else:
 		animated_sprite.play("1-default")
 	
 func play_idle():
-	if ThisSucks.currentGameStats[0] == 1:
+	if Global.currentGameStats[0] == 1:
 		animated_sprite.play("1-idle")
-	elif ThisSucks.currentGameStats[0] == 2:
+	elif Global.currentGameStats[0] == 2:
 		animated_sprite.play("2-idle")
-	elif ThisSucks.currentGameStats[0] == 3:
+	elif Global.currentGameStats[0] == 3:
 		animated_sprite.play("3-idle")
-	elif ThisSucks.currentGameStats[0] == 4:
+	elif Global.currentGameStats[0] == 4:
 		animated_sprite.play("4-idle")
-	elif ThisSucks.currentGameStats[0] == 5:
+	elif Global.currentGameStats[0] == 5:
 		animated_sprite.play("5-idle")
-	elif ThisSucks.currentGameStats[0] == 6:
+	elif Global.currentGameStats[0] == 6:
 		animated_sprite.play("6-idle")
 	else:
 		animated_sprite.play("1-idle")

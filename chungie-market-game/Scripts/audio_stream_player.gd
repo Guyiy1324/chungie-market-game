@@ -9,7 +9,7 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 	playMenu(1)
-	fade_in(ThisSucks.audio_multiplier + volume, 1.0)
+	fade_in(Global.audio_multiplier + volume, 1.0)
 
 
 func _process(_delta: float) -> void:
@@ -55,8 +55,8 @@ func update_music(scene_path: String) -> void:
 		
 	else:
 		volume = 0
-		var tier = ThisSucks.currentGameStats[3]
-		var track = ThisSucks.currentGameStats[4]
+		var tier = Global.currentGameStats[3]
+		var track = Global.currentGameStats[4]
 		play_music(load("res://Assets/Audio/Tier_%d_%d.mp3" % [tier, track]))
 
 	changing_music = false
@@ -67,7 +67,7 @@ func play_music(track: AudioStream) -> void:
 		return
 	await fade_out(1.0)
 	stream = track
-	fade_in(ThisSucks.audio_multiplier + volume, 1.0)
+	fade_in(Global.audio_multiplier + volume, 1.0)
 	play()
 
 
@@ -109,7 +109,7 @@ func playMenu(type:int): #0 is default, 1 is entry (need fade)
 	else:
 		stream = load("res://Assets/Audio/Main_Menu_End.mp3")
 	if type == 1:
-		fade_in(ThisSucks.audio_multiplier + volume, 1.0)
+		fade_in(Global.audio_multiplier + volume, 1.0)
 	play()
 #stream.resource_path.get_file()
 func _on_track_finished():

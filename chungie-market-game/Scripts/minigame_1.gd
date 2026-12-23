@@ -62,9 +62,9 @@ var active_blocks: Array[StaticBody2D] = []
 @export var spawn_x: float = 2500.0
 @export var despawn_x: float = -500.0
 
-var design_tier = ThisSucks.currentGameStats[2]
-var tile_tier: String = str(ThisSucks.currentGameStats[0])
-var code_tier = ThisSucks.currentGameStats[1]
+var design_tier = Global.currentGameStats[2]
+var tile_tier: String = str(Global.currentGameStats[0])
+var code_tier = Global.currentGameStats[1]
 
 var tile: Texture2D
 var toptile: Texture2D
@@ -249,7 +249,7 @@ func load_high_score() -> void:
 	#	return
 	#high_score = int(file.get_var())
 	#file.close()
-	#ThisSucks.high_score = 0
+	#Global.high_score = 0
 	pass
 
 func save_high_score() -> void:
@@ -265,16 +265,16 @@ func save_high_score() -> void:
 	pass
 
 func update_high_score() -> void:
-	if score <= ThisSucks.high_score:
+	if score <= Global.high_score:
 		return
-	ThisSucks.high_score = score
+	Global.high_score = score
 	#save_high_score()
 
 func update_score_labels() -> void:
 	if is_instance_valid(score_label):
 		score_label.text = "Score: " + str(score)
 	if is_instance_valid(highscore_label):
-		highscore_label.text = "High Score: " + str(ThisSucks.high_score)
+		highscore_label.text = "High Score: " + str(Global.high_score)
 
 func _on_score_timer_timeout() -> void:
 	score += 1
@@ -284,7 +284,7 @@ func _on_score_timer_timeout() -> void:
 func _on_button_pressed() -> void:
 	update_high_score()
 	#save_high_score()
-	ThisSucks.backToTheBasement(ThisSucks.high_score)
+	Global.backToTheBasement(Global.high_score)
 
 func takeHighScore() -> void:
 	update_high_score()

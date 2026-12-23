@@ -25,9 +25,12 @@ var ground_bug_offset: float = 0.0
 var bird_bug_rotation: float = 0.0
 var game_session_id: int = 0
 @export_enum("1", "2", "3", "4", "5", "6")
-var design_tier: String = str(ThisSucks.currentGameStats[0])
+var design_tier: String = str(Global.currentGameStats[0])
 @export_enum("1", "2", "3", "4", "5", "6", "7")
-var bug_tier: String = str(ThisSucks.currentGameStats[1])
+var bug_tier: String = str(Global.currentGameStats[1])
+@export_enum("1", "2", "3")
+var gameDesign_tier: String = str(Global.currentGameStats[2])
+
 @export var pipe_scene: PackedScene
 @onready var character = $minigame_2_character
 @onready var background = $Background
@@ -36,6 +39,7 @@ var bug_tier: String = str(ThisSucks.currentGameStats[1])
 @onready var timer: Timer = $Timer
 @onready var gameover_screen = $minigame_2_gameover
 @onready var ground = $minigame_2_ground
+
 
 func _ready() -> void:
 	randomize()
